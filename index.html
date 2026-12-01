@@ -1942,7 +1942,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
     <div class="mat reveal">
       <div class="mat-main">
         <span class="mat-tag">Matrícula 2027</span>
-        <div class="mat-price"><strong>$35.000</strong><span>para reservar tu lugar</span></div>
+        <div class="mat-price"><strong>$40.000</strong><span>para reservar tu lugar</span></div>
         <div class="mat-same"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Alumnos actuales: conservan su día y horario</div>
         <div class="mat-same"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Los cursos comienzan o se reanudan en marzo y van hasta diciembre</div>
         <div class="mat-2x1" id="promo2x1" hidden><b>2x1</b><span>Matriculate con alguien y pagan una sola matrícula</span></div>
@@ -3618,7 +3618,7 @@ const AI_ENDPOINT = '/api/chat';
 const INFO_GENERAL = [
   '- Clases 100% online en vivo, en grupos reducidos. Metodología comunicativa: inglés para la vida real, académico, profesional y para viajar.',
   '- Material incluido: e-books actualizados, audios y aula virtual las 24 hs. Sin costos extra de libros durante el año.',
-  '- Matrícula 2027: $35.000. Es el valor hasta el 21 de diciembre. Mis alumnos actuales que la abonan hasta esa fecha conservan su día y horario; el resto de los horarios se disponen según cómo se armen los grupos. Se abona en https://campus.thequeenstea.com.ar/tienda/matricula-2027',
+  '- Matrícula 2027: $40.000. Es el valor hasta el 21 de diciembre. Mis alumnos actuales que la abonan hasta esa fecha conservan su día y horario; el resto de los horarios se disponen según cómo se armen los grupos. Se abona en https://campus.thequeenstea.com.ar/tienda/matricula-2027',
   '- Clases individuales: desde $50.000 por clase; el valor sube con el nivel, a la par de los cursos grupales; horario fijo (mismo día y hora todas las semanas), de lunes a viernes hasta las 21; se abona el mes completo (sin descuento de reconocimiento; clase suelta +15%); se eligen al menos 4 franjas y se confirman por WhatsApp (pocos cupos). Los cursos grupales son la mejor opción. Se piden en https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales',
   '- Reconocimiento: 10% de descuento en las cuotas para jubilados/pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado, docentes y estudiantes universitarios o de terciario (solo cursos regulares). Se suma a los demás descuentos. Es personal e intransferible, se pide con un certificado al pagar la matrícula o desde la cuenta del Campus, y se renueva cada año.',
   '- Pack mensual: se abona el mes completo y la cuota depende de cuántas clases tenga el mes (3, 4 o 5). El beneficio del pack no aplica si se abona el mismo día de la clase.',
@@ -3652,7 +3652,7 @@ function respuestaLocal(q){
   if (has('individual','particular','uno a uno','1 a 1','1:1'))
     return 'Sí, tenemos **clases individuales** con pocos cupos: **desde $50.000 por clase**, y el valor sube con el nivel, a la par de los cursos grupales. Tenés un día y horario fijo todas las semanas, de lunes a viernes hasta las 21, y se abona el mes completo (sin descuento de reconocimiento). Elegís al menos 4 franjas que te sirvan y te confirmamos por WhatsApp. Igual, los cursos grupales son la mejor opción: practicás con compañeros y el valor por clase es mucho menor. Pedilo acá: https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales';
   if (has('precio','cuesta','cuanto','valor','cuota','sale','pagar','pago'))
-    return `Los valores son por clase con el pack mensual: ${abiertos.map(c => `**${c.name}** ${money(c.price, 'ars')}`).join(', ')}. La cuota depende de cuántas clases tenga el mes (3, 4 o 5). La matrícula 2027 está a **$35.000** hasta el 21 de diciembre. Los cursos comienzan o se reanudan en marzo y van hasta diciembre. [[TEST]]`;
+    return `Los valores son por clase con el pack mensual: ${abiertos.map(c => `**${c.name}** ${money(c.price, 'ars')}`).join(', ')}. La cuota depende de cuántas clases tenga el mes (3, 4 o 5). La matrícula 2027 está a **$40.000** hasta el 21 de diciembre. Los cursos comienzan o se reanudan en marzo y van hasta diciembre. [[TEST]]`;
   if (has('horario','dia','cuando','hora'))
     return `Estos son los grupos con cupos abiertos: ${abiertos.map(c => `**${c.name}** los ${c.sched}`).join('; ')}. Los demás están completos y abren nuevos horarios pronto. [[TEST]]`;
   if (has('nivel','test','examen'))
@@ -3660,7 +3660,7 @@ function respuestaLocal(q){
   if (has('jubil','salud','medic','enfermer','bombero','policia','docente','maestr','profesor','reconocimiento'))
     return 'Tenemos un **10% de descuento** en las cuotas para jubilados y pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado, docentes y estudiantes universitarios o de terciario (solo cursos regulares). Se suma a los demás descuentos. Lo pedís al pagar la matrícula (o desde tu cuenta si ya sos alumno/a), subís tu certificado, lo verificamos y queda cargado en tu cuenta. Es personal e intransferible y se renueva cada año.';
   if (has('matricula'))
-    return 'La matrícula 2027 cuesta **$35.000**. Ese valor rige hasta el **21 de diciembre**. Los alumnos actuales que la abonan hasta esa fecha conservan su día y horario; los demás horarios se disponen según cómo se armen los grupos. Reserva tu lugar para todo el año. La abonás desde el botón "Abonar matrícula" de la sección de cursos.';
+    return 'La matrícula 2027 cuesta **$40.000**. Ese valor rige hasta el **21 de diciembre**. Los alumnos actuales que la abonan hasta esa fecha conservan su día y horario; los demás horarios se disponen según cómo se armen los grupos. Reserva tu lugar para todo el año. La abonás desde el botón "Abonar matrícula" de la sección de cursos.';
   if (has('inscrib','anot','empez','sumar','reservar'))
     return 'Es muy fácil: 1) hacé el test de nivel si no sabés tu nivel, 2) elegí tu curso y tocá "Inscribirme", 3) tocá "Seguir con mi matrícula" y completá tus datos en el Campus, 4) aboná la matrícula (tarjeta, QR Cuenta DNI o transferencia) y te llega la confirmación por mail. ¡Y listo! [[TEST]]';
   if (has('falt','ausen','grab'))
