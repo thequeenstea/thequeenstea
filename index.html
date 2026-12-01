@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,700;1,9..144,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 /* ===================== PALETA Y BASE ===================== */
@@ -1805,6 +1805,41 @@ main,section,footer{overflow-x:clip}
 .c-price .pop{animation:fadeUp .35s ease both}
 @media (max-width:980px){.campus-grid,.shop-grid{grid-template-columns:repeat(2,1fr)}.shop-band{grid-template-columns:1fr;padding:30px}}
 @media (max-width:560px){.campus-grid,.shop-grid{grid-template-columns:1fr}}
+/* ===== Tarjeta del curso: versión editorial (Fraunces + Outfit, colores de marca) ===== */
+.trail-card{--serif:'Fraunces',Georgia,serif;--sans:'Outfit','Plus Jakarta Sans',system-ui,sans-serif;font-family:var(--sans);background:linear-gradient(160deg,#fff 55%,#E7F8F6);border:0;border-radius:32px;padding:42px 42px 36px;gap:42px;grid-template-columns:auto 1.2fr 1fr;box-shadow:0 44px 80px -36px rgba(0,0,0,.8)}
+.trail-card::after{font-family:var(--serif);font-style:italic;font-weight:800;font-size:11rem;color:rgba(65,193,186,.1);right:14px;bottom:-40px;letter-spacing:-.04em}
+.trail-card .tc-tag{font-family:var(--serif);font-style:italic;font-weight:800;font-size:clamp(3.4rem,6.5vw,5.6rem);line-height:.95;letter-spacing:-.04em;padding-right:.12em;background:linear-gradient(135deg,#192c3f 15%,#1f8187 70%,#41c1ba);-webkit-background-clip:text;background-clip:text;color:transparent}
+.trail-card .pill{font-family:var(--sans);font-weight:600;letter-spacing:.01em}
+.trail-card .tc-main h4{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.08;letter-spacing:-.02em;color:#192c3f;margin:0 0 14px}
+.trail-card .tc-main h4::after{content:"";display:block;width:46px;height:4px;border-radius:4px;background:#41c1ba;margin-top:12px}
+.trail-card .tc-desc{font-family:var(--sans);font-size:1.08rem;line-height:1.55;color:#4b5b6e;margin:0 0 18px}
+.trail-card .d-list{border-top:1px dashed #bfe3e0;padding-top:16px;gap:10px;font-size:1rem;color:#243447}
+.trail-card .d-list li{padding-left:34px}
+.trail-card .d-list li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:rgba(65,193,186,.22);color:#0e8a82;display:grid;place-items:center;font-size:.72rem;top:1px}
+.trail-card .d-price{background:linear-gradient(145deg,#192c3f,#1f4157);color:#fff;border-radius:22px;padding:20px 22px;gap:0;flex-wrap:nowrap;box-shadow:0 18px 34px -20px rgba(25,44,63,.9)}
+.trail-card .d-price > div{flex:1}
+.trail-card .d-price > div + div{border-left:1px solid rgba(255,255,255,.16);padding-left:20px;margin-left:20px}
+.trail-card .d-price small{color:#a8bdcc;font-family:var(--sans);font-size:.85rem}
+.trail-card .d-price strong{font-family:var(--serif);font-weight:700;font-size:1.85rem;letter-spacing:-.02em;color:#fff;margin:2px 0}
+.trail-card .d-price > div:first-child strong{color:#5fd4cc}
+.trail-card .tc-when{background:#fff;color:#192c3f;border:1.5px solid #cdeeea;box-shadow:0 12px 26px -20px rgba(25,44,63,.6)}
+.trail-card .tc-when p{font-family:var(--sans);font-weight:600;font-size:.95rem;color:#192c3f}
+.trail-card .tc-cal{background:#192c3f;color:#fff;box-shadow:none}
+.trail-card .tc-cal i{background:#41c1ba;color:#0d2b33}
+.trail-card .tc-cal b{font-family:var(--serif);font-weight:700;color:#fff}
+.trail-card .tc-slots li{background:#EEFAF9;border:1px solid #cdeeea;color:#192c3f;font-family:var(--sans)}
+.trail-card .tc-slots .i{color:#0e8a82}
+.trail-card .tc-slots.v2 small{color:#4b5b6e;opacity:1;font-weight:500}
+.trail-card .tc-side .btn{background:#41c1ba;color:#0d2b33;font-family:var(--sans);font-weight:700;font-size:1.06rem;padding:18px 26px;box-shadow:0 16px 30px -12px rgba(65,193,186,.95)}
+.trail-card .tc-side .btn::after{content:"→";font-size:1.2rem;transition:transform .25s}
+.trail-card .tc-side .btn:hover{background:#5fd4cc;transform:translateY(-2px)}
+.trail-card .tc-side .btn:hover::after{transform:translateX(5px)}
+.trail-card .tc-nav{font-family:var(--serif);font-weight:700;color:#4b5b6e}
+.trail-card .tc-nav button{border:1.5px solid #cdeeea;color:#192c3f;font-family:var(--sans)}
+.trail-card .tc-nav button:hover:not([disabled]){background:#192c3f;color:#fff;border-color:#192c3f}
+.trail-card > .tc-bar{background:#dff3f1}
+.trail-card .tc-bar i{background:linear-gradient(90deg,#41c1ba,#192c3f)}
+@media (max-width:980px){.trail-card{grid-template-columns:1fr;gap:18px;padding:28px 22px}.trail-card .tc-tag{font-size:3.4rem}.trail-card .d-price strong{font-size:1.55rem}.trail-card::after{font-size:6.5rem}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y44F56JVRP"></script>
