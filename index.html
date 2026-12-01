@@ -811,10 +811,10 @@ h2{font-size:clamp(2.3rem,4.8vw,3.9rem)}
 .recon h3{margin:0 0 8px;font-size:1.7rem;color:#fff;line-height:1.15}
 .recon p{margin:0;color:rgba(255,255,255,.86);font-size:1rem;line-height:1.6;max-width:62ch}
 .recon p b{color:#41c1ba}
-.recon-grid{list-style:none;margin:28px 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.recon-grid{list-style:none;margin:28px 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .recon-grid li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 10px 18px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);cursor:default;transition:transform .3s cubic-bezier(.2,1.3,.4,1),background .25s,border-color .25s,box-shadow .25s;opacity:0;transform:translateY(22px)}
 .recon.in .recon-grid li{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,1.3,.4,1)}
-.recon.in .recon-grid li:nth-child(2){transition-delay:.12s}.recon.in .recon-grid li:nth-child(3){transition-delay:.24s}.recon.in .recon-grid li:nth-child(4){transition-delay:.36s}.recon.in .recon-grid li:nth-child(5){transition-delay:.48s}
+.recon.in .recon-grid li:nth-child(2){transition-delay:.12s}.recon.in .recon-grid li:nth-child(3){transition-delay:.24s}.recon.in .recon-grid li:nth-child(4){transition-delay:.36s}.recon.in .recon-grid li:nth-child(5){transition-delay:.48s}.recon.in .recon-grid li:nth-child(6){transition-delay:.6s}
 .recon.in .recon-grid li:hover{transform:translateY(-8px) scale(1.03);transition-delay:0s;background:rgba(65,193,186,.2);border-color:#41c1ba;box-shadow:0 18px 34px -18px rgba(65,193,186,.7)}
 .recon-grid li span{font-size:2.6rem;line-height:1;margin-bottom:8px;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
 .recon-grid li:hover span{transform:scale(1.3) rotate(-8deg)}
@@ -901,6 +901,9 @@ h2{font-size:clamp(2.3rem,4.8vw,3.9rem)}
 .mat-price strong{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,7vw,5.4rem);line-height:1;letter-spacing:-.04em}
 .mat-price span{color:#C9D3EE;font-weight:600}
 .mat-count{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;margin-bottom:26px}
+.mat-2x1{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 18px 10px 10px;border-radius:999px;background:#fff;color:#192c3f;font-weight:800;position:relative;z-index:1;box-shadow:0 14px 28px -14px rgba(25,44,63,.7);max-width:max-content}
+.mat-2x1[hidden]{display:none}
+.mat-2x1 b{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:999px;background:#41c1ba;font-size:1.3rem;font-weight:900;letter-spacing:-.02em;color:#192c3f}
 .mat-count i{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
 .mat-list{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px;position:relative;z-index:1}
 .mat-list li{display:flex;gap:12px;align-items:center;color:#E3EAFB}
@@ -1873,7 +1876,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
         <button class="btn btn-accent js-open-test">Hacer el test de nivel gratis</button>
         <a href="#cursos" class="btn btn-line">Ver cursos</a>
       </div>
-      <a class="recon-pill" href="#reconocimiento">🎖️ <span><b>10% extra</b> · 👵 jubilados · 🩺 salud · 🚒 bomberos · 👮 policía · 👩‍🏫 docentes</span></a>
+      <a class="recon-pill" href="#reconocimiento">🎖️ <span><b>10% extra</b> · 👵 jubilados · 🩺 salud · 🚒 bomberos · 👮 policía · 👩‍🏫 docentes · 🎓 estudiantes</span></a>
       <div class="proof">
         <div class="proof-av" aria-hidden="true"><span>LM</span><span>RG</span><span>SP</span><span>+</span></div>
         <small><b>★★★★★</b><br>Más de 10 años enseñando inglés</small>
@@ -1941,6 +1944,8 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
         <span class="mat-tag">Matrícula 2027</span>
         <div class="mat-price"><strong>$35.000</strong><span>para reservar tu lugar</span></div>
         <div class="mat-same"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Alumnos actuales: conservan su día y horario</div>
+        <div class="mat-same"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Los cursos comienzan o se reanudan en marzo y van hasta diciembre</div>
+        <div class="mat-2x1" id="promo2x1" hidden><b>2x1</b><span>Matriculate con alguien y pagan una sola matrícula</span></div>
         <div class="mat-count" id="matCount"><i></i><span>Valor válido hasta el 21 de diciembre</span></div>
         <div class="mat-clock" id="matClock" hidden aria-label="Tiempo restante">
           <div><b data-u="d">00</b><small>días</small></div><div><b data-u="h">00</b><small>horas</small></div><div><b data-u="m">00</b><small>min</small></div><div><b data-u="s">00</b><small>seg</small></div>
@@ -1960,7 +1965,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
           <li><b>Pagás como prefieras</b><span>Con cualquiera de estos medios.</span></li>
           <li><b>Te llega la confirmación</b><span>Por mail, con tu comprobante.</span></li>
         </ol>
-        <p class="recon-note">🎖️ 👵 🩺 🚒 👮 👩‍🏫 ¿Jubilado/a, salud, bomberos, policía o docente? Tenés <a href="#reconocimiento">10% de descuento extra</a> en tus cuotas.</p>
+        <p class="recon-note">🎖️ 👵 🩺 🚒 👮 👩‍🏫 🎓 ¿Jubilado/a, salud, bomberos, policía, docente o estudiante universitario/terciario? Tenés <a href="#reconocimiento">10% de descuento extra</a> en tus cuotas.</p>
         <p class="mat-fac"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>Todos los pagos cuentan con su factura correspondiente.</span></p>
       </div>
     </div>
@@ -1988,6 +1993,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
         <li><span>🚒</span><b>Bomberos</b><em>−10%</em><small>voluntarios y de carrera</small></li>
         <li><span>👮</span><b>Policía</b><em>−10%</em><small>y fuerzas del Estado</small></li>
         <li><span>👩‍🏫</span><b>Docentes</b><em>−10%</em><small>de todos los niveles</small></li>
+        <li><span>🎓</span><b>Estudiantes</b><em>−10%</em><small>universitarios y de terciario</small></li>
       </ul>
     </div>
 
@@ -2367,8 +2373,8 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
         <div class="faq-a"><div><p>Sí. Preparamos para Cambridge First (B2), Advanced (C1) y Proficiency (C2), y para IELTS. Practicás las cuatro habilidades con exámenes estilo Cambridge y correcciones de Writing dentro del campus.</p></div></div>
       </div>
       <div class="faq-item" data-cat="cursos">
-        <button class="faq-q" aria-expanded="false"><span class="faq-ic"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><span class="faq-t">¿Tienen descuentos para jubilados, personal de salud, bomberos o docentes?</span><span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div><p>Sí: 10% de descuento en las cuotas para jubilados y pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado y docentes. Se suma a los demás descuentos. Lo pedís al pagar la matrícula (o desde tu cuenta del Campus si ya sos alumno/a), subís tu certificado, lo verificamos y el descuento queda cargado en tu cuenta. Es personal, no se transfiere, y se renueva cada año.</p></div></div>
+        <button class="faq-q" aria-expanded="false"><span class="faq-ic"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><span class="faq-t">¿Tienen descuentos para jubilados, personal de salud, bomberos, docentes o estudiantes?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div><p>Sí: 10% de descuento en las cuotas para jubilados y pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado, docentes y estudiantes universitarios o de terciario (con constancia de alumno/a regular; solo para cursos regulares). Se suma a los demás descuentos. Lo pedís al pagar la matrícula (o desde tu cuenta del Campus si ya sos alumno/a), subís tu certificado, lo verificamos y el descuento queda cargado en tu cuenta. Es personal, no se transfiere, y se renueva cada año.</p></div></div>
       </div>
       <div class="faq-item" data-cat="cursos">
         <button class="faq-q" aria-expanded="false"><span class="faq-ic"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><span class="faq-t">¿Dan clases individuales?</span><span class="plus" aria-hidden="true">+</span></button>
@@ -2418,7 +2424,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
           <a href="#cursos" class="btn btn-line">Ver cursos</a>
         </div>
         <ul class="fin-pts"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Test gratuito</li><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>15 a 20 minutos</li><li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Te orientamos por WhatsApp</li></ul>
-        <a class="recon-pill" href="#reconocimiento">🎖️ <span><b>10% de descuento extra</b> · 👵 jubilados · 🩺 salud · 🚒 bomberos · 👮 policía · 👩‍🏫 docentes</span></a>
+        <a class="recon-pill" href="#reconocimiento">🎖️ <span><b>10% de descuento extra</b> · 👵 jubilados · 🩺 salud · 🚒 bomberos · 👮 policía · 👩‍🏫 docentes · 🎓 estudiantes</span></a>
       </div>
       <div class="fin-vis" aria-hidden="true">
         <div class="fin-stairs"><div class="st" style="--h:30%"><b>A1</b></div><div class="st" style="--h:44%"><b>A2</b></div><div class="st" style="--h:58%"><b>B1</b></div><div class="st" style="--h:72%"><b>B2</b></div><div class="st" style="--h:86%"><b>C1</b></div><div class="st" style="--h:100%"><b>C2</b></div></div>
@@ -2488,7 +2494,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
       <div class="mini-chart" id="rChart" aria-hidden="true"></div>
       <div class="reco" id="rReco"></div>
       <div class="rec" id="rRec"></div>
-      <p class="recon-note" style="text-align:center">🎖️ 👵 🩺 🚒 👮 👩‍🏫 ¿Jubilado/a, salud, bomberos, policía o docente? Tenés <b>10% de descuento extra</b> en tus cuotas.</p>
+      <p class="recon-note" style="text-align:center">🎖️ 👵 🩺 🚒 👮 👩‍🏫 🎓 ¿Jubilado/a, salud, bomberos, policía, docente o estudiante universitario/terciario? Tenés <b>10% de descuento extra</b> en tus cuotas.</p>
       <label class="field"><span>Tu nombre completo</span><input type="text" id="rName" placeholder="Ej: Ana López" autocomplete="name"></label>
       <a href="#" id="rWa" class="btn btn-wa" style="width:100%;display:none" target="_blank" rel="noopener">Enviar mi resultado por WhatsApp</a>
       <button class="btn btn-ghost" id="rRestart" style="width:100%;margin-top:10px">Volver a empezar</button>
@@ -2519,7 +2525,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
     <div class="opts-row"><span>Clases este mes</span>
       <div class="seg full" data-group="classes"><span class="thumb"></span><button data-val="3">3</button><button data-val="4">4</button><button data-val="5">5</button></div>
     </div>
-    <label class="rec-opt" id="recOpt"><input type="checkbox" id="recChk"><span class="rec-emo" aria-hidden="true">🎖️</span><span class="rec-txt"><b>Soy jubilado/a, de salud, bombero/a, policía o docente</b><small>Sumá tu 10% de descuento extra 👵 🩺 🚒 👮 👩‍🏫 (después subís tu certificado)</small></span><span class="rec-sw" aria-hidden="true"></span></label>
+    <label class="rec-opt" id="recOpt"><input type="checkbox" id="recChk"><span class="rec-emo" aria-hidden="true">🎖️</span><span class="rec-txt"><b>Soy jubilado/a, de salud, bombero/a, policía, docente o estudiante universitario/terciario</b><small>Sumá tu 10% de descuento extra 👵 🩺 🚒 👮 👩‍🏫 🎓 (después subís tu certificado)</small></span><span class="rec-sw" aria-hidden="true"></span></label>
     <div class="calc">
       <div class="calc-line"><span id="cUnitLbl">Valor por clase</span><strong id="cUnit"></strong></div>
       <div class="calc-line save" id="cRecRow" style="display:none"><span>🎖️ Tu descuento del 10%</span><span id="cRec"></span></div>
@@ -3614,7 +3620,7 @@ const INFO_GENERAL = [
   '- Material incluido: e-books actualizados, audios y aula virtual las 24 hs. Sin costos extra de libros durante el año.',
   '- Matrícula 2027: $35.000. Es el valor hasta el 21 de diciembre. Mis alumnos actuales que la abonan hasta esa fecha conservan su día y horario; el resto de los horarios se disponen según cómo se armen los grupos. Se abona en https://campus.thequeenstea.com.ar/tienda/matricula-2027',
   '- Clases individuales: desde $50.000 por clase; el valor sube con el nivel, a la par de los cursos grupales; horario fijo (mismo día y hora todas las semanas), de lunes a viernes hasta las 21; se abona el mes completo (sin descuento de reconocimiento; clase suelta +15%); se eligen al menos 4 franjas y se confirman por WhatsApp (pocos cupos). Los cursos grupales son la mejor opción. Se piden en https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales',
-  '- Reconocimiento: 10% de descuento en las cuotas para jubilados/pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado y docentes. Se suma a los demás descuentos. Es personal e intransferible, se pide con un certificado al pagar la matrícula o desde la cuenta del Campus, y se renueva cada año.',
+  '- Reconocimiento: 10% de descuento en las cuotas para jubilados/pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado, docentes y estudiantes universitarios o de terciario (solo cursos regulares). Se suma a los demás descuentos. Es personal e intransferible, se pide con un certificado al pagar la matrícula o desde la cuenta del Campus, y se renueva cada año.',
   '- Pack mensual: se abona el mes completo y la cuota depende de cuántas clases tenga el mes (3, 4 o 5). El beneficio del pack no aplica si se abona el mismo día de la clase.',
   '- Pago por clase: cuesta 15% más en pesos, o USD 5 más por clase desde el exterior.',
   '- Las clases se abonan 24 hs antes. Las ausencias se abonan igual; se comparte el material trabajado y la grabación si la clase fue grabada. Tolerancia de espera: 15 minutos. Hay tareas semanales.',
@@ -3646,13 +3652,13 @@ function respuestaLocal(q){
   if (has('individual','particular','uno a uno','1 a 1','1:1'))
     return 'Sí, tenemos **clases individuales** con pocos cupos: **desde $50.000 por clase**, y el valor sube con el nivel, a la par de los cursos grupales. Tenés un día y horario fijo todas las semanas, de lunes a viernes hasta las 21, y se abona el mes completo (sin descuento de reconocimiento). Elegís al menos 4 franjas que te sirvan y te confirmamos por WhatsApp. Igual, los cursos grupales son la mejor opción: practicás con compañeros y el valor por clase es mucho menor. Pedilo acá: https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales';
   if (has('precio','cuesta','cuanto','valor','cuota','sale','pagar','pago'))
-    return `Los valores son por clase con el pack mensual: ${abiertos.map(c => `**${c.name}** ${money(c.price, 'ars')}`).join(', ')}. La cuota depende de cuántas clases tenga el mes (3, 4 o 5). La matrícula 2027 está a **$30.000** hasta el 31 de diciembre. [[TEST]]`;
+    return `Los valores son por clase con el pack mensual: ${abiertos.map(c => `**${c.name}** ${money(c.price, 'ars')}`).join(', ')}. La cuota depende de cuántas clases tenga el mes (3, 4 o 5). La matrícula 2027 está a **$35.000** hasta el 21 de diciembre. Los cursos comienzan o se reanudan en marzo y van hasta diciembre. [[TEST]]`;
   if (has('horario','dia','cuando','hora'))
     return `Estos son los grupos con cupos abiertos: ${abiertos.map(c => `**${c.name}** los ${c.sched}`).join('; ')}. Los demás están completos y abren nuevos horarios pronto. [[TEST]]`;
   if (has('nivel','test','examen'))
     return 'Hacé nuestro test de nivel gratis: son 120 preguntas y tarda unos 15 a 20 minutos. Al terminar te mostramos tu nivel y el curso ideal para vos. [[TEST]]';
   if (has('jubil','salud','medic','enfermer','bombero','policia','docente','maestr','profesor','reconocimiento'))
-    return 'Tenemos un **10% de descuento** en las cuotas para jubilados y pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado y docentes. Se suma a los demás descuentos. Lo pedís al pagar la matrícula (o desde tu cuenta si ya sos alumno/a), subís tu certificado, lo verificamos y queda cargado en tu cuenta. Es personal e intransferible y se renueva cada año.';
+    return 'Tenemos un **10% de descuento** en las cuotas para jubilados y pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado, docentes y estudiantes universitarios o de terciario (solo cursos regulares). Se suma a los demás descuentos. Lo pedís al pagar la matrícula (o desde tu cuenta si ya sos alumno/a), subís tu certificado, lo verificamos y queda cargado en tu cuenta. Es personal e intransferible y se renueva cada año.';
   if (has('matricula'))
     return 'La matrícula 2027 cuesta **$35.000**. Ese valor rige hasta el **21 de diciembre**. Los alumnos actuales que la abonan hasta esa fecha conservan su día y horario; los demás horarios se disponen según cómo se armen los grupos. Reserva tu lugar para todo el año. La abonás desde el botón "Abonar matrícula" de la sección de cursos.';
   if (has('inscrib','anot','empez','sumar','reservar'))
@@ -3763,6 +3769,12 @@ refreshSegs();
 function go(){r.classList.add('in');if(!n||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var t=+n.dataset.to,s=performance.now();(function f(now){var k=Math.min(1,(now-s)/1100);n.textContent=Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)}
 if(!('IntersectionObserver' in window)){r.classList.add('in');return}
 var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.25});o.observe(r)})();
+</script>
+<script>
+// Promo 2x1: se muestra solo cuando la prendés en el panel del Campus (Tienda)
+fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r){return r.json()}).then(function(d){
+  if(d && d.activa){ var e=document.getElementById('promo2x1'); if(e) e.hidden=false; }
+}).catch(function(){});
 </script>
 </body>
 </html>
