@@ -2736,7 +2736,11 @@ function pedirAviso(c){
     } catch { msg.style.color = '#b91c1c'; msg.textContent = 'No pudimos guardarlo. Probá de nuevo o escribinos por WhatsApp.'; ok.disabled = false; ok.textContent = 'Avisarme'; }
   };
 }
-function handleCourse(c){ c.full || (c.pronto && !c.live) ? pedirAviso(c) : openReg(c); }
+function handleCourse(c){
+  if (c.full || (c.pronto && !c.live)) return pedirAviso(c);
+  // Va directo a la matrícula: ahí se ve todo el detalle de precios, descuentos y horarios
+  location.href = 'https://campus.thequeenstea.com.ar/tienda/matricula-2027?nivel=' + encodeURIComponent(NIVEL_API[c.code] || '');
+}
 $('#tabSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   state.tab = b.dataset.tab; setSeg($('#tabSeg'), b); tr.auto = false; trailBuild(0);
