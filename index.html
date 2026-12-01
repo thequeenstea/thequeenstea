@@ -692,6 +692,11 @@ footer nav a:hover{color:#fff;text-decoration:underline}
 .tc-slots{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .tc-slots li{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-size:.84rem;font-weight:700}
 .tc-slots .i{width:15px;height:15px;color:var(--accent)}
+.tc-slots.v2{flex-direction:column;gap:7px}
+.tc-slots.v2 li{border-radius:14px;padding:8px 12px;align-items:center;width:100%}
+.tc-slots.v2 span{display:block;line-height:1.25}
+.tc-slots.v2 small{display:block;font-weight:600;font-size:.74rem;opacity:.85}
+.tc-slots.v2 li.off{opacity:.5}
 .ccard .btn{width:100%}
 
 .pay-row{background:var(--paper);border-radius:var(--radius);padding:22px 26px;margin:0 0 26px;display:grid;gap:12px}
@@ -2790,7 +2795,9 @@ function trailSelect(i, first){
 function trailCard(first){
   const c = trList()[tr.i], list = trList();
   const estado = c.pronto ? '<span class="pill soon">Próximamente</span>' : c.full ? '<span class="pill full">Completo</span>' : c.estado === 'nuevo' ? '<span class="pill open">🆕 Curso nuevo</span>' : c.estado === 'empezado' ? '<span class="pill open">Ya empezó · podés sumarte</span>' : '<span class="pill open">Cupos abiertos</span>';
-  const slots = c.live && c.sched ? c.sched.split(/ y (?=[A-ZÁÉÍÓÚ])/) : [];
+  const iniTxt = i => i === 'comienza' ? 'Comienza en marzo' : i === 'reanuda' ? 'Se reanuda en marzo' : 'Comienza o se reanuda en marzo';
+  const estTxt = e => ({ nuevo:'Curso nuevo', empezado:'Ya empezó · podés sumarte', completo:'Sin lugar', pronto:'Próximamente' }[e] || 'Hay lugar');
+  const slots = c.live && c.slots && c.slots.length ? c.slots : [];
   const anio = new Date().getFullYear() + (new Date().getMonth() >= 2 ? 1 : 0);
   const cuando = c.estado === 'nuevo' ? 'Curso nuevo · comienza en marzo' : c.estado === 'empezado' ? 'Ya empezó, podés sumarte · se reanuda en marzo' : 'Comienza o se reanuda en marzo';
   const reloj = '<svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>';
@@ -2800,7 +2807,7 @@ function trailCard(first){
        <div><small>Clase suelta</small><strong>${money(state.cur === 'usd' ? c.usd + RECARGO_POR_CLASE_USD : c.price * RECARGO_POR_CLASE_ARS, state.cur)}</strong><small>por clase</small></div></div>
        ${c.full ? '<p class="d-sched">Grupo completo, nuevos horarios pronto.</p>' : `<div class="tc-when">
          <div class="tc-cal" aria-hidden="true"><i>MARZO</i><b>${anio}</b></div>
-         <div><p>${cuando}</p>${slots.length ? `<ul class="tc-slots">${slots.map(x => `<li>${reloj}${x}</li>`).join('')}</ul>` : `<ul class="tc-slots"><li>${reloj}${c.sched}</li></ul>`}</div>
+         <div><p>${slots.length ? 'Elegí tu día y horario al inscribirte' : cuando}</p>${slots.length ? `<ul class="tc-slots v2">${slots.map(x => `<li class="${x.estado === 'completo' ? 'off' : ''}">${reloj}<span><b>${x.dia} ${x.hora} hs</b><small>${iniTxt(x.inicio)} · ${estTxt(x.estado)}</small></span></li>`).join('')}</ul>` : `<ul class="tc-slots"><li>${reloj}${c.sched}</li></ul>`}</div>
        </div>`}`;
   trCard.dataset.tag = c.tag;
   trCard.innerHTML = `
@@ -2871,7 +2878,9 @@ trailBuild(0);
         c.estado = a.estado;
         c.sinCrear = a.creado === false;
         if (a.precio){ c.price = a.precio; c.usd = a.usd || c.usd || Math.round(a.precio / 1200); c.live = !!a.horario; }
-        if (a.horario) c.sched = a.horario;
+        c.slots = lista.flatMap(x => (x.horarios || []).map(h => ({ ...h, estado: h.estado || x.estado })));
+        if (c.slots.length){ c.sched = c.slots.map(h => h.dia + ' ' + h.hora + ' hs').join(' y '); if (c.slots.every(h => h.estado === 'completo')) c.full = true; }
+        else if (a.horario) c.sched = a.horario;
         if (!c.sched) c.sched = 'A coordinar';
         if (!c.price) { c.pronto = true; c.live = false; }
       });
