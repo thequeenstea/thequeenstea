@@ -1,0 +1,127 @@
+/* Páginas de exámenes — The Queen's Tea (misma paleta que la home) */
+:root{
+  --ink:#0E1F4D;--royal:#224097;--blue:#3E6BE0;--sky:#41C1BA;--accent:#5FD4CC;
+  --paper:#F4F7FD;--white:#fff;--muted:#56627F;--line:#DCE3F2;--wa:#1FAF55;
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px}
+h3{font-size:1.2rem}
+p{margin:0 0 12px}
+section{padding:80px 0}
+.kicker{display:inline-block;font-weight:700;font-size:.92rem;color:var(--royal);margin-bottom:12px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:62ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:var(--ink);box-shadow:0 12px 30px -10px rgba(95,212,204,.7)}
+.btn-accent:hover{background:#86E3DD}
+.btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.btn-line:hover{box-shadow:inset 0 0 0 2px #fff}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--royal)}
+.btn-wa{background:var(--wa);color:#fff}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 30px -20px rgba(14,31,77,.5)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .logo{flex:none;width:42px;height:42px;border-radius:50%;background:#fff url("/img/logo.png") center/cover no-repeat;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+.brand b{font-family:var(--display);font-size:1.15rem;letter-spacing:-.02em;display:block;line-height:1.1}
+.brand small{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
+.nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.95rem}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--royal)}
+.nav .btn{padding:11px 20px;font-size:.92rem}
+@media (max-width:860px){.nav a:not(.btn){display:none}}
+@media (max-width:420px){.brand small{display:none}.nav .btn{padding:10px 14px}}
+
+/* Migas */
+.crumbs{font-size:.88rem;color:rgba(255,255,255,.75);margin-bottom:22px}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+
+/* Hero */
+.hero{background:radial-gradient(circle at 85% 20%,rgba(65,193,186,.35),transparent 45%),linear-gradient(135deg,#0E1F4D 0%,#192c3f 60%,#224097 130%);color:#fff;padding:64px 0 76px}
+.hero .kicker{color:var(--accent)}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{color:rgba(255,255,255,.82);margin-top:18px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:44px}
+.fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
+.fact strong{display:block;font-family:var(--display);font-size:1.45rem;line-height:1.1}
+.fact small{color:rgba(255,255,255,.72);font-weight:600}
+
+/* Formato del examen */
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:30px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.paper .time{display:inline-block;background:rgba(65,193,186,.16);color:#0f6e69;font-weight:700;font-size:.85rem;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.paper h3{margin-bottom:8px}
+.paper p{color:var(--muted);font-size:.97rem;margin:0}
+.src{font-size:.85rem;color:var(--muted);margin-top:18px}
+
+/* Cómo te preparamos */
+.prep{background:#fff}
+.prep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
+.prep-card{border-radius:20px;padding:24px;background:var(--paper)}
+.prep-card .ic{width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
+.prep-card p{color:var(--muted);margin:6px 0 0}
+.split{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:34px}
+.split > div{border-radius:20px;padding:22px 24px}
+.split .us{background:var(--ink);color:#fff}
+.split .ex{background:#fff;border:2px dashed var(--line)}
+.split small{display:block;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-bottom:4px}
+.split p{margin:6px 0 0;opacity:.85}
+.split .arrow{font-size:1.6rem;color:var(--sky);text-align:center}
+@media (max-width:700px){.split{grid-template-columns:1fr}.split .arrow{transform:rotate(90deg)}}
+
+/* Para quién */
+.who{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.who ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.who li{display:flex;gap:12px;align-items:flex-start}
+.who li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:.85rem;margin-top:2px}
+.lvl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.lvl h3{margin-bottom:10px}
+.lvl p{color:var(--muted)}
+.lvl .btn{margin-top:8px}
+@media (max-width:800px){.who{grid-template-columns:1fr}}
+
+/* Preguntas frecuentes */
+.faq{background:#fff}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.06rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--royal);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin:12px 0 0;max-width:75ch}
+.faq-list{margin-top:20px;max-width:860px}
+
+/* Otros exámenes */
+.others{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px}
+.others a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:border-color .2s,transform .2s}
+.others a:hover{border-color:var(--sky);transform:translateY(-2px)}
+.others b{display:block;font-family:var(--display);font-size:1.15rem}
+.others span{color:var(--muted);font-size:.92rem}
+
+/* CTA final */
+.cta{background:linear-gradient(135deg,#0E1F4D,#224097);color:#fff;border-radius:28px;padding:48px 36px;text-align:center}
+.cta p{color:rgba(255,255,255,.82);max-width:56ch;margin:12px auto 0}
+.cta .hero-ctas{justify-content:center}
+
+/* Footer */
+footer{background:var(--ink);color:rgba(255,255,255,.8);padding:44px 0 30px;font-size:.93rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer nav{display:flex;flex-direction:column;gap:6px}
+footer h4{color:#fff;margin:0 0 6px;font-size:.95rem}
+.note{font-size:.82rem;color:rgba(255,255,255,.6);margin-top:26px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
