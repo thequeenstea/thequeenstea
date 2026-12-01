@@ -684,6 +684,14 @@ footer nav a:hover{color:#fff;text-decoration:underline}
 .d-price strong{display:block;font-family:var(--display);font-size:1.35rem;line-height:1.15}
 .d-price small{display:block;color:var(--muted);font-size:.8rem}
 .d-sched{margin:-4px 0 14px;font-weight:600;font-size:.9rem}
+.tc-when{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,var(--ink),var(--royal));color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.tc-when p{margin:0 0 8px;font-weight:700;font-size:.88rem;line-height:1.3}
+.tc-cal{width:62px;border-radius:12px;background:#fff;color:var(--ink);text-align:center;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.tc-cal i{display:block;background:var(--accent);font-style:normal;font-weight:800;font-size:.66rem;letter-spacing:.08em;padding:4px 0;color:var(--ink)}
+.tc-cal b{display:block;font-family:var(--display);font-size:1.35rem;line-height:1;padding:9px 0 10px}
+.tc-slots{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tc-slots li{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-size:.84rem;font-weight:700}
+.tc-slots .i{width:15px;height:15px;color:var(--accent)}
 .ccard .btn{width:100%}
 
 .pay-row{background:var(--paper);border-radius:var(--radius);padding:22px 26px;margin:0 0 26px;display:grid;gap:12px}
@@ -2723,7 +2731,7 @@ function pedirAviso(c){
     } catch { msg.style.color = '#b91c1c'; msg.textContent = 'No pudimos guardarlo. Probá de nuevo o escribinos por WhatsApp.'; ok.disabled = false; ok.textContent = 'Avisarme'; }
   };
 }
-function handleCourse(c){ c.full || c.pronto ? pedirAviso(c) : openReg(c); }
+function handleCourse(c){ c.full || (c.pronto && !c.live) ? pedirAviso(c) : openReg(c); }
 $('#tabSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   state.tab = b.dataset.tab; setSeg($('#tabSeg'), b); tr.auto = false; trailBuild(0);
@@ -2782,11 +2790,18 @@ function trailSelect(i, first){
 function trailCard(first){
   const c = trList()[tr.i], list = trList();
   const estado = c.pronto ? '<span class="pill soon">Próximamente</span>' : c.full ? '<span class="pill full">Completo</span>' : c.estado === 'nuevo' ? '<span class="pill open">🆕 Curso nuevo</span>' : c.estado === 'empezado' ? '<span class="pill open">Ya empezó · podés sumarte</span>' : '<span class="pill open">Cupos abiertos</span>';
+  const slots = c.live && c.sched ? c.sched.split(/ y (?=[A-ZÁÉÍÓÚ])/) : [];
+  const anio = new Date().getFullYear() + (new Date().getMonth() >= 2 ? 1 : 0);
+  const cuando = c.estado === 'nuevo' ? 'Curso nuevo · comienza en marzo' : c.estado === 'empezado' ? 'Ya empezó, podés sumarte · se reanuda en marzo' : 'Comienza o se reanuda en marzo';
+  const reloj = '<svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>';
   const precio = c.pronto && !c.live
     ? '<div class="d-price"><strong>Valores y horarios pronto</strong><small>Reservá tu lugar con la matrícula 2027 y te avisamos primero.</small></div>'
     : `<div class="d-price"><div><small>Pack mensual</small><strong>${money(state.cur === 'usd' ? c.usd : c.price, state.cur)}</strong><small>por clase</small></div>
        <div><small>Clase suelta</small><strong>${money(state.cur === 'usd' ? c.usd + RECARGO_POR_CLASE_USD : c.price * RECARGO_POR_CLASE_ARS, state.cur)}</strong><small>por clase</small></div></div>
-       <p class="d-sched">${c.full ? 'Grupo completo, nuevos horarios pronto.' : 'Horario: ' + c.sched}<br><b>Comienza o se reanuda en marzo.</b></p>`;
+       ${c.full ? '<p class="d-sched">Grupo completo, nuevos horarios pronto.</p>' : `<div class="tc-when">
+         <div class="tc-cal" aria-hidden="true"><i>MARZO</i><b>${anio}</b></div>
+         <div><p>${cuando}</p>${slots.length ? `<ul class="tc-slots">${slots.map(x => `<li>${reloj}${x}</li>`).join('')}</ul>` : `<ul class="tc-slots"><li>${reloj}${c.sched}</li></ul>`}</div>
+       </div>`}`;
   trCard.dataset.tag = c.tag;
   trCard.innerHTML = `
     <div class="tc-bar" aria-hidden="true"><i style="width:${(tr.i + 1) / list.length * 100}%"></i></div>
@@ -2796,7 +2811,7 @@ function trailCard(first){
       <ul class="d-list"><li>Clases en vivo, en grupos reducidos</li><li>Campus propio con tareas, notas y material</li><li>Certificado de logro al terminar</li></ul>
     </div>
     <div class="tc-side">${precio}
-      <button class="btn ${c.full || c.pronto || c.sinCrear ? 'btn-accent' : 'btn-primary'}" data-code="${c.code}">${c.pronto || c.full || c.sinCrear ? 'Avisarme cuando abra' : 'Inscribirme'}</button>
+      <button class="btn ${c.full || (c.pronto && !c.live) ? 'btn-accent' : 'btn-primary'}" data-code="${c.code}">${c.full || (c.pronto && !c.live) ? 'Avisarme cuando abra' : 'Inscribirme y reservar con la matrícula'}</button>
       <div class="tc-nav"><button data-nav="-1" aria-label="Nivel anterior" ${tr.i === 0 ? 'disabled' : ''}>←</button><span>${tr.i + 1} / ${list.length}</span><button data-nav="1" aria-label="Nivel siguiente" ${tr.i === list.length - 1 ? 'disabled' : ''}>→</button></div>
     </div>`;
   if (!first){ trCard.classList.remove('swap'); void trCard.offsetWidth; trCard.classList.add('swap'); }
