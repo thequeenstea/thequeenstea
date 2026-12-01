@@ -2781,12 +2781,12 @@ function trailSelect(i, first){
 }
 function trailCard(first){
   const c = trList()[tr.i], list = trList();
-  const estado = c.pronto ? '<span class="pill soon">Próximamente</span>' : c.full ? '<span class="pill full">Completo</span>' : '<span class="pill open">Cupos abiertos</span>';
-  const precio = c.pronto
+  const estado = c.pronto ? '<span class="pill soon">Próximamente</span>' : c.full ? '<span class="pill full">Completo</span>' : c.estado === 'nuevo' ? '<span class="pill open">🆕 Curso nuevo</span>' : c.estado === 'empezado' ? '<span class="pill open">Ya empezó · podés sumarte</span>' : '<span class="pill open">Cupos abiertos</span>';
+  const precio = c.pronto && !c.live
     ? '<div class="d-price"><strong>Valores y horarios pronto</strong><small>Reservá tu lugar con la matrícula 2027 y te avisamos primero.</small></div>'
     : `<div class="d-price"><div><small>Pack mensual</small><strong>${money(state.cur === 'usd' ? c.usd : c.price, state.cur)}</strong><small>por clase</small></div>
        <div><small>Clase suelta</small><strong>${money(state.cur === 'usd' ? c.usd + RECARGO_POR_CLASE_USD : c.price * RECARGO_POR_CLASE_ARS, state.cur)}</strong><small>por clase</small></div></div>
-       <p class="d-sched">${c.full ? 'Grupo completo, nuevos horarios pronto.' : 'Horario: ' + c.sched}</p>`;
+       <p class="d-sched">${c.full ? 'Grupo completo, nuevos horarios pronto.' : 'Horario: ' + c.sched}<br><b>Comienza o se reanuda en marzo.</b></p>`;
   trCard.dataset.tag = c.tag;
   trCard.innerHTML = `
     <div class="tc-bar" aria-hidden="true"><i style="width:${(tr.i + 1) / list.length * 100}%"></i></div>
@@ -2796,7 +2796,7 @@ function trailCard(first){
       <ul class="d-list"><li>Clases en vivo, en grupos reducidos</li><li>Campus propio con tareas, notas y material</li><li>Certificado de logro al terminar</li></ul>
     </div>
     <div class="tc-side">${precio}
-      <button class="btn ${c.full || c.pronto ? 'btn-accent' : 'btn-primary'}" data-code="${c.code}">${c.pronto || c.full ? 'Avisarme cuando abra' : 'Inscribirme'}</button>
+      <button class="btn ${c.full || c.pronto || c.sinCrear ? 'btn-accent' : 'btn-primary'}" data-code="${c.code}">${c.pronto || c.full || c.sinCrear ? 'Avisarme cuando abra' : 'Inscribirme'}</button>
       <div class="tc-nav"><button data-nav="-1" aria-label="Nivel anterior" ${tr.i === 0 ? 'disabled' : ''}>←</button><span>${tr.i + 1} / ${list.length}</span><button data-nav="1" aria-label="Nivel siguiente" ${tr.i === list.length - 1 ? 'disabled' : ''}>→</button></div>
     </div>`;
   if (!first){ trCard.classList.remove('swap'); void trCard.offsetWidth; trCard.classList.add('swap'); }
@@ -2853,10 +2853,12 @@ trailBuild(0);
         if (!a){ c.pronto = true; c.full = false; return; }   // no está marcado para la web: queda como próximamente
         c.pronto = a.estado === 'pronto';
         c.full = a.estado === 'completo';
-        if (a.precio){ c.price = a.precio; c.usd = a.usd || c.usd || Math.round(a.precio / 1200); }
+        c.estado = a.estado;
+        c.sinCrear = a.creado === false;
+        if (a.precio){ c.price = a.precio; c.usd = a.usd || c.usd || Math.round(a.precio / 1200); c.live = !!a.horario; }
         if (a.horario) c.sched = a.horario;
         if (!c.sched) c.sched = 'A coordinar';
-        if (!c.price) c.pronto = true;
+        if (!c.price) { c.pronto = true; c.live = false; }
       });
       trailBuild(tr.i);
     })
