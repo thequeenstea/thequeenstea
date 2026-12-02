@@ -1858,6 +1858,7 @@ main,section,footer{overflow-x:clip}
 .recon-path{width:100%;max-width:460px;align-self:center}
 .recon-cta{width:100%;max-width:460px;align-self:center;margin:0 auto}
 .recon-fine{text-align:center}
+.exam-more{text-align:center;margin:28px auto 0;font-weight:600;max-width:900px}.exam-more a{color:var(--royal);text-decoration:underline;text-underline-offset:3px}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y44F56JVRP"></script>
@@ -2138,6 +2139,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
       <li class="reveal"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg></span><b>Correcciones de Writing</b><p>Con devolución detallada.</p></li>
       <li class="reveal"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><b>Seguimiento de tu progreso</b><p>Habilidad por habilidad.</p></li>
     </ul>
+    <p class="exam-more">Conocé cada examen en detalle: <a href="/cambridge-first/">Cambridge B2 First</a> · <a href="/cambridge-advanced/">Cambridge C1 Advanced</a> · <a href="/cambridge-proficiency/">Cambridge C2 Proficiency</a> · <a href="/ielts/">IELTS</a></p>
     <p class="exam-note">Cambridge English e IELTS son marcas de sus respectivos titulares. The Queen's Tea prepara para estos exámenes y no es el organismo examinador.</p>
   </div>
 </section>
@@ -2512,7 +2514,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
       </div>
       <nav aria-label="Pie de página">
         <h4>Explorá</h4>
-        <a href="#cursos">Cursos</a><a href="#examenes">Exámenes</a><a href="#empresas">Empresas y grupos</a><a href="#nosotros">Nosotros</a><a href="#faq">Preguntas frecuentes</a>
+        <a href="#cursos">Cursos</a><a href="#examenes">Exámenes</a><a href="/cambridge-first/">Preparación Cambridge First</a><a href="/cambridge-advanced/">Preparación Cambridge Advanced</a><a href="/cambridge-proficiency/">Preparación Cambridge Proficiency</a><a href="/ielts/">Preparación IELTS</a><a href="#empresas">Empresas y grupos</a><a href="#nosotros">Nosotros</a><a href="#faq">Preguntas frecuentes</a>
       </nav>
       <nav aria-label="Campus">
         <h4>Campus y tienda</h4>
@@ -3628,6 +3630,7 @@ function closeQuiz(){
   quizOv.classList.remove('open'); lockBody(false);
 }
 $$('.js-open-test').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openQuiz(); }));
+if (location.hash === '#test') { setTimeout(openQuiz, 300); }
 $('#quizClose').addEventListener('click', closeQuiz);
 $('#rRestart').addEventListener('click', startQuiz);
 
