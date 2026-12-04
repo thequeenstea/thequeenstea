@@ -5581,10 +5581,12 @@ updKey(); tick(); renderHoy(); renderTrends(); renderLib(); feedMore(); renderNe
   const blobs = fx.querySelectorAll("i");
   (function frame(){ const y = scrollY; blobs.forEach((b, k) => b.style.transform = `translate3d(0,${-y * (0.08 + k * .05)}px,0)`); stars.forEach((b, k) => b.style.transform = `translate3d(0,${-y * (0.18 + (k % 3) * .1)}px,0) rotate(${y * .2}deg)`); const pg = document.getElementById("progress"); pg.style.width = (100 * y / Math.max(1, document.documentElement.scrollHeight - innerHeight)) + "%"; requestAnimationFrame(frame); })();
 })();
+/* Vera (la oficina del Campus) manda carruseles listos: panel.html#vera=<id> los abre acá con tus plantillas */
+if(location.hash.indexOf("#vera=") === 0){ const vid = location.hash.slice(6).replace(/[^a-f0-9]/g, ""); try{ history.replaceState(null, "", "#carruseles"); }catch(e){} if(vid.length === 32) fetch("https://campus.thequeenstea.com.ar/api/oficina/carrusel/" + vid + "/app.json").then(r => r.json()).then(d => { if(d && d.slides) openCarr({qtSlides: d}); }).catch(() => {}); }
 { let t0 = location.hash.slice(1); if(!t0){ try{ t0 = localStorage.getItem("qt_tab") || ""; }catch(e){} } if(!t0) t0 = "carruseles"; showTab(t0); if(t0 === "carruseles" && !carrLoaded) openCarr(null); }
 let lastH = hourNow();
 setInterval(() => { tick(); const h = hourNow(); if(h !== lastH){ lastH = h; renderHoy(); } }, 20000);
 })();
 </script>
-<div id="qtVer" style="position:fixed;left:8px;bottom:6px;font:600 11px system-ui,sans-serif;color:#8a9aa8;z-index:99999;pointer-events:none">Versión 03/12 13:30</div><script>(function(){var V="03/12 13:30";function chk(){fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v!==V){var k="qt_rl_"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}if(location.protocol==="https:"){document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});chk()}})();</script></body>
+<div id="qtVer" style="position:fixed;left:8px;bottom:6px;font:600 11px system-ui,sans-serif;color:#8a9aa8;z-index:99999;pointer-events:none">Versión 03/12 23:30</div><script>(function(){var V="03/12 23:30";function chk(){fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v!==V){var k="qt_rl_"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}if(location.protocol==="https:"){document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});chk()}})();</script></body>
 </html>
