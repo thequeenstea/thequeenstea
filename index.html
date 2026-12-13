@@ -1978,6 +1978,29 @@ main,section,footer{overflow-x:clip}
   .spk-cta{width:100%;text-align:center;justify-content:center}
   .spk-step small{margin-left:0}
 }
+
+/* Speaking: descuentos en modo promo */
+.promo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.promo div{position:relative;border-radius:18px;padding:12px;color:#fff;transition:transform .25s,box-shadow .25s;opacity:.92}
+.promo .pr1{background:linear-gradient(135deg,#192c3f,#1d4a5c)}.promo .pr2{background:linear-gradient(135deg,#7c3aed,#c026d3)}.promo .pr3{background:linear-gradient(135deg,#047857,#10b981)}
+.promo div.act{opacity:1;transform:translateY(-3px) scale(1.02);box-shadow:0 0 0 3px #FCD34D,0 14px 24px -12px rgba(0,0,0,.5)}
+.promo div.act::after{content:"✓ Aplicado";position:absolute;top:10px;right:10px;background:#FCD34D;color:#0E1F4D;font-size:.62rem;font-weight:900;border-radius:999px;padding:2px 7px}
+.promo span{font-size:1.4rem}.promo b{display:block;font-size:1.15rem;font-weight:900;line-height:1.1;margin-top:2px}
+.promo em{display:block;font-style:normal;font-weight:800;color:#FCD34D;font-size:.85rem;margin-top:2px}.promo small{display:block;font-size:.7rem;opacity:.85;margin-top:4px;line-height:1.25}
+.tag{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:14px;background:linear-gradient(135deg,#0E1F4D,#192c3f);border-radius:20px;padding:12px}
+.tag-l{position:relative;background:var(--sky);color:#0d2b33;border-radius:16px;padding:14px}
+.tag-off{position:absolute;top:-10px;right:-6px;background:#EF4444;color:#fff;font-weight:900;font-size:1rem;border-radius:999px;padding:6px 10px;transform:rotate(8deg);box-shadow:0 6px 14px -4px rgba(239,68,68,.7);animation:spkPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes spkPop{from{transform:rotate(8deg) scale(.3)}to{transform:rotate(8deg) scale(1)}}
+.tag-l small{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase}
+.tag-l s{display:block;font-size:1rem;opacity:.6;font-weight:700;margin-top:4px}
+.tag-l strong{display:block;font-size:2.3rem;font-weight:900;line-height:1}
+.tag-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.tag-chips i{font-style:normal;font-size:.68rem;font-weight:800;background:#fff;border-radius:999px;padding:3px 8px}.tag-chips i.no{background:#FCD34D}
+.tag-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.tag-r div{background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:10px 12px}.tag-r div.w2{grid-column:1 / -1}
+.tag-r small{display:block;font-size:.7rem;opacity:.8}.tag-r b{display:block;font-size:1.45rem;font-weight:900}.tag-r em{display:block;font-style:normal;font-size:.68rem;opacity:.7}
+.tag-r .save{grid-column:1 / -1;background:#FCD34D;color:#0E1F4D;font-size:.88rem;font-weight:700;text-align:center}.tag-r .save b{display:inline;font-size:1rem}
+.c-det{margin-top:10px;font-size:.85rem}.c-det summary{cursor:pointer;font-weight:700;color:#0e7c76}
+@media (max-width:760px){.spk-calc .c-ops{grid-template-columns:1fr}.promo{grid-template-columns:1fr}.promo div{display:grid;grid-template-columns:auto 1fr;column-gap:10px}.promo span{grid-row:span 3}.tag{grid-template-columns:1fr}.tag-l strong{font-size:2.6rem}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y44F56JVRP"></script>
@@ -4117,15 +4140,26 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
       var com=st.medio==='mp'?7.61:st.medio==='dni'?0.6:0;
       if(com) L.push(['Comisión '+(st.medio==='mp'?'Mercado Pago o tarjeta':'Cuenta DNI')+' ('+String(com).replace('.',',')+'%)','+'+fmt(pc*com/100)+' por clase']);
       var k=1+com/100, en=pc*3*k, fe=pc*4*k, una=pc*k, reint=st.medio==='dni'?Math.min(6000,(st.modo==='mes'?en:una)*0.2):0;
+      var final=pc*k, ahorro=Math.max(0,suelta-pc), pctA=Math.round(ahorro/suelta*100), ahorroTotal=ahorro*7;
       var op=function(key,v,t,sub){var on=String(st[key])===v;return '<button type="button" class="c-op'+(on?' on':'')+'" data-k="'+key+'" data-v="'+v+'"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</button>'};
+      var chips=[]; if(st.modo==='mes') chips.push('📅 Mes completo: sin el 15% de recargo'); if(st.rec) chips.push('🎖️ −10% reconocimiento'); if(st.medio==='dni') chips.push('💚 20% de reintegro Cuenta DNI');
       document.getElementById('spkCalc').innerHTML=
-        '<p class="c-q">¿Sos jubilado/a o pensionado/a, docente, estudiante universitario/a o terciario/a, policía, de salud o bombero/a?</p><div class="c-ops">'+op('rec','false','No')+op('rec','true','Sí','10% menos')+'</div>'+
-        '<p class="c-q">¿Cómo vas a pagar?</p><div class="c-ops">'+op('modo','mes','Mes completo','Valor de lista')+op('modo','clase','Clase por clase','+15%')+'</div>'+
-        '<p class="c-q">¿Con qué?</p><div class="c-ops c3">'+op('medio','transf','Transferencia','Sin comisión')+op('medio','dni','App Cuenta DNI','20% de reintegro en diciembre')+op('medio','mp','Mercado Pago o tarjeta','+7,61% de comisión')+'</div>'+
-        '<ul class="c-lines">'+L.map(function(l){return '<li><span>'+l[0]+'</span><b'+(l[2]?' class="v"':'')+'>'+l[1]+'</b></li>'}).join('')+'</ul>'+
-        '<div class="spk-res"><div class="a"><small>Cada clase te queda en</small><strong>'+fmt(pc*k)+'</strong></div>'+
-        (st.modo==='mes'?'<div><small>Enero · 3 clases (13, 20 y 27)</small><strong>'+fmt(en)+'</strong></div><div><small>Febrero · 4 clases (3, 10, 17 y 24)</small><strong>'+fmt(fe)+'</strong></div>':'<div class="w2"><small>Pagás cada clase por separado</small><strong>'+fmt(una)+'</strong><small>Pagando el mes completo no tenés el 15% de recargo.</small></div>')+'</div>'+
-        (st.medio==='dni'?'<p class="spk-dni">💚 <b>Abonando en diciembre con la app Cuenta DNI</b>, el Banco Provincia te reintegra el <b>20%</b> (tope semanal de $6.000, a cargo del banco). En este caso: hasta <b>'+fmt(reint)+'</b> de vuelta.</p>':'')+
+        '<div class="promo">'+
+          '<div class="pr1'+(st.modo==='mes'?' act':'')+'"><span>📅</span><b>Pagá el mes completo</b><em>Ahorrás '+fmt(suelta-base)+' por clase</em><small>Sin el 15% de recargo de la clase suelta</small></div>'+
+          '<div class="pr2'+(st.rec?' act':'')+'"><span>🎖️</span><b>10% extra</b><em>Para quienes cuidan a los demás</em><small>Jubilados y pensionados, docentes, estudiantes, salud, policía y bomberos</small></div>'+
+          '<div class="pr3'+(st.medio==='dni'?' act':'')+'"><span>💚</span><b>20% de reintegro</b><em>Con la app Cuenta DNI</em><small>Abonando en diciembre · tope semanal $6.000, a cargo del Banco Provincia</small></div>'+
+        '</div>'+
+        '<p class="c-q">¿Sos jubilado/a o pensionado/a, docente, estudiante universitario/a o terciario/a, policía, de salud o bombero/a?</p><div class="c-ops">'+op('rec','false','No')+op('rec','true','¡Sí! 🎖️','10% menos')+'</div>'+
+        '<p class="c-q">¿Cómo vas a pagar?</p><div class="c-ops">'+op('modo','mes','Mes completo 📅','Valor de lista, el más conveniente')+op('modo','clase','Clase por clase','+15%')+'</div>'+
+        '<p class="c-q">¿Con qué?</p><div class="c-ops c3">'+op('medio','transf','Transferencia','Sin comisión')+op('medio','dni','App Cuenta DNI 💚','20% de reintegro en diciembre')+op('medio','mp','Mercado Pago o tarjeta','+7,61% de comisión')+'</div>'+
+        '<div class="tag">'+
+          '<div class="tag-l">'+(ahorro>0?'<span class="tag-off">−'+pctA+'%</span>':'')+'<small>Cada clase te queda en</small>'+(ahorro>0?'<s>'+fmt(suelta)+'</s>':'')+'<strong>'+fmt(final)+'</strong>'+
+            (chips.length?'<span class="tag-chips">'+chips.map(function(c){return '<i>'+c+'</i>'}).join('')+'</span>':'<span class="tag-chips"><i class="no">Elegí «Mes completo» y ahorrás '+fmt(suelta-base)+' por clase</i></span>')+'</div>'+
+          '<div class="tag-r">'+(st.modo==='mes'?'<div><small>Enero · 3 clases</small><b>'+fmt(en)+'</b><em>13, 20 y 27</em></div><div><small>Febrero · 4 clases</small><b>'+fmt(fe)+'</b><em>3, 10, 17 y 24</em></div>':'<div class="w2"><small>Pagás cada clase</small><b>'+fmt(una)+'</b><em>Con el mes completo pagarías '+fmt(Math.max(MIN,base*(st.rec?0.9:1))*k)+'</em></div>')+
+            (ahorro>0?'<div class="save">🎉 En enero y febrero te ahorrás <b>'+fmt(ahorroTotal*k)+'</b></div>':'')+'</div>'+
+        '</div>'+
+        (st.medio==='dni'?'<p class="spk-dni">💚 <b>Abonando en diciembre con la app Cuenta DNI</b>, el Banco Provincia te reintegra el <b>20%</b> (tope semanal de $6.000, a cargo del banco). En este caso: <b>'+fmt(reint)+'</b> más de vuelta.</p>':'')+
+        '<details class="c-det"><summary>Ver el detalle de la cuenta</summary><ul class="c-lines">'+L.map(function(l){return '<li><span>'+l[0]+'</span><b'+(l[2]?' class="v"':'')+'>'+l[1]+'</b></li>'}).join('')+'</ul></details>'+
         '<p class="c-note">'+(g?'Valores de '+esc(g.nombre)+'. ':'')+'El descuento de reconocimiento se pide desde el Campus con tu certificado. Con todos los descuentos, cada clase queda en '+fmt(MIN)+' como mínimo.</p>';
     }
     function cta(){
