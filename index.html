@@ -1890,6 +1890,61 @@ main,section,footer{overflow-x:clip}
 .spk-ctas{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .spk-ctas .tc-otro{width:auto;margin:0;background:transparent;color:#fff;border-color:var(--accent)}
 .spk small.fine{display:block;margin-top:12px;opacity:.75;position:relative;z-index:1}
+
+/* ===== Calculadora de valor ===== */
+.calc-open{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:16px 18px;border-radius:20px;border:0;background:linear-gradient(135deg,#192c3f,#1d4a5c);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 30px -18px rgba(14,31,77,.8)}
+.calc-open span{font-size:1.3rem}.calc-open b{font-size:1.05rem}.calc-open small{opacity:.8;font-size:.82rem}
+.calc{background:#F4F7FD;border:1px solid var(--line);border-radius:20px;padding:14px;color:#192c3f}
+.calc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.calc-x{border:0;background:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;color:#64748b}
+.c-q{margin:10px 0 6px;font-size:.84rem;font-weight:700;color:#334155}
+.c-ops{display:grid;grid-template-columns:1fr 1fr;gap:6px}.c-ops.c3{grid-template-columns:1fr 1fr 1fr}
+.c-op{border:1.5px solid #d6deec;background:#fff;border-radius:12px;padding:8px 6px;font:inherit;cursor:pointer;color:#192c3f;line-height:1.15}
+.c-op b{display:block;font-size:.84rem}.c-op small{display:block;font-size:.68rem;color:#64748b;margin-top:2px}
+.c-op.on{border-color:var(--sky);background:#E6F8F6;box-shadow:0 0 0 2px rgba(65,193,186,.25)}
+.c-lines{list-style:none;margin:12px 0 0;padding:0;font-size:.8rem;color:#475569}
+.c-lines li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #d6deec}.c-lines b{white-space:nowrap}
+.c-res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.c-res div{background:#192c3f;color:#fff;border-radius:14px;padding:10px 12px}
+.c-res div+div{background:#41C1BA;color:#0d2b33}
+.c-res small{display:block;font-size:.72rem;opacity:.85}.c-res strong{font-size:1.25rem}
+.c-note{margin:8px 0 0;font-size:.74rem;color:#64748b}
+/* ===== Niveles en fila (teléfono) ===== */
+.tr-chips{display:none}
+@media (max-width:760px){
+  .trail-map{display:none}
+  .tr-chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -4px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tr-chips::-webkit-scrollbar{display:none}
+  .tr-chips button{flex:0 0 auto;scroll-snap-align:center;min-width:64px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:8px 10px;font:inherit;cursor:pointer;text-align:center}
+  .tr-chips button b{display:block;font-size:1.05rem}.tr-chips button small{display:block;font-size:.66rem;opacity:.8}
+  .tr-chips button.on{background:var(--accent);border-color:#fff;color:var(--ink)}
+  .trail{padding:18px 12px 16px;border-radius:26px}
+  .trail-card{padding:18px 16px;gap:14px;border-radius:22px}
+  .trail-card::after{display:none}
+  .trail-card .tc-left{gap:10px}.trail-card .tc-tag{font-size:2.2rem}
+  .trail-card h4{font-size:1.35rem;margin:0}
+  .trail-card .d-list{display:none}
+  .trail-card .tc-desc{margin:4px 0 0;font-size:.95rem}
+  .tc-when{gap:10px}.tc-cal{display:none}
+  .c-ops.c3{grid-template-columns:1fr}
+  .c-op{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:10px 12px}.c-op small{margin:0}
+  .trail-head .controls{width:100%}.trail-head .seg{width:100%}
+  .trail-hint{font-size:.85rem}
+}
+
+/* ===== Teléfono: primero los cursos, después matrícula y descuentos ===== */
+@media (max-width:760px){
+  #cursos > .wrap{display:flex;flex-direction:column}
+  #cursos > .wrap > .trail-head{order:1}#cursos > .wrap > .trail{order:2}#cursos > .wrap > .spk{order:3}
+  #cursos > .wrap > .mat{order:4}#cursos > .wrap > .recon{order:5}#cursos > .wrap > .indcard{order:6}#cursos > .wrap > .enr{order:7}
+  .mat-grid.co-grid{grid-template-columns:1fr 1fr}.mat-grid .co-m{min-height:58px;padding:8px 10px}.mat-grid .co-m.wide{grid-column:1 / -1}
+  .mat-grid .co-m img{max-height:30px}
+  .spk{padding:20px 16px}.spk h3{font-size:1.45rem}
+}
+.spk-ver{margin-top:10px;width:100%;border:0;border-radius:12px;background:#192c3f;color:#fff;font:inherit;font-weight:700;padding:10px;cursor:pointer}
+.spk-calc{margin-top:10px;background:#F4F7FD;border-radius:14px;padding:10px;font-size:.84rem}
+.spk-calc .c-ops{grid-template-columns:1fr 1fr}.spk-calc .c-q{margin:6px 0 5px;font-size:.78rem}
+.spk-calc .c-res{grid-template-columns:1fr}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y44F56JVRP"></script>
@@ -2094,7 +2149,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
     <div class="trail-head reveal">
       <div>
         <h3>Tu camino de A1 a C2</h3>
-        <p>Recorrelo nivel por nivel. Tocá un escalón para ver el curso.</p>
+        <p>Tocá tu nivel para ver el curso, los horarios y cuánto te queda el valor.</p>
       </div>
       <div class="controls">
         <div class="seg" role="group" aria-label="Tipo de curso" id="tabSeg">
@@ -2853,7 +2908,8 @@ $('#curSeg').addEventListener('click', e => {
    CAMINO DE NIVELES (escalera interactiva)
    ============================================================ */
 const FLAGS = { b2:'Cambridge First', c1:'Cambridge Advanced', c2:'Cambridge Proficiency' };
-const tr = { i:0, auto:true, timer:null, visible:false };
+const tr = { i:0, auto:!matchMedia('(max-width:760px), (hover:none)').matches, timer:null, visible:false, calc:false };
+const cfg = { rec:false, modo:'mes', medio:'transf' };
 const trMap = $('#trailMap'), trCard = $('#trailCard');
 const trList = () => CURSOS[state.tab];
 const trCurve = pts => { // curva suave que pasa por todos los puntos
@@ -2867,6 +2923,50 @@ const trCurve = pts => { // curva suave que pasa por todos los puntos
 };
 const trPts = () => { const n = trList().length; return trList().map((c, k) => [ n > 1 ? 5 + k / (n - 1) * 90 : 50, 76 - (n > 1 ? k / (n - 1) : 0) * 52 + Math.sin(k * 1.25) * (innerWidth < 700 ? 2 : 7) ]); };
 
+
+/* ===== Valor del curso: se ve al tocar «Ver precio», según descuento y forma de pago ===== */
+const COMISION_MP = 7.61, COMISION_DNI = 0.6, CLASES_MES = 4;
+function calcHTML(c){
+  const usd = state.cur === 'usd';
+  if (!tr.calc) return `<button type="button" class="calc-open" data-calc="open:1"><span>💲</span><b>Ver precio y descuentos</b><small>Calculá cuánto te queda según cómo pagás</small></button>`;
+  const lista = usd ? c.usd : c.price;
+  const k = cfg.rec ? 0.9 : 1;
+  let clase = lista * k, linea = [];
+  linea.push(['Valor de lista por clase', money(lista, state.cur)]);
+  if (cfg.rec) linea.push(['Descuento de reconocimiento (−10%)', '−' + money(lista * 0.1, state.cur)]);
+  let porClase, total, cant;
+  if (cfg.modo === 'clase'){
+    porClase = usd ? clase + RECARGO_POR_CLASE_USD : clase * RECARGO_POR_CLASE_ARS; cant = 1; total = porClase;
+    linea.push([usd ? 'Clase suelta (+USD ' + RECARGO_POR_CLASE_USD + ')' : 'Clase suelta (+15%)', '+' + money(porClase - clase, state.cur)]);
+  } else if (cfg.modo === 'tarde'){
+    porClase = usd ? clase + RECARGO_POR_CLASE_USD : clase * RECARGO_POR_CLASE_ARS; cant = CLASES_MES; total = porClase * cant;
+    linea.push(['Mes pagado después de la fecha (+15%)', '+' + money((porClase - clase) * cant, state.cur)]);
+  } else { porClase = clase; cant = CLASES_MES; total = clase * cant; }
+  let reint = 0;
+  if (!usd && cfg.medio === 'dni'){ const f = total * COMISION_DNI / 100; linea.push(['Comisión Cuenta DNI (' + String(COMISION_DNI).replace('.', ',') + '%)', '+' + money(f, 'ars')]); total += f; reint = Math.min(total * 0.2, 6000); }
+  if (!usd && cfg.medio === 'mp'){ const f = total * COMISION_MP / 100; linea.push(['Comisión Mercado Pago (' + String(COMISION_MP).replace('.', ',') + '%)', '+' + money(f, 'ars')]); total += f; }
+  const op = (grupo, v, t, sub) => `<button type="button" class="c-op ${String(cfg[grupo]) === v || (grupo === 'rec' && (cfg.rec ? '1' : '0') === v) ? 'on' : ''}" data-calc="${grupo}:${v}"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</button>`;
+  return `<div class="calc">
+    <div class="calc-top"><b>💲 Calculá tu valor</b><button type="button" class="calc-x" data-calc="open:0" aria-label="Cerrar">✕</button></div>
+    <p class="c-q">1. ¿Sos jubilado/a, de salud, bombero/a, policía, docente o estudiante?</p>
+    <div class="c-ops">${op('rec', '0', 'No')}${op('rec', '1', 'Sí', '10% menos')}</div>
+    <p class="c-q">2. ¿Cómo vas a pagar?</p>
+    <div class="c-ops c3">${op('modo', 'mes', 'Mes completo', 'Hasta 24 hs antes de la 1.ª clase')}${op('modo', 'clase', 'Clase suelta', '+15%')}${op('modo', 'tarde', 'Mes, después', 'Pasada la fecha, +15%')}</div>
+    ${usd ? '' : `<p class="c-q">3. ¿Con qué?</p><div class="c-ops c3">${op('medio', 'transf', 'Transferencia', 'Sin comisión')}${op('medio', 'dni', 'Cuenta DNI', 'Reintegro 20%')}${op('medio', 'mp', 'Mercado Pago o tarjeta', '+comisión')}</div>`}
+    <ul class="c-lines">${linea.map(l => `<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join('')}</ul>
+    <div class="c-res"><div><small>${cant === 1 ? 'Pagás por la clase' : 'Pagás por el mes (' + cant + ' clases)'}</small><strong>${money(total, state.cur)}</strong></div><div><small>Te queda cada clase en</small><strong>${money(total / cant, state.cur)}</strong></div></div>
+    ${reint ? `<p class="c-note">Con Cuenta DNI, el Banco Provincia te reintegra ${money(reint, 'ars')} (20%, tope $6.000, de lunes a viernes).</p>` : ''}
+    <p class="c-note">${usd ? 'Valores en dólares para quienes viven en el exterior.' : 'Meses de 4 clases; si el mes tiene 5, se suma una clase.'} El descuento de reconocimiento se pide al matricularte, con tu certificado.</p>
+  </div>`;
+}
+/* Niveles en fila (en el teléfono reemplaza al mapa) */
+function trChips(list){
+  let bar = document.getElementById('trChips');
+  if (!bar){ bar = document.createElement('div'); bar.id = 'trChips'; bar.className = 'tr-chips'; bar.setAttribute('role', 'tablist'); trMap.parentNode.insertBefore(bar, trCard); 
+    bar.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; trUser(); trailSelect(+b.dataset.i); }); }
+  bar.innerHTML = list.map((c, k) => `<button type="button" role="tab" data-i="${k}" aria-selected="${k === tr.i}" class="${k === tr.i ? 'on' : ''}"><b>${c.tag}</b><small>${c.full ? 'Completo' : c.pronto && !c.live ? 'Pronto' : (c.slots || []).some(h => h.estado !== 'completo' && h.quedan > 0 && h.quedan <= 2) ? '¡Últimos!' : 'Abierto'}</small></button>`).join('');
+  const on = bar.querySelector('.on'); if (on && matchMedia('(max-width:760px)').matches) bar.scrollTo({ left: on.offsetLeft - bar.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
+}
 function trailBuild(i){
   const list = trList(), pts = trPts(); tr.i = i;
   const path = trCurve(pts);
@@ -2906,12 +3006,12 @@ function trailCard(first){
   const reloj = '<svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>';
   const precio = c.pronto && !c.live
     ? '<div class="d-price"><strong>Valores y horarios pronto</strong><small>Reservá tu lugar con la matrícula 2027 y te avisamos primero.</small></div>'
-    : `<div class="d-price"><div><small>Pack mensual</small><strong>${money(state.cur === 'usd' ? c.usd : c.price, state.cur)}</strong><small>por clase</small></div>
-       <div><small>Clase suelta</small><strong>${money(state.cur === 'usd' ? c.usd + RECARGO_POR_CLASE_USD : c.price * RECARGO_POR_CLASE_ARS, state.cur)}</strong><small>por clase</small></div></div>
+    : `${calcHTML(c)}
        ${c.full ? '<p class="d-sched">Grupo completo, nuevos horarios pronto.</p>' : `<div class="tc-when">
          <div class="tc-cal" aria-hidden="true"><i>MARZO</i><b>${anio}</b></div>
          <div><p>${slots.length ? 'Elegí tu día y horario al inscribirte' : cuando}</p>${slots.length ? `<ul class="tc-slots v2">${slots.map(x => `<li class="${x.estado === 'completo' ? 'off' : ''}">${reloj}<span><b>${x.dia} ${x.hora} hs</b><small>${x.estado === 'completo' ? 'Completo' : iniTxt(x.inicio) + ' · ' + (x.quedan === 1 ? '¡Último lugar!' : x.quedan > 0 ? 'Quedan ' + x.quedan + ' lugares' : estTxt(x.estado))}</small></span></li>`).join('')}</ul>` : `<ul class="tc-slots"><li>${reloj}${c.sched}</li></ul>`}</div>
        </div>`}`;
+  trChips(list);
   trCard.dataset.tag = c.tag;
   trCard.innerHTML = `
     <div class="tc-bar" aria-hidden="true"><i style="width:${(tr.i + 1) / list.length * 100}%"></i></div>
@@ -2930,6 +3030,8 @@ function trailCard(first){
 const trUser = () => { tr.auto = false; };
 trMap.addEventListener('click', e => { const b = e.target.closest('.tnode'); if (!b) return; trUser(); trailSelect(+b.dataset.i); });
 trCard.addEventListener('click', e => {
+  const cb = e.target.closest('[data-calc]');
+  if (cb){ trUser(); const [k, v] = cb.dataset.calc.split(':'); if (k === 'open') tr.calc = !tr.calc; else cfg[k] = k === 'rec' ? v === '1' : v; trailCard(true); return; }
   const nav = e.target.closest('button[data-nav]');
   if (nav){ trUser(); trailSelect(Math.min(Math.max(tr.i + +nav.dataset.nav, 0), trList().length - 1)); return; }
   const btn = e.target.closest('button[data-code]'); if (!btn) return;
@@ -2974,7 +3076,7 @@ trailBuild(0);
       if (!api.length) return;
       [...CURSOS.niveles, ...CURSOS.especialidades].forEach(c => {
         const nv = NIVEL[c.code] || [];
-        const lista = api.filter(a => nv.includes(a.nivel));
+        const lista = api.filter(a => nv.includes(a.nivel) && !/^\s*online\b/i.test(a.nombre || ''));
         const a = lista.find(x => x.estado === 'abierto') || lista[0];
         if (!a){ c.pronto = true; c.full = false; return; }   // no está marcado para la web: queda como próximamente
         c.pronto = a.estado === 'pronto';
@@ -3644,7 +3746,7 @@ function showResult(){
   const rc = REC[finalNivel.nivel] && findCourse(REC[finalNivel.nivel]);
   $('#rRec').innerHTML = rc
     ? `<small>Curso recomendado para vos</small><h4>${rc.name}</h4>
-       <p>${rc.full ? 'Este grupo está completo, pero podés pedir que te avisemos cuando abran nuevos horarios.' : `🗓️ ${rc.sched}. ${money(rc.price, 'ars')} por clase.`}</p>
+       <p>${rc.full ? 'Este grupo está completo, pero podés pedir que te avisemos cuando abran nuevos horarios.' : `🗓️ ${rc.sched}. Mirá el valor con tus descuentos en la sección Cursos.`}</p>
        <button class="btn ${rc.full ? 'btn-ghost' : 'btn-primary'}" data-code="${rc.code}">${rc.full ? 'Avisarme cuando abra' : 'Quiero mi lugar en ' + rc.name}</button>`
     : `<small>Curso recomendado para vos</small><h4>Nivel ${finalNivel.nivel}</h4>
        <p>Escribinos y te contamos qué grupo es ideal para que empieces.</p>
@@ -3932,9 +4034,24 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
     var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
     var fin=function(h){return String(+h.slice(0,2)+1).padStart(2,'0')+':00'};
     document.getElementById('spkGrid').innerHTML=gs.map(function(g){
-      return '<div class="spk-g"><h4>'+esc(g.nombre)+'</h4><p class="pr">'+fmt(g.precio)+' por clase</p><ul>'+g.horarios.map(function(h){
+      return '<div class="spk-g" data-precio="'+g.precio+'"><h4>'+esc(g.nombre)+'</h4><p class="pr">Enero y febrero · miércoles</p><ul>'+g.horarios.map(function(h){
         var lleno=h.estado==='completo';
-        return '<li class="'+(lleno?'off':'')+'"><b>'+esc(h.dia)+' '+h.hora+' a '+fin(h.hora)+'</b><em class="'+(!lleno&&h.quedan<=2?'poco':'')+'">'+(lleno?'Lleno':h.quedan===1?'¡Último lugar!':'Quedan '+h.quedan)+'</em></li>'}).join('')+'</ul></div>'}).join('');
+        return '<li class="'+(lleno?'off':'')+'"><b>'+esc(h.dia)+' '+h.hora+' a '+fin(h.hora)+'</b><em class="'+(!lleno&&h.quedan<=2?'poco':'')+'">'+(lleno?'Lleno':h.quedan===1?'¡Último lugar!':'Quedan '+h.quedan)+'</em></li>'}).join('')+'</ul><button type="button" class="spk-ver">💲 Ver precio y descuentos</button><div class="spk-calc" hidden></div></div>'}).join('');
+    var MIN=(d&&d.minimo)||30000;
+    function pinta(box){
+      var p=+box.closest('.spk-g').dataset.precio, rec=box.dataset.rec==='1', modo=box.dataset.modo||'mes';
+      var porClase=p*(rec?0.9:1); if(modo==='clase') porClase=porClase*1.15; porClase=Math.max(MIN,porClase);
+      var cant=modo==='clase'?1:4;
+      var b=function(k,v,t,sub){var on=(box.dataset[k]||(k==='rec'?'0':'mes'))===v;return '<button type="button" class="c-op'+(on?' on':'')+'" data-k="'+k+'" data-v="'+v+'"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</button>'};
+      box.innerHTML='<p class="c-q">¿Jubilado/a, salud, bombero/a, policía, docente o estudiante?</p><div class="c-ops">'+b('rec','0','No')+b('rec','1','Sí','10% menos')+'</div>'+
+        '<p class="c-q">¿Cómo pagás?</p><div class="c-ops">'+b('modo','mes','Mes completo','Hasta 24 hs antes')+b('modo','clase','Clase suelta','+15%')+'</div>'+
+        '<div class="c-res"><div><small>'+(cant===1?'Pagás por la clase':'Pagás por el mes (4 clases)')+'</small><strong>'+fmt(porClase*cant)+'</strong></div><div><small>Te queda cada clase en</small><strong>'+fmt(porClase)+'</strong></div></div>'+
+        '<p class="c-note">Por transferencia, sin comisión. Al abonar te llega el enlace de tus clases.</p>';
+    }
+    document.getElementById('spkGrid').addEventListener('click',function(e){
+      var v=e.target.closest('.spk-ver'); if(v){var bx=v.nextElementSibling; bx.hidden=!bx.hidden; v.textContent=bx.hidden?'💲 Ver precio y descuentos':'Ocultar precio'; if(!bx.hidden) pinta(bx); return;}
+      var o=e.target.closest('.spk-calc .c-op'); if(o){var bx2=o.closest('.spk-calc'); bx2.dataset[o.dataset.k]=o.dataset.v; pinta(bx2);}
+    });
     var el=document.getElementById('speaking'); el.hidden=false; el.classList.add('in-view');
   }).catch(function(){});
 })();
