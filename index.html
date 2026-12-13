@@ -1874,23 +1874,6 @@ main,section,footer{overflow-x:clip}
 .ph-cnt{font-size:.82rem;font-weight:700;margin:4px 0 10px;color:#64748b}.ph-cnt.ok{color:#0e7c76}
 .ph-btns{display:flex;gap:8px}.ph-btns button{flex:1;padding:12px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font:inherit;cursor:pointer}
 .ph-btns .ph-ok{flex:2;border:0;background:#192c3f;color:#fff;font-weight:700}.ph-btns .ph-ok:disabled{opacity:.5}
-/* ===== Speaking de verano ===== */
-.spk{position:relative;overflow:hidden;margin:0 0 28px;padding:30px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#0e7c76,#1d4a5c 55%,#0E1F4D);box-shadow:0 24px 50px -30px rgba(14,31,77,.7)}
-.spk::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(95,212,204,.28);filter:blur(30px)}
-.spk-tag{display:inline-block;background:#FCD34D;color:#0E1F4D;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px}
-.spk h3{margin:10px 0 6px;font-size:1.8rem}.spk>p{margin:0 0 18px;opacity:.88;max-width:640px}
-.spk-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.spk-g{background:#fff;color:#192c3f;border-radius:20px;padding:16px}
-.spk-g h4{margin:0;font-size:1.1rem}.spk-g .pr{margin:2px 0 10px;color:#64748b;font-size:.88rem}
-.spk-g ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.spk-g li{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#EEFAF9;border-radius:12px;padding:8px 10px;font-weight:700;font-size:.88rem}
-.spk-g li em{font-style:normal;font-size:.72rem;background:#fff;color:#0e7c76;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.spk-g li em.poco{background:#FEF3C7;color:#92400E}
-.spk-g li.off{background:#F1F5F9;color:#94a3b8}.spk-g li.off b{text-decoration:line-through}.spk-g li.off em{background:#E2E8F0;color:#64748b}
-.spk-ctas{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.spk-ctas .tc-otro{width:auto;margin:0;background:transparent;color:#fff;border-color:var(--accent)}
-.spk small.fine{display:block;margin-top:12px;opacity:.75;position:relative;z-index:1}
-
 /* ===== Calculadora de valor ===== */
 .calc-open{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:16px 18px;border-radius:20px;border:0;background:linear-gradient(135deg,#192c3f,#1d4a5c);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 30px -18px rgba(14,31,77,.8)}
 .calc-open span{font-size:1.3rem}.calc-open b{font-size:1.05rem}.calc-open small{opacity:.8;font-size:.82rem}
@@ -1939,12 +1922,62 @@ main,section,footer{overflow-x:clip}
   #cursos > .wrap > .mat{order:4}#cursos > .wrap > .recon{order:5}#cursos > .wrap > .indcard{order:6}#cursos > .wrap > .enr{order:7}
   .mat-grid.co-grid{grid-template-columns:1fr 1fr}.mat-grid .co-m{min-height:58px;padding:8px 10px}.mat-grid .co-m.wide{grid-column:1 / -1}
   .mat-grid .co-m img{max-height:30px}
-  .spk{padding:20px 16px}.spk h3{font-size:1.45rem}
 }
-.spk-ver{margin-top:10px;width:100%;border:0;border-radius:12px;background:#192c3f;color:#fff;font:inherit;font-weight:700;padding:10px;cursor:pointer}
-.spk-calc{margin-top:10px;background:#F4F7FD;border-radius:14px;padding:10px;font-size:.84rem}
-.spk-calc .c-ops{grid-template-columns:1fr 1fr}.spk-calc .c-q{margin:6px 0 5px;font-size:.78rem}
-.spk-calc .c-res{grid-template-columns:1fr}
+/* ===== Speaking de verano ===== */
+.spk{position:relative;overflow:hidden;margin:0 0 28px;padding:30px;border-radius:30px;color:#fff;background:radial-gradient(600px 300px at 100% 0,rgba(95,212,204,.35),transparent 60%),linear-gradient(140deg,#0e7c76,#1d4a5c 50%,#0E1F4D);box-shadow:0 30px 60px -30px rgba(14,31,77,.8)}
+.spk>*{position:relative;z-index:1}
+.spk-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:end}
+.spk-tag{display:inline-block;background:#FCD34D;color:#0E1F4D;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px}
+.spk h3{margin:10px 0 6px;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.05}.spk-hero p{margin:0;opacity:.88}
+.spk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.spk-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:10px 6px;backdrop-filter:blur(6px)}
+.spk-stats b{display:block;font-size:1.7rem;font-weight:900;line-height:1}.spk-stats small{display:block;font-size:.68rem;opacity:.78;margin-top:4px;line-height:1.2}
+.spk-warn{display:flex;gap:10px;align-items:flex-start;margin:20px 0 6px;background:#FCD34D;color:#0E1F4D;border-radius:16px;padding:12px 14px;font-size:.9rem}
+.spk-step{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:22px 0 10px}
+.spk-step b{font-size:1.15rem}.spk-step small{width:100%;margin-left:40px;opacity:.75;font-size:.82rem}
+.spk-n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#0E1F4D;font-weight:900}
+.spk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spk-g{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px;border-radius:22px;border:2px solid transparent;background:#fff;color:#192c3f;font:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.spk-g:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.spk-g.on{border-color:var(--accent);background:linear-gradient(150deg,#fff,#E6F8F6);transform:translateY(-4px);box-shadow:0 0 0 4px rgba(95,212,204,.35),0 20px 30px -16px rgba(0,0,0,.6)}
+.spk-g.lleno{opacity:.6;cursor:not-allowed}
+.spk-ok{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sky);color:#0E1F4D;font-weight:900}
+.spk-g .k{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0e7c76}
+.spk-g .niv{font-size:2rem;font-weight:900;line-height:1}.spk-g .ds{font-size:.8rem;color:#64748b}
+.spk-g .hr{margin-top:8px;width:100%;text-align:center;background:#EEFAF9;border-radius:14px;padding:8px;font-weight:800}
+.spk-g .dots{display:flex;gap:5px;width:100%;margin-top:8px}.spk-g .dots i{flex:1;height:9px;border-radius:9px;background:rgba(65,193,186,.3)}.spk-g .dots i.o{background:#F59E0B}
+.spk-g .q{font-size:.78rem;font-weight:800;color:#0e7c76}.spk-g .q.poco{color:#D97706}
+.spk-g .otros{margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;width:100%;display:flex;flex-wrap:wrap;gap:4px}
+.spk-g .otros small{width:100%;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8}
+.spk-g .otros em{font-style:normal;font-size:.66rem;font-weight:700;background:#F1F5F9;color:#94a3b8;border-radius:999px;padding:2px 7px;text-decoration:line-through}
+.spk-otro{margin-top:12px;background:transparent;color:#fff;border-color:var(--accent)}.spk-otro:hover{background:rgba(255,255,255,.08)}
+.spk-temas{display:flex;flex-wrap:wrap;gap:8px}
+.spk-t{border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;transition:transform .15s,background .2s}
+.spk-t:active{transform:scale(.95)}.spk-t.on{background:var(--accent);border-color:#fff;color:#0E1F4D}
+.spk-tn{width:100%;margin:4px 0 0;font-size:.8rem;font-weight:800;color:var(--accent)}
+.spk-calc{background:#fff;color:#192c3f;border-radius:22px;padding:16px}
+.spk-calc .c-ops{grid-template-columns:1fr 1fr}.spk-calc .c-ops.c3{grid-template-columns:1fr 1fr 1fr}
+.c-lines b.v{color:#059669}
+.spk-res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;background:#192c3f;border-radius:18px;padding:10px}
+.spk-res div{background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:10px 12px}.spk-res div.w2{grid-column:span 2}
+.spk-res div.a{background:var(--sky);color:#0d2b33}
+.spk-res small{display:block;font-size:.7rem;opacity:.85}.spk-res strong{display:block;font-size:1.4rem;font-weight:900}
+.spk-dni{margin:10px 0 0;background:#ECFDF5;color:#065F46;border-radius:14px;padding:10px 12px;font-size:.85rem}
+.spk-final{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.spk-final small{flex:1;min-width:220px;opacity:.78;font-size:.8rem}
+.spk-cta{opacity:.75}.spk-cta.listo{opacity:1;animation:spkPulse 1.8s ease-in-out infinite}
+@keyframes spkPulse{0%,100%{box-shadow:0 0 0 0 rgba(95,212,204,.6)}50%{box-shadow:0 0 0 10px rgba(95,212,204,0)}}
+@media (max-width:760px){
+  .spk{padding:20px 14px;border-radius:24px}
+  .spk-hero{grid-template-columns:1fr}
+  .spk-grid{grid-template-columns:1fr}
+  .spk-g{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+  .spk-g .k{grid-column:1 / -1}.spk-g .niv{grid-row:span 2}.spk-g .hr,.spk-g .dots,.spk-g .q,.spk-g .otros{grid-column:1 / -1}
+  .spk-calc{padding:12px}.spk-calc .c-ops.c3{grid-template-columns:1fr}
+  .spk-res{grid-template-columns:1fr 1fr}.spk-res div.a{grid-column:1 / -1}
+  .spk-cta{width:100%;text-align:center;justify-content:center}
+  .spk-step small{margin-left:0}
+}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y44F56JVRP"></script>
@@ -2173,15 +2206,34 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
 
 
     <div class="spk reveal" id="speaking" hidden>
-      <span class="spk-tag">☀️ Solo enero y febrero</span>
-      <h3>Speaking de verano 🗣️</h3>
-      <p>Una hora por semana, solo para hablar. Conversación guiada por nivel, los miércoles, en grupos de hasta 5 personas. No hace falta matrícula.</p>
-      <div class="spk-grid" id="spkGrid"></div>
-      <div class="spk-ctas">
-        <a class="btn btn-accent" href="https://campus.thequeenstea.com.ar/tienda/speaking">Reservar mi lugar</a>
-        <button type="button" class="tc-otro" data-pedir="speaking">🕒 ¿No te sirve este horario?</button>
+      <div class="spk-hero">
+        <div>
+          <span class="spk-tag">☀️ Solo enero y febrero</span>
+          <h3>Speaking de verano 🗣️</h3>
+          <p>Una hora por semana, solo para hablar en inglés. Conversación guiada por nivel, sobre los temas que vos elegís.</p>
+        </div>
+        <div class="spk-stats">
+          <div><b>13/1</b><small>Empezamos el miércoles 13 de enero</small></div>
+          <div><b>5</b><small>personas como máximo por grupo</small></div>
+          <div><b id="spkDias">–</b><small>días para la primera clase</small></div>
+        </div>
       </div>
-      <small class="fine">Pagás el mes completo o clase por clase desde tu Campus, y al abonar te llega el enlace de tus clases. Valen los descuentos de reconocimiento.</small>
+      <div class="spk-warn">⚠️ <span><b>Tu lugar se reserva solo cuando abonás la clase</b> (o el mes). Anotarte no alcanza: los grupos se completan por orden de pago.</span></div>
+
+      <div class="spk-step"><span class="spk-n">1</span><b>Elegí tu grupo</b></div>
+      <div class="spk-grid" id="spkGrid"></div>
+      <button type="button" class="tc-otro spk-otro" data-pedir="speaking">🕒 ¿No te sirve este horario? Elegí los que te sirvan</button>
+
+      <div class="spk-step"><span class="spk-n">2</span><b>¿De qué te gustaría conversar?</b><small>Elegí todos los que te interesen</small></div>
+      <div class="spk-temas" id="spkTemas"></div>
+
+      <div class="spk-step"><span class="spk-n">3</span><b>Calculá tu valor</b><small>Tocá las opciones y mirá cuánto te queda</small></div>
+      <div class="spk-calc" id="spkCalc"></div>
+
+      <div class="spk-final">
+        <a class="btn btn-accent spk-cta" id="spkCta" href="https://campus.thequeenstea.com.ar/tienda/speaking">Elegí tu grupo para anotarte</a>
+        <small>Te anotás en el Campus, abonás desde «Pagos» y al acreditarse te llega el enlace de Google Meet de tu grupo (el mismo todas las semanas). No hace falta matrícula.</small>
+      </div>
     </div>
 
     <div class="indcard reveal">
@@ -3839,7 +3891,7 @@ const INFO_GENERAL = [
   '- Test de nivel gratis: 120 preguntas de opción múltiple, tarda unos 15 a 20 minutos, va de A1 a C2 y se puede terminar antes.',
   '- Horarios 2027 (cursos anuales que comienzan en marzo, clases de 1 hora): IELTS martes 17 a 18; C1 Advanced martes 18 a 19 y martes 20 a 21; C2 Proficiency martes 19 a 20; B2+ miércoles 18 a 19; A1 Inicial miércoles 19 a 20; B1+ miércoles 20 a 21; A2 Pre-Intermediate jueves 18 a 19; B1 Intermediate jueves 19 a 20; B2 First jueves 20 a 21. Grupos de hasta 5 personas: los lugares se van descontando y algunos horarios ya están completos (en la sección Cursos se ve cuántos lugares quedan).',
   '- Si ningún horario le sirve, puede tocar «¿No te sirve este horario?» en la sección Cursos, elegir al menos 4 horarios que le sirvan y le avisamos por mail si se abre un curso ahí.',
-  '- Speaking de verano: SOLO enero y febrero, los miércoles, 1 hora por semana, grupos de hasta 5 personas: Speaking C1/C2 miércoles 19 a 20, Speaking B1/B2 miércoles 20 a 21 y Speaking A2/B1 miércoles 18 a 19. No hace falta matrícula. Se paga el mes completo o clase por clase desde el Campus y al pagar llega el enlace de las clases. Se reserva en https://campus.thequeenstea.com.ar/tienda/speaking',
+  '- Speaking de verano: SOLO enero y febrero, los miércoles, 1 hora por semana, grupos de hasta 5 personas: Speaking C1/C2 miércoles 19 a 20, Speaking B1/B2 miércoles 20 a 21 y Speaking A2/B1 miércoles 18 a 19. Empieza el miércoles 13 de enero. No hace falta matrícula. El lugar se reserva solo al abonar la clase o el mes. Pagando el mes completo se ahorra el 15% de la clase suelta; jubilados, pensionados, docentes, estudiantes universitarios o terciarios, policía, salud y bomberos tienen 10% menos. Abonando en diciembre con la app Cuenta DNI hay 20% de reintegro del Banco Provincia (tope semanal $6.000). Al pagar llega el enlace de Google Meet del grupo. Se reserva en https://campus.thequeenstea.com.ar/tienda/speaking',
   '- Más de 10 años enseñando. Respondemos consultas en menos de 24 hs. WhatsApp: +54 9 221 222-9980.'
 ];
 const CONTEXTO = (() => {
@@ -4028,31 +4080,69 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
     var b=e.target.closest('[data-pedir]'); if(!b) return;
     e.preventDefault(); var c=b.dataset.pedir; abrir(c==='speaking'?'':(NIV[c]||''));
   });
-  // Speaking de verano
+  // Speaking de verano: grupos, temas y calculadora de valor (datos en vivo desde el Campus)
   fetch(API+'/api/public/speaking',{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
     var gs=(d&&d.grupos)||[]; if(!gs.length) return;
+    var CUPO=d.cupo||5, MIN=d.minimo||30000, TEMAS=d.temas||[];
+    var EMO={'Educación':'🎓','Seguridad':'🛡️','Tecnología':'💻','Chisme y espectáculos':'🍿','Viajes':'✈️','Cine y series':'🎬','Música':'🎵','Trabajo y carrera':'💼','Salud y bienestar':'🧘','Deportes':'⚽','Comida':'🍕','Actualidad':'📰','Cultura y arte':'🎨','Relaciones':'💬','Medio ambiente':'🌱','Libros':'📚','Moda':'👗','Mascotas':'🐶'};
+    var DESC={'C1/C2':'Para sonar natural y con fluidez.','B1/B2':'Para soltarte y hablar sin trabarte.','A2/B1':'Para perderle el miedo a hablar.'};
+    var st={g:'',temas:[],rec:false,modo:'mes',medio:'transf'};
     var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
-    var fin=function(h){return String(+h.slice(0,2)+1).padStart(2,'0')+':00'};
-    document.getElementById('spkGrid').innerHTML=gs.map(function(g){
-      return '<div class="spk-g" data-precio="'+g.precio+'"><h4>'+esc(g.nombre)+'</h4><p class="pr">Enero y febrero · miércoles</p><ul>'+g.horarios.map(function(h){
-        var lleno=h.estado==='completo';
-        return '<li class="'+(lleno?'off':'')+'"><b>'+esc(h.dia)+' '+h.hora+' a '+fin(h.hora)+'</b><em class="'+(!lleno&&h.quedan<=2?'poco':'')+'">'+(lleno?'Lleno':h.quedan===1?'¡Último lugar!':'Quedan '+h.quedan)+'</em></li>'}).join('')+'</ul><button type="button" class="spk-ver">💲 Ver precio y descuentos</button><div class="spk-calc" hidden></div></div>'}).join('');
-    var MIN=(d&&d.minimo)||30000;
-    function pinta(box){
-      var p=+box.closest('.spk-g').dataset.precio, rec=box.dataset.rec==='1', modo=box.dataset.modo||'mes';
-      var porClase=p*(rec?0.9:1); if(modo==='clase') porClase=porClase*1.15; porClase=Math.max(MIN,porClase);
-      var cant=modo==='clase'?1:4;
-      var b=function(k,v,t,sub){var on=(box.dataset[k]||(k==='rec'?'0':'mes'))===v;return '<button type="button" class="c-op'+(on?' on':'')+'" data-k="'+k+'" data-v="'+v+'"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</button>'};
-      box.innerHTML='<p class="c-q">¿Jubilado/a, salud, bombero/a, policía, docente o estudiante?</p><div class="c-ops">'+b('rec','0','No')+b('rec','1','Sí','10% menos')+'</div>'+
-        '<p class="c-q">¿Cómo pagás?</p><div class="c-ops">'+b('modo','mes','Mes completo','Hasta 24 hs antes')+b('modo','clase','Clase suelta','+15%')+'</div>'+
-        '<div class="c-res"><div><small>'+(cant===1?'Pagás por la clase':'Pagás por el mes (4 clases)')+'</small><strong>'+fmt(porClase*cant)+'</strong></div><div><small>Te queda cada clase en</small><strong>'+fmt(porClase)+'</strong></div></div>'+
-        '<p class="c-note">Por transferencia, sin comisión. Al abonar te llega el enlace de tus clases.</p>';
+    var fin=function(h){return String(+h.slice(0,2)+1).padStart(2,'0')+':'+h.slice(3,5)};
+    var hoy=new Date(); var dias=Math.max(0,Math.ceil((new Date('2027-01-13T00:00:00-03:00')-hoy)/86400000));
+    document.getElementById('spkDias').textContent=dias;
+    function grupos(){
+      document.getElementById('spkGrid').innerHTML=gs.map(function(g){
+        var real=g.horarios.filter(function(h){return h.estado!=='completo'})[0]||g.horarios[0];
+        var otros=g.horarios.filter(function(h){return h!==real});
+        var niv=g.nombre.replace(/^speaking\s*/i,''), occ=CUPO-g.quedan, on=st.g===g.id;
+        var dots=''; for(var i=0;i<CUPO;i++) dots+='<i class="'+(i<occ?'o':'')+'"></i>';
+        return '<button type="button" class="spk-g'+(on?' on':'')+(g.lleno?' lleno':'')+'" data-g="'+g.id+'"'+(g.lleno?' disabled':'')+'>'+
+          (on?'<span class="spk-ok">✓</span>':'')+'<small class="k">Speaking</small><b class="niv">'+esc(niv)+'</b><span class="ds">'+(DESC[niv]||'')+'</span>'+
+          '<span class="hr">🗓️ '+esc(real.dia)+' '+real.hora+' a '+fin(real.hora)+'</span>'+
+          '<span class="dots">'+dots+'</span><span class="q'+(g.quedan<=2?' poco':'')+'">'+(g.lleno?'Grupo lleno':g.quedan===1?'🔥 ¡Último lugar!':'Quedan '+g.quedan+' de '+CUPO+' lugares')+'</span>'+
+          (otros.length?'<span class="otros"><small>Otros horarios</small>'+otros.map(function(h){return '<em>'+esc(h.dia.slice(0,3))+' '+h.hora+' · Lleno</em>'}).join('')+'</span>':'')+
+          '</button>'}).join('');
     }
-    document.getElementById('spkGrid').addEventListener('click',function(e){
-      var v=e.target.closest('.spk-ver'); if(v){var bx=v.nextElementSibling; bx.hidden=!bx.hidden; v.textContent=bx.hidden?'💲 Ver precio y descuentos':'Ocultar precio'; if(!bx.hidden) pinta(bx); return;}
-      var o=e.target.closest('.spk-calc .c-op'); if(o){var bx2=o.closest('.spk-calc'); bx2.dataset[o.dataset.k]=o.dataset.v; pinta(bx2);}
+    function temas(){
+      document.getElementById('spkTemas').innerHTML=TEMAS.map(function(t){var on=st.temas.indexOf(t)>=0;return '<button type="button" class="spk-t'+(on?' on':'')+'" data-t="'+esc(t)+'">'+(EMO[t]||'💬')+' '+esc(t)+(on?' ✓':'')+'</button>'}).join('')+
+        (st.temas.length?'<p class="spk-tn">✓ '+st.temas.length+(st.temas.length===1?' tema elegido':' temas elegidos')+'</p>':'');
+    }
+    function calcular(){
+      var g=gs.filter(function(x){return x.id===st.g})[0]; var base=g?g.precio:Math.min.apply(null,gs.map(function(x){return x.precio}));
+      var suelta=base*1.15, pc=st.modo==='mes'?base:suelta, L=[['Clase suelta (valor de lista)',fmt(suelta)]];
+      if(st.modo==='mes') L.push(['Pagando el mes completo (hasta 24 hs antes de la 1.ª clase)','−'+fmt(suelta-base),'v']);
+      if(st.rec){L.push(['Descuento de reconocimiento (10%)','−'+fmt(pc*0.1),'v']);pc*=0.9}
+      pc=Math.max(MIN,pc);
+      var com=st.medio==='mp'?7.61:st.medio==='dni'?0.6:0;
+      if(com) L.push(['Comisión '+(st.medio==='mp'?'Mercado Pago o tarjeta':'Cuenta DNI')+' ('+String(com).replace('.',',')+'%)','+'+fmt(pc*com/100)+' por clase']);
+      var k=1+com/100, en=pc*3*k, fe=pc*4*k, una=pc*k, reint=st.medio==='dni'?Math.min(6000,(st.modo==='mes'?en:una)*0.2):0;
+      var op=function(key,v,t,sub){var on=String(st[key])===v;return '<button type="button" class="c-op'+(on?' on':'')+'" data-k="'+key+'" data-v="'+v+'"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</button>'};
+      document.getElementById('spkCalc').innerHTML=
+        '<p class="c-q">¿Sos jubilado/a o pensionado/a, docente, estudiante universitario/a o terciario/a, policía, de salud o bombero/a?</p><div class="c-ops">'+op('rec','false','No')+op('rec','true','Sí','10% menos')+'</div>'+
+        '<p class="c-q">¿Cómo vas a pagar?</p><div class="c-ops">'+op('modo','mes','Mes completo','Te ahorrás el 15%')+op('modo','clase','Clase por clase','Valor de lista')+'</div>'+
+        '<p class="c-q">¿Con qué?</p><div class="c-ops c3">'+op('medio','transf','Transferencia','Sin comisión')+op('medio','dni','App Cuenta DNI','20% de reintegro en diciembre')+op('medio','mp','Mercado Pago o tarjeta','+7,61% de comisión')+'</div>'+
+        '<ul class="c-lines">'+L.map(function(l){return '<li><span>'+l[0]+'</span><b'+(l[2]?' class="v"':'')+'>'+l[1]+'</b></li>'}).join('')+'</ul>'+
+        '<div class="spk-res"><div class="a"><small>Cada clase te queda en</small><strong>'+fmt(pc*k)+'</strong></div>'+
+        (st.modo==='mes'?'<div><small>Enero · 3 clases (13, 20 y 27)</small><strong>'+fmt(en)+'</strong></div><div><small>Febrero · 4 clases (3, 10, 17 y 24)</small><strong>'+fmt(fe)+'</strong></div>':'<div class="w2"><small>Pagás cada clase por separado</small><strong>'+fmt(una)+'</strong><small>Pagando el mes completo te ahorrás el 15%.</small></div>')+'</div>'+
+        (st.medio==='dni'?'<p class="spk-dni">💚 <b>Abonando en diciembre con la app Cuenta DNI</b>, el Banco Provincia te reintegra el <b>20%</b> (tope semanal de $6.000, a cargo del banco). En este caso: hasta <b>'+fmt(reint)+'</b> de vuelta.</p>':'')+
+        '<p class="c-note">'+(g?'Valores de '+esc(g.nombre)+'. ':'')+'El descuento de reconocimiento se pide desde el Campus con tu certificado. Con todos los descuentos, cada clase queda en '+fmt(MIN)+' como mínimo.</p>';
+    }
+    function cta(){
+      var g=gs.filter(function(x){return x.id===st.g})[0], a=document.getElementById('spkCta');
+      a.href=API+'/tienda/speaking'+(g?'?grupo='+encodeURIComponent(g.id)+(st.temas.length?'&temas='+encodeURIComponent(st.temas.join(',')):''):'');
+      a.textContent=g?'Anotarme en '+g.nombre+' →':'Elegí tu grupo para anotarte';
+      a.classList.toggle('listo',!!g);
+    }
+    function todo(){grupos();temas();calcular();cta()}
+    var el=document.getElementById('speaking');
+    el.addEventListener('click',function(e){
+      var b=e.target.closest('.spk-g'); if(b&&!b.disabled){st.g=st.g===b.dataset.g?'':b.dataset.g;grupos();calcular();cta();return}
+      var t=e.target.closest('.spk-t'); if(t){var i=st.temas.indexOf(t.dataset.t); if(i>=0) st.temas.splice(i,1); else st.temas.push(t.dataset.t); temas(); cta(); return}
+      var o=e.target.closest('#spkCalc .c-op'); if(o){var k=o.dataset.k, v=o.dataset.v; st[k]=k==='rec'?v==='true':v; calcular();}
     });
-    var el=document.getElementById('speaking'); el.hidden=false; el.classList.add('in-view');
+    todo();
+    el.hidden=false; el.classList.add('in-view');
   }).catch(function(){});
 })();
 </script>
