@@ -1859,6 +1859,37 @@ main,section,footer{overflow-x:clip}
 .recon-cta{width:100%;max-width:460px;align-self:center;margin:0 auto}
 .recon-fine{text-align:center}
 .exam-more{text-align:center;margin:28px auto 0;font-weight:600;max-width:900px}.exam-more a{color:var(--royal);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== ¿No te sirve este horario? ===== */
+.tc-otro{display:block;width:100%;margin-top:10px;padding:11px 14px;border-radius:14px;border:2px dashed var(--sky);background:#fff;color:#192c3f;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s}
+.tc-otro:hover{background:#EEFAF9}
+.ph-ov{position:fixed;inset:0;z-index:9999;background:rgba(10,20,35,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+.ph-box{background:#fff;color:#192c3f;border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ph-box h3{margin:0 0 4px;font-size:1.25rem}.ph-box p{margin:0 0 12px;color:#475569;font-size:.92rem}
+.ph-grid{width:100%;border-collapse:separate;border-spacing:4px;font-size:.8rem;text-align:center}
+.ph-grid th{font-weight:800;color:#192c3f}.ph-grid td.h{color:#64748b;font-weight:700;text-align:right;padding-right:4px;white-space:nowrap}
+.ph-grid button{width:100%;min-width:40px;height:32px;border:0;border-radius:9px;background:#EEF2F7;color:#0d2b33;font:inherit;font-weight:800;cursor:pointer}
+.ph-grid button[aria-pressed="true"]{background:var(--sky)}
+.ph-box input,.ph-box select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:12px;margin:0 0 8px;font:inherit;background:#fff}
+.ph-cnt{font-size:.82rem;font-weight:700;margin:4px 0 10px;color:#64748b}.ph-cnt.ok{color:#0e7c76}
+.ph-btns{display:flex;gap:8px}.ph-btns button{flex:1;padding:12px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font:inherit;cursor:pointer}
+.ph-btns .ph-ok{flex:2;border:0;background:#192c3f;color:#fff;font-weight:700}.ph-btns .ph-ok:disabled{opacity:.5}
+/* ===== Speaking de verano ===== */
+.spk{position:relative;overflow:hidden;margin:0 0 28px;padding:30px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#0e7c76,#1d4a5c 55%,#0E1F4D);box-shadow:0 24px 50px -30px rgba(14,31,77,.7)}
+.spk::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(95,212,204,.28);filter:blur(30px)}
+.spk-tag{display:inline-block;background:#FCD34D;color:#0E1F4D;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px}
+.spk h3{margin:10px 0 6px;font-size:1.8rem}.spk>p{margin:0 0 18px;opacity:.88;max-width:640px}
+.spk-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.spk-g{background:#fff;color:#192c3f;border-radius:20px;padding:16px}
+.spk-g h4{margin:0;font-size:1.1rem}.spk-g .pr{margin:2px 0 10px;color:#64748b;font-size:.88rem}
+.spk-g ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.spk-g li{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#EEFAF9;border-radius:12px;padding:8px 10px;font-weight:700;font-size:.88rem}
+.spk-g li em{font-style:normal;font-size:.72rem;background:#fff;color:#0e7c76;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.spk-g li em.poco{background:#FEF3C7;color:#92400E}
+.spk-g li.off{background:#F1F5F9;color:#94a3b8}.spk-g li.off b{text-decoration:line-through}.spk-g li.off em{background:#E2E8F0;color:#64748b}
+.spk-ctas{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.spk-ctas .tc-otro{width:auto;margin:0;background:transparent;color:#fff;border-color:var(--accent)}
+.spk small.fine{display:block;margin-top:12px;opacity:.75;position:relative;z-index:1}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y44F56JVRP"></script>
@@ -2003,7 +2034,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
   <div class="wrap">
     <div class="reveal">
       <h2>Cursos</h2>
-      <p class="lead">Estamos armando los grupos 2027. Reservá tu lugar con la matrícula y te avisamos apenas abran horarios y valores.</p>
+      <p class="lead">Ya están los horarios 2027: cursos anuales que comienzan en marzo, en grupos de hasta 5 personas. Reservá tu lugar con la matrícula antes de que se llene tu horario.</p>
     </div>
 
     <div class="mat reveal">
@@ -2014,8 +2045,8 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
         <div class="mat-same"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Los cursos comienzan o se reanudan en marzo y van hasta diciembre</div>
         <div class="mat-2x1" id="promo2x1" hidden><b>2x1</b><span>Matriculate con alguien y pagan una sola matrícula</span></div>
         <ul class="mat-list">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Tu lugar asegurado en un grupo reducido</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Te avisamos primero cuando abran horarios y valores</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Tu lugar asegurado en el día y horario que elijas</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Grupos de hasta 5 personas: los lugares se van descontando</li>
           <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Matrícula para reservar tu lugar en 2027</li>
         </ul>
         <a href="https://campus.thequeenstea.com.ar/tienda/matricula-2027" class="btn btn-accent mat-cta">Reservar mi lugar <svg class="i" aria-hidden="true"><use href="#i-check"/></svg></a>
@@ -2083,6 +2114,19 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
       <div class="trail-map" id="trailMap"></div>
       <div class="trail-card" id="trailCard" aria-live="polite"></div>
       <p class="trail-hint">¿No sabés en qué escalón estás? <button class="js-open-test">Hacé el test de nivel (15-20 min)</button></p>
+    </div>
+
+
+    <div class="spk reveal" id="speaking" hidden>
+      <span class="spk-tag">☀️ Solo enero y febrero</span>
+      <h3>Speaking de verano 🗣️</h3>
+      <p>Una hora por semana, solo para hablar. Conversación guiada por nivel, los miércoles, en grupos de hasta 5 personas. No hace falta matrícula.</p>
+      <div class="spk-grid" id="spkGrid"></div>
+      <div class="spk-ctas">
+        <a class="btn btn-accent" href="https://campus.thequeenstea.com.ar/tienda/speaking">Reservar mi lugar</a>
+        <button type="button" class="tc-otro" data-pedir="speaking">🕒 ¿No te sirve este horario?</button>
+      </div>
+      <small class="fine">Pagás el mes completo o clase por clase desde tu Campus, y al abonar te llega el enlace de tus clases. Valen los descuentos de reconocimiento.</small>
     </div>
 
     <div class="indcard reveal">
@@ -2653,7 +2697,7 @@ const CURSOS = {
 // Cuando tengas horarios, sacá 'pronto:true' de ese curso y cargá su 'sched' (y 'price'/'usd' si cambian).
   niveles: [
     { code:'a1',     tag:'A1',  name:'A1 Inicial',      desc:'Tus primeros pasos en inglés, desde cero y sin miedo.', pronto:true, h:12 },
-    { code:'a2',     tag:'A2',  name:'A2 Elementary',   desc:'Comunicate en situaciones cotidianas con más seguridad.', pronto:true, h:24 },
+    { code:'a2',     tag:'A2',  name:'A2 Pre-Intermediate',   desc:'Comunicate en situaciones cotidianas con más seguridad.', pronto:true, h:24 },
     { code:'b1',     tag:'B1',  name:'B1 Intermediate', desc:'Ganá fluidez y seguridad en conversaciones reales.', price:23500, usd:35, full:true,  pronto:true, h:36 },
     { code:'b1plus', tag:'B1+', name:'B1+ Intermediate Plus', desc:'El puente hacia el B2: más fluidez, vocabulario y confianza.', pronto:true, h:48 },
     { code:'b2',     tag:'B2',  name:'B2 First',        desc:'Upper-Intermediate y preparación para el examen First.', price:24000, usd:40, sched:'Jueves 20 a 21 hs', pronto:true, h:60 },
@@ -2854,7 +2898,7 @@ function trailSelect(i, first){
 function trailCard(first){
   const c = trList()[tr.i], list = trList();
   const estado = c.pronto ? '<span class="pill soon">Próximamente</span>' : c.full ? '<span class="pill full">Completo</span>' : c.estado === 'nuevo' ? '<span class="pill open">🆕 Curso nuevo</span>' : c.estado === 'empezado' ? '<span class="pill open">Ya empezó · podés sumarte</span>' : '<span class="pill open">Cupos abiertos</span>';
-  const iniTxt = i => i === 'comienza' ? 'Comienza en marzo' : i === 'reanuda' ? 'Se reanuda en marzo' : 'Comienza o se reanuda en marzo';
+  const iniTxt = i => i === 'comienza' ? 'Comienza en marzo · anual' : i === 'reanuda' ? 'Se reanuda en marzo · anual' : 'Comienza o se reanuda en marzo · anual';
   const estTxt = e => ({ nuevo:'Curso nuevo', empezado:'Ya empezó · podés sumarte', completo:'Sin lugar', pronto:'Próximamente' }[e] || 'Hay lugar');
   const slots = c.live && c.slots && c.slots.length ? c.slots : [];
   const anio = new Date().getFullYear() + (new Date().getMonth() >= 2 ? 1 : 0);
@@ -2866,7 +2910,7 @@ function trailCard(first){
        <div><small>Clase suelta</small><strong>${money(state.cur === 'usd' ? c.usd + RECARGO_POR_CLASE_USD : c.price * RECARGO_POR_CLASE_ARS, state.cur)}</strong><small>por clase</small></div></div>
        ${c.full ? '<p class="d-sched">Grupo completo, nuevos horarios pronto.</p>' : `<div class="tc-when">
          <div class="tc-cal" aria-hidden="true"><i>MARZO</i><b>${anio}</b></div>
-         <div><p>${slots.length ? 'Elegí tu día y horario al inscribirte' : cuando}</p>${slots.length ? `<ul class="tc-slots v2">${slots.map(x => `<li class="${x.estado === 'completo' ? 'off' : ''}">${reloj}<span><b>${x.dia} ${x.hora} hs</b><small>${iniTxt(x.inicio)} · ${estTxt(x.estado)}</small></span></li>`).join('')}</ul>` : `<ul class="tc-slots"><li>${reloj}${c.sched}</li></ul>`}</div>
+         <div><p>${slots.length ? 'Elegí tu día y horario al inscribirte' : cuando}</p>${slots.length ? `<ul class="tc-slots v2">${slots.map(x => `<li class="${x.estado === 'completo' ? 'off' : ''}">${reloj}<span><b>${x.dia} ${x.hora} hs</b><small>${x.estado === 'completo' ? 'Completo' : iniTxt(x.inicio) + ' · ' + (x.quedan === 1 ? '¡Último lugar!' : x.quedan > 0 ? 'Quedan ' + x.quedan + ' lugares' : estTxt(x.estado))}</small></span></li>`).join('')}</ul>` : `<ul class="tc-slots"><li>${reloj}${c.sched}</li></ul>`}</div>
        </div>`}`;
   trCard.dataset.tag = c.tag;
   trCard.innerHTML = `
@@ -2878,6 +2922,7 @@ function trailCard(first){
     </div>
     <div class="tc-side">${precio}
       <button class="btn ${c.full || (c.pronto && !c.live) ? 'btn-accent' : 'btn-primary'}" data-code="${c.code}">${c.full || (c.pronto && !c.live) ? 'Avisarme cuando abra' : 'Inscribirme y reservar con la matrícula'}</button>
+      <button type="button" class="tc-otro" data-pedir="${c.code}">🕒 ¿No te sirve este horario?</button>
       <div class="tc-nav"><button data-nav="-1" aria-label="Nivel anterior" ${tr.i === 0 ? 'disabled' : ''}>←</button><span>${tr.i + 1} / ${list.length}</span><button data-nav="1" aria-label="Nivel siguiente" ${tr.i === list.length - 1 ? 'disabled' : ''}>→</button></div>
     </div>`;
   if (!first){ trCard.classList.remove('swap'); void trCard.offsetWidth; trCard.classList.add('swap'); }
@@ -2938,7 +2983,7 @@ trailBuild(0);
         c.sinCrear = a.creado === false;
         if (a.precio){ c.price = a.precio; c.usd = a.usd || c.usd || Math.round(a.precio / 1200); c.live = !!a.horario; }
         c.slots = lista.flatMap(x => (x.horarios || []).map(h => ({ ...h, estado: h.estado || x.estado })));
-        if (c.slots.length){ c.sched = c.slots.map(h => h.dia + ' ' + h.hora + ' hs').join(' y '); if (c.slots.every(h => h.estado === 'completo')) c.full = true; }
+        if (c.slots.length){ c.sched = (c.slots.filter(h => h.estado !== 'completo').length ? c.slots.filter(h => h.estado !== 'completo') : c.slots).map(h => h.dia + ' ' + h.hora + ' hs').join(' y '); if (c.slots.every(h => h.estado === 'completo')) c.full = true; }
         else if (a.horario) c.sched = a.horario;
         if (!c.sched) c.sched = 'A coordinar';
         if (!c.price) { c.pronto = true; c.live = false; }
@@ -3690,7 +3735,9 @@ const INFO_GENERAL = [
   '- Las clases se abonan 24 hs antes. Las ausencias se abonan igual; se comparte el material trabajado y la grabación si la clase fue grabada. Tolerancia de espera: 15 minutos. Hay tareas semanales.',
   '- Cómo inscribirse: 1) hacer el test de nivel si no conoce su nivel, 2) elegir el curso en la sección "Cursos y precios" y tocar "Inscribirme", 3) tocar "Seguir con mi matrícula" y completar los datos en el Campus, 4) abonar la matrícula (tarjeta, QR Cuenta DNI o transferencia); la confirmación llega por mail.',
   '- Test de nivel gratis: 120 preguntas de opción múltiple, tarda unos 15 a 20 minutos, va de A1 a C2 y se puede terminar antes.',
-  '- Para los niveles A1, A2 y B1+ los horarios y valores se publican pronto: se puede pedir aviso por WhatsApp.',
+  '- Horarios 2027 (cursos anuales que comienzan en marzo, clases de 1 hora): IELTS martes 17 a 18; C1 Advanced martes 18 a 19 y martes 20 a 21; C2 Proficiency martes 19 a 20; B2+ miércoles 18 a 19; A1 Inicial miércoles 19 a 20; B1+ miércoles 20 a 21; A2 Pre-Intermediate jueves 18 a 19; B1 Intermediate jueves 19 a 20; B2 First jueves 20 a 21. Grupos de hasta 5 personas: los lugares se van descontando y algunos horarios ya están completos (en la sección Cursos se ve cuántos lugares quedan).',
+  '- Si ningún horario le sirve, puede tocar «¿No te sirve este horario?» en la sección Cursos, elegir al menos 4 horarios que le sirvan y le avisamos por mail si se abre un curso ahí.',
+  '- Speaking de verano: SOLO enero y febrero, los miércoles, 1 hora por semana, grupos de hasta 5 personas: Speaking C1/C2 miércoles 19 a 20, Speaking B1/B2 miércoles 20 a 21 y Speaking A2/B1 miércoles 18 a 19. No hace falta matrícula. Se paga el mes completo o clase por clase desde el Campus y al pagar llega el enlace de las clases. Se reserva en https://campus.thequeenstea.com.ar/tienda/speaking',
   '- Más de 10 años enseñando. Respondemos consultas en menos de 24 hs. WhatsApp: +54 9 221 222-9980.'
 ];
 const CONTEXTO = (() => {
@@ -3839,6 +3886,58 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.discon
 fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r){return r.json()}).then(function(d){
   if(d && d.activa){ var e=document.getElementById('promo2x1'); if(e) e.hidden=false; }
 }).catch(function(){});
+</script>
+<script>
+/* ===== «¿No te sirve este horario?» y Speaking de verano (datos en vivo desde el Campus) ===== */
+(function(){
+  var API='https://campus.thequeenstea.com.ar';
+  var NIV={a1:'A1',a2:'A2',b1:'B1',b1plus:'B1+',b2:'B2',b2plus:'B2+',c1:'C1',c1c2:'C1+',c2:'C2',ielts:'IELTS',legal:'Legal English (TOLES)',medical:'Medical English',tcp:'TCP',oilgas:'Oil & Gas English'};
+  var NIVELES=['A1','A2','B1','B1+','B2','B2+','C1','C1+','C2','IELTS','Speaking C1/C2','Speaking B1/B2','Speaking A2/B1'];
+  var DIAS=[[1,'Lun'],[2,'Mar'],[3,'Mié'],[4,'Jue'],[5,'Vie']];
+  var HORAS=['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+  var MIN=4;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function abrir(nivel){
+    var old=document.getElementById('phOv'); if(old) old.remove();
+    var ov=document.createElement('div'); ov.id='phOv'; ov.className='ph-ov';
+    var filas=HORAS.map(function(h){return '<tr><td class="h">'+h+'</td>'+DIAS.map(function(d){return '<td><button type="button" aria-pressed="false" data-v="'+d[0]+'|'+h+'" aria-label="'+d[1]+' '+h+'"></button></td>'}).join('')+'</tr>'}).join('');
+    ov.innerHTML='<form class="ph-box" role="dialog" aria-modal="true" aria-label="Horarios que te sirven"><h3>¿Qué horarios te servirían?</h3><p>Tocá al menos '+MIN+'. Si se abre un curso en alguno, te avisamos por mail.</p>'+
+      '<select name="nivel" required><option value="">Elegí tu nivel…</option>'+NIVELES.map(function(n){return '<option'+(n===nivel?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select>'+
+      '<div style="overflow-x:auto"><table class="ph-grid"><thead><tr><th></th>'+DIAS.map(function(d){return '<th>'+d[1]+'</th>'}).join('')+'</tr></thead><tbody>'+filas+'</tbody></table></div>'+
+      '<p class="ph-cnt">Elegiste 0 de '+MIN+'</p>'+
+      '<input name="nombre" required placeholder="Tu nombre" autocomplete="name"><input name="email" type="email" required placeholder="Tu mail" autocomplete="email"><input name="whatsapp" placeholder="WhatsApp (opcional)" autocomplete="tel">'+
+      '<p class="ph-msg" style="min-height:1.2em;margin:0 0 8px"></p><div class="ph-btns"><button type="button" class="ph-no">Cerrar</button><button type="submit" class="ph-ok" disabled>Avisame si se abre</button></div></form>';
+    document.body.appendChild(ov);
+    var f=ov.querySelector('form'),cnt=ov.querySelector('.ph-cnt'),ok=ov.querySelector('.ph-ok'),msg=ov.querySelector('.ph-msg');
+    function sel(){return Array.prototype.map.call(f.querySelectorAll('.ph-grid button[aria-pressed="true"]'),function(b){return b.dataset.v})}
+    function upd(){var n=sel().length;cnt.textContent=n>=MIN?'✓ '+n+' horarios elegidos':'Elegiste '+n+' de '+MIN;cnt.classList.toggle('ok',n>=MIN);ok.disabled=n<MIN}
+    f.querySelector('.ph-grid').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()});
+    ov.querySelector('.ph-no').onclick=function(){ov.remove()};
+    ov.addEventListener('click',function(e){if(e.target===ov)ov.remove()});
+    f.onsubmit=function(e){
+      e.preventDefault();ok.disabled=true;ok.textContent='Enviando…';msg.textContent='';
+      fetch(API+'/api/public/horarios-pedidos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:f.nombre.value,email:f.email.value,whatsapp:f.whatsapp.value,nivel:f.nivel.value,franjas:sel(),origen:'web'})})
+        .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'');})})
+        .then(function(){f.innerHTML='<h3>¡Listo! 👑</h3><p>Te anotamos. Si se abre un curso en alguno de esos horarios, te escribimos por mail enseguida.</p><div class="ph-btns"><button type="button" class="ph-ok">Cerrar</button></div>';f.querySelector('.ph-ok').onclick=function(){ov.remove()}})
+        .catch(function(err){msg.style.color='#b91c1c';msg.textContent=err.message||'No pudimos guardarlo. Probá de nuevo o escribinos por WhatsApp.';ok.disabled=false;ok.textContent='Avisame si se abre'});
+    };
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-pedir]'); if(!b) return;
+    e.preventDefault(); var c=b.dataset.pedir; abrir(c==='speaking'?'':(NIV[c]||''));
+  });
+  // Speaking de verano
+  fetch(API+'/api/public/speaking',{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
+    var gs=(d&&d.grupos)||[]; if(!gs.length) return;
+    var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
+    var fin=function(h){return String(+h.slice(0,2)+1).padStart(2,'0')+':00'};
+    document.getElementById('spkGrid').innerHTML=gs.map(function(g){
+      return '<div class="spk-g"><h4>'+esc(g.nombre)+'</h4><p class="pr">'+fmt(g.precio)+' por clase</p><ul>'+g.horarios.map(function(h){
+        var lleno=h.estado==='completo';
+        return '<li class="'+(lleno?'off':'')+'"><b>'+esc(h.dia)+' '+h.hora+' a '+fin(h.hora)+'</b><em class="'+(!lleno&&h.quedan<=2?'poco':'')+'">'+(lleno?'Lleno':h.quedan===1?'¡Último lugar!':'Quedan '+h.quedan)+'</em></li>'}).join('')+'</ul></div>'}).join('');
+    var el=document.getElementById('speaking'); el.hidden=false; el.classList.add('in-view');
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
