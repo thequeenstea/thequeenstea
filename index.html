@@ -2001,6 +2001,15 @@ main,section,footer{overflow-x:clip}
 .tag-r .save{grid-column:1 / -1;background:#FCD34D;color:#0E1F4D;font-size:.88rem;font-weight:700;text-align:center}.tag-r .save b{display:inline;font-size:1rem}
 .c-det{margin-top:10px;font-size:.85rem}.c-det summary{cursor:pointer;font-weight:700;color:#0e7c76}
 @media (max-width:760px){.spk-calc .c-ops{grid-template-columns:1fr}.promo{grid-template-columns:1fr}.promo div{display:grid;grid-template-columns:auto 1fr;column-gap:10px}.promo span{grid-row:span 3}.tag{grid-template-columns:1fr}.tag-l strong{font-size:2.6rem}}
+
+/* Speaking: cerrado hasta que tocan */
+.spk.cerrado .spk-cuerpo{display:none}
+.spk-cuerpo{animation:spkAbre .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes spkAbre{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.spk-abrir{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:15px 18px;border:0;border-radius:18px;background:var(--accent);color:#0E1F4D;font:inherit;font-weight:900;font-size:1.05rem;cursor:pointer;box-shadow:0 14px 26px -14px rgba(0,0,0,.6);transition:transform .2s}
+.spk-abrir:hover{transform:translateY(-2px)}.spk-abrir i{font-style:normal;transition:transform .3s}
+.spk:not(.cerrado) .spk-abrir{background:rgba(255,255,255,.12);color:#fff}.spk:not(.cerrado) .spk-abrir i{transform:rotate(180deg)}
+.spk.cerrado .spk-abrir{animation:spkPulse 2s ease-in-out infinite}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y44F56JVRP"></script>
@@ -2228,7 +2237,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
     </div>
 
 
-    <div class="spk reveal" id="speaking" hidden>
+    <div class="spk reveal cerrado" id="speaking" hidden>
       <div class="spk-hero">
         <div>
           <span class="spk-tag">☀️ Solo enero y febrero</span>
@@ -2241,6 +2250,8 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
           <div><b id="spkDias">–</b><small>días para la primera clase</small></div>
         </div>
       </div>
+      <button type="button" class="spk-abrir" id="spkAbrir" aria-expanded="false" aria-controls="spkCuerpo"><span>Ver grupos, horarios y precios</span><i aria-hidden="true">▾</i></button>
+      <div class="spk-cuerpo" id="spkCuerpo">
       <div class="spk-warn">⚠️ <span><b>Tu lugar se reserva solo cuando abonás la clase</b> (o el mes). Anotarte no alcanza: los grupos se completan por orden de pago.</span></div>
 
       <div class="spk-step"><span class="spk-n">1</span><b>Elegí tu grupo</b></div>
@@ -2256,6 +2267,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
       <div class="spk-final">
         <a class="btn btn-accent spk-cta" id="spkCta" href="https://campus.thequeenstea.com.ar/tienda/speaking">Elegí tu grupo para anotarte</a>
         <small>Te anotás en el Campus, abonás desde «Pagos» y al acreditarse te llega el enlace de Google Meet de tu grupo (el mismo todas las semanas). No hace falta matrícula.</small>
+      </div>
       </div>
     </div>
 
@@ -4170,6 +4182,11 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
     }
     function todo(){grupos();temas();calcular();cta()}
     var el=document.getElementById('speaking');
+    document.getElementById('spkAbrir').addEventListener('click',function(){
+      var abierto=el.classList.toggle('cerrado')===false; this.setAttribute('aria-expanded',abierto?'true':'false');
+      this.querySelector('span').textContent=abierto?'Ocultar detalles':'Ver grupos, horarios y precios';
+      if(abierto) setTimeout(function(){document.getElementById('spkCuerpo').scrollIntoView({behavior:'smooth',block:'start'})},80);
+    });
     el.addEventListener('click',function(e){
       var b=e.target.closest('.spk-g'); if(b&&!b.disabled){st.g=st.g===b.dataset.g?'':b.dataset.g;grupos();calcular();cta();return}
       var t=e.target.closest('.spk-t'); if(t){var i=st.temas.indexOf(t.dataset.t); if(i>=0) st.temas.splice(i,1); else st.temas.push(t.dataset.t); temas(); cta(); return}
