@@ -1817,6 +1817,16 @@ main,section,footer{overflow-x:clip}
 .trail-card .d-list li{padding-left:34px}
 .trail-card .d-list li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:rgba(65,193,186,.22);color:#0e8a82;display:grid;place-items:center;font-size:.72rem;top:1px}
 .trail-card .d-price{background:linear-gradient(145deg,#192c3f,#1f4157);color:#fff;border-radius:22px;padding:20px 22px;gap:0;flex-wrap:nowrap;box-shadow:0 18px 34px -20px rgba(25,44,63,.9)}
+.esc{display:grid;gap:8px;margin-bottom:12px}
+.esc p{margin:0}
+.esc-t{font-weight:700;color:#192c3f}
+.esc-r{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:14px;padding:11px 14px;color:#192c3f;background:#fff;border:1px solid #dbe5ea}
+.esc-r span{min-width:0}.esc-r b{display:block;font-size:.9rem;line-height:1.25}.esc-r small{display:block;font-size:.8rem;opacity:.85}
+.esc-r strong{font-weight:800;white-space:nowrap;font-size:1.25rem}
+.esc-r.e1 strong{color:#5b6f7e;font-size:1.05rem}
+.esc-r.e2{background:#e3f6f5;border-color:#41c1ba}
+.esc-r.e3{background:#192c3f;border-color:#192c3f;color:#fff}.esc-r.e3 strong{color:#5fd4cc}
+.esc-n{font-size:.8rem;line-height:1.45;color:#4b5f6e}
 .trail-card .d-price > div{flex:1}
 .trail-card .d-price > div + div{border-left:1px solid rgba(255,255,255,.16);padding-left:20px;margin-left:20px}
 .trail-card .d-price small{color:#a8bdcc;font-family:var(--sans);font-size:.85rem}
@@ -2275,7 +2285,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
       <span class="ind-ic" aria-hidden="true">🧑‍🏫</span>
       <div class="ind-tx">
         <h3>Clases individuales</h3>
-        <p>Desde <b>$50.000</b> por clase: el valor sube con el nivel, igual que los cursos. Mismo día y horario todas las semanas, de lunes a viernes hasta las 21.</p>
+        <p>Desde <b>$57.000</b> por clase: el valor sube con el nivel, igual que los cursos. Mismo día y horario todas las semanas, de lunes a viernes hasta las 21.</p>
         <small>Con pocos cupos. Los cursos grupales siguen siendo la mejor opción para practicar con compañeros.</small>
       </div>
       <a class="btn btn-accent" href="https://campus.thequeenstea.com.ar/tienda/matricula-2027?ind=1#individuales">Pedir mis horarios</a>
@@ -2628,7 +2638,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
       </div>
       <div class="faq-item" data-cat="cursos">
         <button class="faq-q" aria-expanded="false"><span class="faq-ic"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span><span class="faq-t">¿Dan clases individuales?</span><span class="plus" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div><p>Sí, con pocos cupos: desde $50.000 por clase, y el valor sube con el nivel, a la par de los cursos grupales (lo ves al elegir tu curso y "Individual"). Tenés un día y horario fijo todas las semanas, de lunes a viernes hasta las 21. Se abona el mes completo, sin descuento de reconocimiento; una clase suelta lleva el mismo 15% de recargo que los cursos. Elegís al menos 4 franjas horarias que te sirvan y te confirmamos por WhatsApp. Igual, los cursos grupales son la mejor opción: practicás con compañeros y el valor por clase es mucho menor. Pedilo desde la <a href="https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales">tienda del Campus</a>.</p></div></div>
+        <div class="faq-a"><div><p>Sí, con pocos cupos: desde $57.000 por clase, y el valor sube con el nivel, a la par de los cursos grupales (lo ves al elegir tu curso y "Individual"). Tenés un día y horario fijo todas las semanas, de lunes a viernes hasta las 21. Se abona el mes completo, sin descuento de reconocimiento; una clase suelta lleva el mismo 15% de recargo que los cursos. Elegís al menos 4 franjas horarias que te sirvan y te confirmamos por WhatsApp. Igual, los cursos grupales son la mejor opción: practicás con compañeros y el valor por clase es mucho menor. Pedilo desde la <a href="https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales">tienda del Campus</a>.</p></div></div>
       </div>
       <div class="faq-item" data-cat="campus">
         <button class="faq-q" aria-expanded="false"><span class="faq-ic"><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg></span><span class="faq-t">¿Qué es el Campus?</span><span class="plus" aria-hidden="true">+</span></button>
@@ -2853,7 +2863,7 @@ const CURSOS = {
     { code:'legal',   tag:'⚖️',    name:'Legal English',          desc:'Precisión técnica para el ámbito jurídico.', price:28000, usd:55, full:true, pronto:true, h:80 },
     { code:'medical', tag:'🩺',    name:'Medical English',        desc:'Inglés para profesionales de la salud.', price:28000, usd:50, full:true, pronto:true, h:80 },
     { code:'tcp',     tag:'✈️',    name:'Aviation English (TCP)', desc:'Práctica real para tripulantes de cabina y entrevistas.', price:28000, usd:50, full:true, pronto:true, h:80 },
-    { code:'oilgas',  tag:'🛢️',    name:'Oil & Gas English',      desc:'Inglés para la industria del gas y del petróleo.', price:28000, usd:50, full:true, pronto:true, h:80 }
+    { code:'oilgas',  tag:'🛢️',    name:'Oil & Gas English',      desc:'Inglés para la industria del gas y del petróleo.', convenio:true, price:50000, usd:50, full:true, pronto:true, h:80 }
   ]
 };
 const RECARGO_POR_CLASE_ARS = 1.15; // pagar por clase cuesta 15% más
@@ -3046,6 +3056,20 @@ function calcHTML(c){
     <p class="c-note">${usd ? 'Valores en dólares para quienes viven en el exterior.' : 'Meses de 4 clases; si el mes tiene 5, se suma una clase.'} El descuento de reconocimiento se pide al matricularte, con tu certificado.</p>
   </div>`;
 }
+/* Precio en escalera: del valor fuera de término al valor con convenio (cursos con convenio:true) */
+const CONV_INICIAL = 0.25, CONV_AVANZADO = 0.20; // A1 a B1+ | B2 a C1
+const convPrecios = c => ({ tarde: c.price * RECARGO_POR_CLASE_ARS, lista: c.price, ini: c.price * (1 - CONV_INICIAL), av: c.price * (1 - CONV_AVANZADO) });
+function escaleraHTML(c){
+  const v = convPrecios(c), m = n => money(n, 'ars');
+  return `<div class="esc">
+    <p class="esc-t">Valor por clase, en grupo</p>
+    <div class="esc-r e1"><span><b>Clase suelta o fuera de término</b></span><strong>${m(v.tarde)}</strong></div>
+    <div class="esc-r e2"><span><b>Pagando el mes a tiempo</b><small>Ahorrás ${m(v.tarde - v.lista)} por clase</small></span><strong>${m(v.lista)}</strong></div>
+    <div class="esc-r e3"><span><b>Con convenio de tu colegio profesional</b><small>A1 a B1+ · ${CONV_INICIAL * 100}% de descuento</small></span><strong>${m(v.ini)}</strong></div>
+    <div class="esc-r e3"><span><b>Con convenio, niveles B2 a C1</b><small>${CONV_AVANZADO * 100}% de descuento</small></span><strong>${m(v.av)}</strong></div>
+    <p class="esc-n">A tiempo es hasta 24 hs antes de la primera clase del mes. Fuera de término o por clase suelta se abona 15% más. El descuento es para matriculados de colegios con convenio vigente, pagando a tiempo, y no se suma a otros descuentos.</p>
+  </div>`;
+}
 /* Niveles en fila (en el teléfono reemplaza al mapa) */
 function trChips(list){
   let bar = document.getElementById('trChips');
@@ -3091,9 +3115,10 @@ function trailCard(first){
   const anio = new Date().getFullYear() + (new Date().getMonth() >= 2 ? 1 : 0);
   const cuando = c.estado === 'nuevo' ? 'Curso nuevo · comienza en marzo' : c.estado === 'empezado' ? 'Ya empezó, podés sumarte · se reanuda en marzo' : 'Comienza o se reanuda en marzo';
   const reloj = '<svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>';
+  const esc = c.convenio && state.cur !== 'usd' ? escaleraHTML(c) : '';
   const precio = c.pronto && !c.live
-    ? '<div class="d-price"><strong>Valores y horarios pronto</strong><small>Reservá tu lugar con la matrícula 2027 y te avisamos primero.</small></div>'
-    : `${calcHTML(c)}
+    ? esc ? esc + '<p class="d-sched">Horarios pronto: dejanos tu mail y te avisamos primero.</p>' : '<div class="d-price"><strong>Valores y horarios pronto</strong><small>Reservá tu lugar con la matrícula 2027 y te avisamos primero.</small></div>'
+    : `${esc}${calcHTML(c)}
        ${c.full ? '<p class="d-sched">Grupo completo, nuevos horarios pronto.</p>' : `<div class="tc-when">
          <div class="tc-cal" aria-hidden="true"><i>MARZO</i><b>${anio}</b></div>
          <div><p>${slots.length ? 'Elegí tu día y horario al inscribirte' : cuando}</p>${slots.length ? `<ul class="tc-slots v2">${slots.map(x => `<li class="${x.estado === 'completo' ? 'off' : ''}">${reloj}<span><b>${x.dia} ${x.hora} hs</b><small>${x.estado === 'completo' ? 'Completo' : iniTxt(x.inicio) + ' · ' + (x.quedan === 1 ? '¡Último lugar!' : x.quedan > 0 ? 'Quedan ' + x.quedan + ' lugares' : estTxt(x.estado))}</small></span></li>`).join('')}</ul>` : `<ul class="tc-slots"><li>${reloj}${c.sched}</li></ul>`}</div>
@@ -3198,11 +3223,11 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches){
    ============================================================ */
 const regOv = $('#regOv');
 const reg = { c:null, cur:'ars', pay:'pack', classes:4, rec:false, kind:'group' };
-// Clase individual: desde $50.000 (valor de A1) y sube a la par de los niveles y de los precios de los cursos.
+// Clase individual: desde $57.000 (valor de A1) y sube a la par de los niveles y de los precios de los cursos.
 function indivPrecio(c){
   const a1 = CURSOS.niveles.find(x => x.code === 'a1');
-  const base = a1 && !a1.pronto && a1.price ? a1.price : 25500;
-  return Math.max(50000, Math.round(50000 * c.price / base / 500) * 500);
+  const base = a1 && !a1.pronto && a1.price ? a1.price : 35500;
+  return Math.max(57000, Math.round(57000 * c.price / base / 500) * 500);
 }
 
 function openReg(c){
@@ -3917,7 +3942,7 @@ const INFO_GENERAL = [
   '- Clases 100% online en vivo, en grupos reducidos. Metodología comunicativa: inglés para la vida real, académico, profesional y para viajar.',
   '- Material incluido: e-books actualizados, audios y aula virtual las 24 hs. Sin costos extra de libros durante el año.',
   '- Matrícula 2027: $40.000. Mis alumnos actuales que la abonan a tiempo conservan su día y horario; el resto de los horarios se disponen según cómo se armen los grupos. Se abona en https://campus.thequeenstea.com.ar/tienda/matricula-2027',
-  '- Clases individuales: desde $50.000 por clase; el valor sube con el nivel, a la par de los cursos grupales; horario fijo (mismo día y hora todas las semanas), de lunes a viernes hasta las 21; se abona el mes completo (sin descuento de reconocimiento; clase suelta +15%); se eligen al menos 4 franjas y se confirman por WhatsApp (pocos cupos). Los cursos grupales son la mejor opción. Se piden en https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales',
+  '- Clases individuales: desde $57.000 por clase; el valor sube con el nivel, a la par de los cursos grupales; horario fijo (mismo día y hora todas las semanas), de lunes a viernes hasta las 21; se abona el mes completo (sin descuento de reconocimiento; clase suelta +15%); se eligen al menos 4 franjas y se confirman por WhatsApp (pocos cupos). Los cursos grupales son la mejor opción. Se piden en https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales',
   '- Reconocimiento: 10% de descuento en las cuotas para jubilados/pensionados, personal de salud, bomberos, policías, fuerzas de seguridad del Estado, docentes y estudiantes universitarios o de terciario (solo cursos regulares). Se suma a los demás descuentos. Es personal e intransferible, se pide con un certificado al pagar la matrícula o desde la cuenta del Campus, y se renueva cada año.',
   '- Pack mensual: se abona el mes completo y la cuota depende de cuántas clases tenga el mes (3, 4 o 5). El beneficio del pack no aplica si se abona el mismo día de la clase.',
   '- Pago por clase: cuesta 15% más en pesos, o USD 5 más por clase desde el exterior.',
@@ -3930,7 +3955,8 @@ const INFO_GENERAL = [
   '- Más de 10 años enseñando. Respondemos consultas en menos de 24 hs. WhatsApp: +54 9 221 222-9980.'
 ];
 const CONTEXTO = (() => {
-  const linea = c => c.pronto ? `- ${c.name} (código ${c.code}): horarios y valores a confirmar pronto (se puede pedir aviso). ${c.desc}` : `- ${c.name} (código ${c.code}): ${money(c.price, 'ars')} por clase en Argentina, ${money(c.usd, 'usd')} por clase desde el exterior. ${c.full ? 'Grupo completo, nuevos horarios pronto (se puede pedir aviso).' : 'Horario: ' + c.sched + '. Cupos abiertos.'} ${c.desc}`;
+  const convTxt = c => { const v = convPrecios(c), m = n => money(n, 'ars'); return `${m(v.tarde)} por clase suelta o fuera de término (15% más); ${m(v.lista)} por clase pagando el mes completo hasta 24 hs antes de la primera clase; matriculados de colegios profesionales con convenio vigente, pagando a tiempo: ${m(v.ini)} (A1 a B1+, 25% menos) o ${m(v.av)} (B2 a C1, 20% menos), sin sumar otros descuentos`; };
+  const linea = c => c.pronto && c.convenio ? `- ${c.name} (código ${c.code}): ${convTxt(c)}. Horarios a confirmar pronto (se puede pedir aviso). ${c.desc}` : c.pronto ? `- ${c.name} (código ${c.code}): horarios y valores a confirmar pronto (se puede pedir aviso). ${c.desc}` : `- ${c.name} (código ${c.code}): ${money(c.price, 'ars')} por clase en Argentina, ${money(c.usd, 'usd')} por clase desde el exterior. ${c.full ? 'Grupo completo, nuevos horarios pronto (se puede pedir aviso).' : 'Horario: ' + c.sched + '. Cupos abiertos.'} ${c.desc}`;
   return ['CURSOS DE NIVELES (precio por clase con pack mensual):', ...CURSOS.niveles.map(linea),
           '', 'ESPECIALIDADES Y EXÁMENES:', ...CURSOS.especialidades.map(linea),
           '', 'INFORMACIÓN GENERAL:', ...INFO_GENERAL].join('\n');
@@ -3942,7 +3968,7 @@ function respuestaLocal(q){
   const has = (...w) => w.some(x => n.includes(x));
   const todos = [...CURSOS.niveles, ...CURSOS.especialidades];
   const abiertos = todos.filter(c => !c.full && !c.pronto);
-  const ficha = c => c.pronto ? `**${c.name}**: los horarios y valores se publican pronto; podés pedir aviso.` : `**${c.name}**: ${money(c.price, 'ars')} por clase (${money(c.usd, 'usd')} desde el exterior). ${c.full ? 'Ahora está completo, pero podés pedir aviso para los próximos horarios.' : 'Se dicta los ' + c.sched + '.'}`;
+  const ficha = c => c.pronto && c.convenio ? `**${c.name}**: **${money(c.price, 'ars')}** por clase pagando el mes a tiempo; por clase suelta o fuera de término, 15% más (${money(convPrecios(c).tarde, 'ars')}). Con convenio de tu colegio profesional: ${money(convPrecios(c).ini, 'ars')} de A1 a B1+ y ${money(convPrecios(c).av, 'ars')} de B2 a C1. Los horarios se publican pronto.` : c.pronto ? `**${c.name}**: los horarios y valores se publican pronto; podés pedir aviso.` : `**${c.name}**: ${money(c.price, 'ars')} por clase (${money(c.usd, 'usd')} desde el exterior). ${c.full ? 'Ahora está completo, pero podés pedir aviso para los próximos horarios.' : 'Se dicta los ' + c.sched + '.'}`;
   const especificos = [['a1','a1'],['inicial','a1'],['a2','a2'],['b1+','b1plus'],['b1 plus','b1plus'],['ielts','ielts'],['legal','legal'],['medic','medical'],['oil','oilgas'],['petr','oilgas'],['industria del gas','oilgas'],['aviation','tcp'],['tcp','tcp'],['azafat','tcp'],['tripul','tcp'],['proficiency','c2'],['c2','c2'],['first','b2'],['c1','c1'],['b1','b1']];
   for (const [k, code] of especificos){
     if (n.includes(k)){ const c = findCourse(code); return `${ficha(c)} ${c.desc} [[CURSO:${c.code}]]`; }
@@ -3950,7 +3976,7 @@ function respuestaLocal(q){
   if (has('exterior','dolar','usd','afuera','otro pais'))
     return `Si vivís fuera de Argentina, abonás en dólares: ${abiertos.map(c => `**${c.name}** ${money(c.usd, 'usd')}`).join(', ')} por clase con el pack mensual. [[TEST]]`;
   if (has('individual','particular','uno a uno','1 a 1','1:1'))
-    return 'Sí, tenemos **clases individuales** con pocos cupos: **desde $50.000 por clase**, y el valor sube con el nivel, a la par de los cursos grupales. Tenés un día y horario fijo todas las semanas, de lunes a viernes hasta las 21, y se abona el mes completo (sin descuento de reconocimiento). Elegís al menos 4 franjas que te sirvan y te confirmamos por WhatsApp. Igual, los cursos grupales son la mejor opción: practicás con compañeros y el valor por clase es mucho menor. Pedilo acá: https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales';
+    return 'Sí, tenemos **clases individuales** con pocos cupos: **desde $57.000 por clase**, y el valor sube con el nivel, a la par de los cursos grupales. Tenés un día y horario fijo todas las semanas, de lunes a viernes hasta las 21, y se abona el mes completo (sin descuento de reconocimiento). Elegís al menos 4 franjas que te sirvan y te confirmamos por WhatsApp. Igual, los cursos grupales son la mejor opción: practicás con compañeros y el valor por clase es mucho menor. Pedilo acá: https://campus.thequeenstea.com.ar/tienda/matricula-2027#individuales';
   if (has('precio','cuesta','cuanto','valor','cuota','sale','pagar','pago'))
     return `Los valores son por clase con el pack mensual: ${abiertos.map(c => `**${c.name}** ${money(c.price, 'ars')}`).join(', ')}. La cuota depende de cuántas clases tenga el mes (3, 4 o 5). La matrícula 2027 está a **$40.000** (valor 2027). Los cursos comienzan o se reanudan en marzo y van hasta diciembre. [[TEST]]`;
   if (has('horario','dia','cuando','hora'))
