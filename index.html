@@ -2860,10 +2860,10 @@ const CURSOS = {
   ],
   especialidades: [
     { code:'ielts',   tag:'IELTS', name:'IELTS B2/C1',            desc:'Entrenamiento intensivo para el examen IELTS.', price:26000, usd:40, sched:'Martes 19 a 20 hs', pronto:true, h:75 },
-    { code:'legal',   tag:'⚖️',    name:'Legal English',          desc:'Precisión técnica para el ámbito jurídico.', price:28000, usd:55, full:true, pronto:true, h:80 },
+    { code:'legal',   tag:'⚖️',    name:'Legal English (TOLES)',  desc:'Inglés jurídico para abogados, estudiantes de Derecho y traductores, con preparación para el examen TOLES. Nosotros te preparamos: el examen y el certificado los da TOLES.', convenio:true, price:50000, usd:55, full:true, pronto:true, h:80 },
     { code:'medical', tag:'🩺',    name:'Medical English',        desc:'Inglés para profesionales de la salud.', price:28000, usd:50, full:true, pronto:true, h:80 },
     { code:'tcp',     tag:'✈️',    name:'Aviation English (TCP)', desc:'Práctica real para tripulantes de cabina y entrevistas.', price:28000, usd:50, full:true, pronto:true, h:80 },
-    { code:'oilgas',  tag:'🛢️',    name:'Oil & Gas English',      desc:'Inglés para la industria del gas y del petróleo.', convenio:true, price:50000, usd:50, full:true, pronto:true, h:80 }
+    { code:'oilgas',  tag:'🛢️',    name:'Oil & Gas English',      desc:'Inglés para toda la industria del petróleo y el gas: ingenieros, geólogos, geofísicos, técnicos, operarios, supervisores, seguridad e higiene y administración.', convenio:true, price:50000, usd:50, full:true, pronto:true, h:80 }
   ]
 };
 const RECARGO_POR_CLASE_ARS = 1.15; // pagar por clase cuesta 15% más
@@ -3065,9 +3065,9 @@ function escaleraHTML(c){
     <p class="esc-t">Valor por clase, en grupo</p>
     <div class="esc-r e1"><span><b>Clase suelta o fuera de término</b></span><strong>${m(v.tarde)}</strong></div>
     <div class="esc-r e2"><span><b>Pagando el mes a tiempo</b><small>Ahorrás ${m(v.tarde - v.lista)} por clase</small></span><strong>${m(v.lista)}</strong></div>
-    <div class="esc-r e3"><span><b>Con convenio de tu colegio profesional</b><small>A1 a B1+ · ${CONV_INICIAL * 100}% de descuento</small></span><strong>${m(v.ini)}</strong></div>
+    <div class="esc-r e3"><span><b>Con convenio de tu colegio o sindicato</b><small>A1 a B1+ · ${CONV_INICIAL * 100}% de descuento</small></span><strong>${m(v.ini)}</strong></div>
     <div class="esc-r e3"><span><b>Con convenio, niveles B2 a C1</b><small>${CONV_AVANZADO * 100}% de descuento</small></span><strong>${m(v.av)}</strong></div>
-    <p class="esc-n">A tiempo es hasta 24 hs antes de la primera clase del mes. Fuera de término o por clase suelta se abona 15% más. El descuento es para matriculados de colegios con convenio vigente, pagando a tiempo, y no se suma a otros descuentos.</p>
+    <p class="esc-n">A tiempo es hasta 24 hs antes de la primera clase del mes. Fuera de término o por clase suelta se abona 15% más. El descuento es para matriculados o afiliados de instituciones con convenio vigente, pagando a tiempo, y no se suma a otros descuentos.</p>
   </div>`;
 }
 /* Niveles en fila (en el teléfono reemplaza al mapa) */
@@ -3955,7 +3955,7 @@ const INFO_GENERAL = [
   '- Más de 10 años enseñando. Respondemos consultas en menos de 24 hs. WhatsApp: +54 9 221 222-9980.'
 ];
 const CONTEXTO = (() => {
-  const convTxt = c => { const v = convPrecios(c), m = n => money(n, 'ars'); return `${m(v.tarde)} por clase suelta o fuera de término (15% más); ${m(v.lista)} por clase pagando el mes completo hasta 24 hs antes de la primera clase; matriculados de colegios profesionales con convenio vigente, pagando a tiempo: ${m(v.ini)} (A1 a B1+, 25% menos) o ${m(v.av)} (B2 a C1, 20% menos), sin sumar otros descuentos`; };
+  const convTxt = c => { const v = convPrecios(c), m = n => money(n, 'ars'); return `${m(v.tarde)} por clase suelta o fuera de término (15% más); ${m(v.lista)} por clase pagando el mes completo hasta 24 hs antes de la primera clase; matriculados o afiliados de colegios y sindicatos con convenio vigente, pagando a tiempo: ${m(v.ini)} (A1 a B1+, 25% menos) o ${m(v.av)} (B2 a C1, 20% menos), sin sumar otros descuentos`; };
   const linea = c => c.pronto && c.convenio ? `- ${c.name} (código ${c.code}): ${convTxt(c)}. Horarios a confirmar pronto (se puede pedir aviso). ${c.desc}` : c.pronto ? `- ${c.name} (código ${c.code}): horarios y valores a confirmar pronto (se puede pedir aviso). ${c.desc}` : `- ${c.name} (código ${c.code}): ${money(c.price, 'ars')} por clase en Argentina, ${money(c.usd, 'usd')} por clase desde el exterior. ${c.full ? 'Grupo completo, nuevos horarios pronto (se puede pedir aviso).' : 'Horario: ' + c.sched + '. Cupos abiertos.'} ${c.desc}`;
   return ['CURSOS DE NIVELES (precio por clase con pack mensual):', ...CURSOS.niveles.map(linea),
           '', 'ESPECIALIDADES Y EXÁMENES:', ...CURSOS.especialidades.map(linea),
@@ -3968,8 +3968,8 @@ function respuestaLocal(q){
   const has = (...w) => w.some(x => n.includes(x));
   const todos = [...CURSOS.niveles, ...CURSOS.especialidades];
   const abiertos = todos.filter(c => !c.full && !c.pronto);
-  const ficha = c => c.pronto && c.convenio ? `**${c.name}**: **${money(c.price, 'ars')}** por clase pagando el mes a tiempo; por clase suelta o fuera de término, 15% más (${money(convPrecios(c).tarde, 'ars')}). Con convenio de tu colegio profesional: ${money(convPrecios(c).ini, 'ars')} de A1 a B1+ y ${money(convPrecios(c).av, 'ars')} de B2 a C1. Los horarios se publican pronto.` : c.pronto ? `**${c.name}**: los horarios y valores se publican pronto; podés pedir aviso.` : `**${c.name}**: ${money(c.price, 'ars')} por clase (${money(c.usd, 'usd')} desde el exterior). ${c.full ? 'Ahora está completo, pero podés pedir aviso para los próximos horarios.' : 'Se dicta los ' + c.sched + '.'}`;
-  const especificos = [['a1','a1'],['inicial','a1'],['a2','a2'],['b1+','b1plus'],['b1 plus','b1plus'],['ielts','ielts'],['legal','legal'],['medic','medical'],['oil','oilgas'],['petr','oilgas'],['industria del gas','oilgas'],['aviation','tcp'],['tcp','tcp'],['azafat','tcp'],['tripul','tcp'],['proficiency','c2'],['c2','c2'],['first','b2'],['c1','c1'],['b1','b1']];
+  const ficha = c => c.pronto && c.convenio ? `**${c.name}**: **${money(c.price, 'ars')}** por clase pagando el mes a tiempo; por clase suelta o fuera de término, 15% más (${money(convPrecios(c).tarde, 'ars')}). Con convenio de tu colegio o sindicato: ${money(convPrecios(c).ini, 'ars')} de A1 a B1+ y ${money(convPrecios(c).av, 'ars')} de B2 a C1. Los horarios se publican pronto.` : c.pronto ? `**${c.name}**: los horarios y valores se publican pronto; podés pedir aviso.` : `**${c.name}**: ${money(c.price, 'ars')} por clase (${money(c.usd, 'usd')} desde el exterior). ${c.full ? 'Ahora está completo, pero podés pedir aviso para los próximos horarios.' : 'Se dicta los ' + c.sched + '.'}`;
+  const especificos = [['a1','a1'],['inicial','a1'],['a2','a2'],['b1+','b1plus'],['b1 plus','b1plus'],['ielts','ielts'],['legal','legal'],['toles','legal'],['juridic','legal'],['abogad','legal'],['geolog','oilgas'],['medic','medical'],['oil','oilgas'],['petr','oilgas'],['industria del gas','oilgas'],['aviation','tcp'],['tcp','tcp'],['azafat','tcp'],['tripul','tcp'],['proficiency','c2'],['c2','c2'],['first','b2'],['c1','c1'],['b1','b1']];
   for (const [k, code] of especificos){
     if (n.includes(k)){ const c = findCourse(code); return `${ficha(c)} ${c.desc} [[CURSO:${c.code}]]`; }
   }
