@@ -2250,7 +2250,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
     <div class="spk reveal cerrado" id="speaking" hidden>
       <div class="spk-hero">
         <div>
-          <span class="spk-tag">☀️ Solo enero y febrero</span>
+          <span class="spk-tag" id="spkTag">☀️ Solo enero y febrero</span>
           <h3>Speaking de verano 🗣️</h3>
           <p>Una hora por semana, solo para hablar en inglés. Conversación guiada por nivel, sobre los temas que vos elegís.</p>
         </div>
@@ -3951,7 +3951,7 @@ const INFO_GENERAL = [
   '- Test de nivel gratis: 120 preguntas de opción múltiple, tarda unos 15 a 20 minutos, va de A1 a C2 y se puede terminar antes.',
   '- Horarios 2027 (cursos anuales que comienzan en marzo, clases de 1 hora): IELTS martes 17 a 18; C1 Advanced martes 18 a 19 y martes 20 a 21; C2 Proficiency martes 19 a 20; B2+ miércoles 18 a 19; A1 Inicial miércoles 19 a 20; B1+ miércoles 20 a 21; A2 Pre-Intermediate jueves 18 a 19; B1 Intermediate jueves 19 a 20; B2 First jueves 20 a 21. Grupos de hasta 5 personas: los lugares se van descontando y algunos horarios ya están completos (en la sección Cursos se ve cuántos lugares quedan).',
   '- Si ningún horario le sirve, puede tocar «¿No te sirve este horario?» en la sección Cursos, elegir al menos 4 horarios que le sirvan y le avisamos por mail si se abre un curso ahí.',
-  '- Speaking de verano: SOLO enero y febrero, los miércoles, 1 hora por semana, grupos de hasta 5 personas: Speaking C1/C2 miércoles 19 a 20, Speaking B1/B2 miércoles 20 a 21 y Speaking A2/B1 miércoles 18 a 19. Empieza el miércoles 13 de enero. No hace falta matrícula. El lugar se reserva solo al abonar la clase o el mes. Valor por clase pagando el mes completo: $33.333; la clase suelta tiene 15% de recargo; jubilados, pensionados, docentes, estudiantes universitarios o terciarios, policía, salud y bomberos tienen 10% menos. Con todos los descuentos la clase queda en $30.000. Abonando en diciembre con la app Cuenta DNI hay 20% de reintegro del Banco Provincia (tope semanal $6.000). Al pagar llega el enlace de Google Meet del grupo. Se reserva en https://campus.thequeenstea.com.ar/tienda/speaking',
+  '- Speaking de verano: por ahora está COMPLETO, no se puede reservar. Pronto se suman nuevos horarios. Quien quiera puede pedir un horario y recibir un aviso por mail en https://campus.thequeenstea.com.ar/tienda/speaking. No des fechas ni valores de Speaking.',
   '- Más de 10 años enseñando. Respondemos consultas en menos de 24 hs. WhatsApp: +54 9 221 222-9980.'
 ];
 const CONTEXTO = (() => {
@@ -4152,6 +4152,17 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
     var fin=function(h){return String(+h.slice(0,2)+1).padStart(2,'0')+':'+h.slice(3,5)};
     var hoy=new Date(); var dias=Math.max(0,Math.ceil((new Date('2027-01-13T00:00:00-03:00')-hoy)/86400000));
     document.getElementById('spkDias').textContent=dias;
+    // Si todos los grupos están llenos: «Completo · nuevos horarios pronto». Se reabre solo cuando el Campus vuelve a tener lugares.
+    if(gs.every(function(g){return g.lleno})){
+      var cerr=document.getElementById('speaking');
+      document.getElementById('spkTag').textContent='Completo · nuevos horarios pronto';
+      cerr.querySelector('.spk-hero p').textContent='Los grupos de Speaking están completos. Decinos qué horarios te sirven y te avisamos cuando abramos uno nuevo.';
+      cerr.querySelector('.spk-stats').remove();
+      var pedir=cerr.querySelector('.spk-otro'); document.getElementById('spkAbrir').replaceWith(pedir);
+      pedir.textContent='🕒 Avisarme cuando haya nuevos horarios';
+      document.getElementById('spkCuerpo').remove();
+      cerr.hidden=false; cerr.classList.add('in-view'); return;
+    }
     function grupos(){
       document.getElementById('spkGrid').innerHTML=gs.map(function(g){
         var real=g.horarios.filter(function(h){return h.estado!=='completo'})[0]||g.horarios[0];
