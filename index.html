@@ -2255,7 +2255,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
           <p>Una hora por semana, solo para hablar en inglés. Conversación guiada por nivel, sobre los temas que vos elegís.</p>
         </div>
         <div class="spk-stats">
-          <div><b>13/1</b><small>Empezamos el miércoles 13 de enero</small></div>
+          <div><b>13/1</b><small>Empezamos el miércoles 13 o el jueves 14, según tu grupo</small></div>
           <div><b>5</b><small>personas como máximo por grupo</small></div>
           <div><b id="spkDias">–</b><small>días para la primera clase</small></div>
         </div>
@@ -2276,7 +2276,7 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
 
       <div class="spk-final">
         <a class="btn btn-accent spk-cta" id="spkCta" href="https://campus.thequeenstea.com.ar/tienda/speaking">Elegí tu grupo para anotarte</a>
-        <small>Te anotás en el Campus, abonás desde «Pagos» y al acreditarse te llega el enlace de Google Meet de tu grupo (el mismo todas las semanas). No hace falta matrícula.</small>
+        <small>Te anotás en el Campus, abonás desde «Pagos» y al acreditarse te llega el enlace de Google Meet de cada clase que abonaste. No hace falta matrícula.</small>
       </div>
       </div>
     </div>
@@ -3951,7 +3951,7 @@ const INFO_GENERAL = [
   '- Test de nivel gratis: 120 preguntas de opción múltiple, tarda unos 15 a 20 minutos, va de A1 a C2 y se puede terminar antes.',
   '- Horarios 2027 (cursos anuales que comienzan en marzo, clases de 1 hora): IELTS martes 17 a 18; C1 Advanced martes 18 a 19 y martes 20 a 21; C2 Proficiency martes 19 a 20; B2+ miércoles 18 a 19; A1 Inicial miércoles 19 a 20; B1+ miércoles 20 a 21; A2 Pre-Intermediate jueves 18 a 19; B1 Intermediate jueves 19 a 20; B2 First jueves 20 a 21. Grupos de hasta 5 personas: los lugares se van descontando y algunos horarios ya están completos (en la sección Cursos se ve cuántos lugares quedan).',
   '- Si ningún horario le sirve, puede tocar «¿No te sirve este horario?» en la sección Cursos, elegir al menos 4 horarios que le sirvan y le avisamos por mail si se abre un curso ahí.',
-  '- Speaking de verano: por ahora está COMPLETO, no se puede reservar. Pronto se suman nuevos horarios. Quien quiera puede pedir un horario y recibir un aviso por mail en https://campus.thequeenstea.com.ar/tienda/speaking. No des fechas ni valores de Speaking.',
+  '- Speaking de verano: solo enero y febrero, una hora por semana, hasta 5 personas por grupo. Grupos: C1/C2 miércoles de 19 a 20 hs; A2/B1 jueves de 19 a 20 hs; B2/C1 jueves de 20 a 21 hs. Empiezan el miércoles 13 y el jueves 14 de enero de 2027. Lugares disponibles, valores e inscripción: https://campus.thequeenstea.com.ar/tienda/speaking. El lugar se reserva solo al abonar. No des valores de Speaking.',
   '- Más de 10 años enseñando. Respondemos consultas en menos de 24 hs. WhatsApp: +54 9 221 222-9980.'
 ];
 const CONTEXTO = (() => {
@@ -4107,7 +4107,7 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
 (function(){
   var API='https://campus.thequeenstea.com.ar';
   var NIV={a1:'A1',a2:'A2',b1:'B1',b1plus:'B1+',b2:'B2',b2plus:'B2+',c1:'C1',c1c2:'C1+',c2:'C2',ielts:'IELTS',legal:'Legal English (TOLES)',medical:'Medical English',tcp:'TCP',oilgas:'Oil & Gas English'};
-  var NIVELES=['A1','A2','B1','B1+','B2','B2+','C1','C1+','C2','IELTS','Speaking C1/C2','Speaking B1/B2','Speaking A2/B1'];
+  var NIVELES=['A1','A2','B1','B1+','B2','B2+','C1','C1+','C2','IELTS','Speaking C1/C2','Speaking B2/C1','Speaking B1/B2','Speaking A2/B1'];
   var DIAS=[[1,'Lun'],[2,'Mar'],[3,'Mié'],[4,'Jue'],[5,'Vie']];
   var HORAS=['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
   var MIN=4;
@@ -4146,7 +4146,7 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
     var gs=(d&&d.grupos)||[]; if(!gs.length) return;
     var CUPO=d.cupo||5, MIN=d.minimo||30000, TEMAS=d.temas||[];
     var EMO={'Educación':'🎓','Seguridad':'🛡️','Tecnología':'💻','Chisme y espectáculos':'🍿','Viajes':'✈️','Cine y series':'🎬','Música':'🎵','Trabajo y carrera':'💼','Salud y bienestar':'🧘','Deportes':'⚽','Comida':'🍕','Actualidad':'📰','Cultura y arte':'🎨','Relaciones':'💬','Medio ambiente':'🌱','Libros':'📚','Moda':'👗','Mascotas':'🐶'};
-    var DESC={'C1/C2':'Para sonar natural y con fluidez.','B1/B2':'Para soltarte y hablar sin trabarte.','A2/B1':'Para perderle el miedo a hablar.'};
+    var DESC={'C1/C2':'Para sonar natural y con fluidez.','B2/C1':'Para ganar fluidez y sonar más natural.','B1/B2':'Para soltarte y hablar sin trabarte.','A2/B1':'Para perderle el miedo a hablar.'};
     var st={g:'',temas:[],rec:false,modo:'mes',medio:'transf'};
     var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
     var fin=function(h){return String(+h.slice(0,2)+1).padStart(2,'0')+':'+h.slice(3,5)};
@@ -4182,6 +4182,7 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
     }
     function calcular(){
       var g=gs.filter(function(x){return x.id===st.g})[0]; var base=g?g.precio:Math.min.apply(null,gs.map(function(x){return x.precio}));
+      var jue=!!g&&(g.horarios.filter(function(h){return h.estado!=='completo'})[0]||g.horarios[0]).dia==='Jueves';
       var suelta=base*1.15, pc=st.modo==='mes'?base:suelta, L=[['Valor por clase pagando el mes completo (hasta 24 hs antes de la 1.ª clase)',fmt(base)]];
       if(st.modo==='clase') L.push(['Clase suelta (+15%)','+'+fmt(suelta-base)]);
       if(st.rec){L.push(['Descuento de reconocimiento (10%)','−'+fmt(pc*0.1),'v']);pc*=0.9}
@@ -4204,7 +4205,7 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
         '<div class="tag">'+
           '<div class="tag-l">'+(ahorro>0?'<span class="tag-off">−'+pctA+'%</span>':'')+'<small>Cada clase te queda en</small>'+(ahorro>0?'<s>'+fmt(suelta)+'</s>':'')+'<strong>'+fmt(final)+'</strong>'+
             (chips.length?'<span class="tag-chips">'+chips.map(function(c){return '<i>'+c+'</i>'}).join('')+'</span>':'<span class="tag-chips"><i class="no">Elegí «Mes completo» y ahorrás '+fmt(suelta-base)+' por clase</i></span>')+'</div>'+
-          '<div class="tag-r">'+(st.modo==='mes'?'<div><small>Enero · 3 clases</small><b>'+fmt(en)+'</b><em>13, 20 y 27</em></div><div><small>Febrero · 4 clases</small><b>'+fmt(fe)+'</b><em>3, 10, 17 y 24</em></div>':'<div class="w2"><small>Pagás cada clase</small><b>'+fmt(una)+'</b><em>Con el mes completo pagarías '+fmt(Math.max(MIN,base*(st.rec?0.9:1))*k)+'</em></div>')+
+          '<div class="tag-r">'+(st.modo==='mes'?'<div><small>Enero · 3 clases</small><b>'+fmt(en)+'</b><em>'+(jue?'14, 21 y 28':'13, 20 y 27')+'</em></div><div><small>Febrero · 4 clases</small><b>'+fmt(fe)+'</b><em>'+(jue?'4, 11, 18 y 25':'3, 10, 17 y 24')+'</em></div>':'<div class="w2"><small>Pagás cada clase</small><b>'+fmt(una)+'</b><em>Con el mes completo pagarías '+fmt(Math.max(MIN,base*(st.rec?0.9:1))*k)+'</em></div>')+
             (ahorro>0?'<div class="save">🎉 En enero y febrero te ahorrás <b>'+fmt(ahorroTotal*k)+'</b></div>':'')+'</div>'+
         '</div>'+
         (st.medio==='dni'?'<p class="spk-dni">💚 <b>Abonando en diciembre con la app Cuenta DNI</b>, el Banco Provincia te reintegra el <b>20%</b> (tope semanal de $6.000, a cargo del banco). En este caso: <b>'+fmt(reint)+'</b> más de vuelta.</p>':'')+
