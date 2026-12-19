@@ -4173,7 +4173,7 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
           (on?'<span class="spk-ok">✓</span>':'')+'<small class="k">Speaking</small><b class="niv">'+esc(niv)+'</b><span class="ds">'+(DESC[niv]||'')+'</span>'+
           '<span class="hr">🗓️ '+esc(real.dia)+' '+real.hora+' a '+fin(real.hora)+'</span>'+
           '<span class="dots">'+dots+'</span><span class="q'+(g.quedan<=2?' poco':'')+'">'+(g.lleno?'Grupo lleno':g.quedan===1?'🔥 ¡Último lugar!':'Quedan '+g.quedan+' de '+CUPO+' lugares')+'</span>'+
-          (otros.length?'<span class="otros"><small>Otros horarios</small>'+otros.map(function(h){return '<em>'+esc(h.dia.slice(0,3))+' '+h.hora+' · Lleno</em>'}).join('')+'</span>':'')+
+          (otros.length?'<span class="otros"><small>Otros horarios</small>'+otros.map(function(h){return '<em>'+esc(h.dia.slice(0,3))+' '+h.hora+' · No disponible</em>'}).join('')+'</span>':'')+
           '</button>'}).join('');
     }
     function temas(){
