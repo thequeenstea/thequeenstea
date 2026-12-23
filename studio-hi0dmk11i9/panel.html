@@ -260,6 +260,34 @@ nav.tabs button[aria-selected="true"]{color:#fff}
       <div style="display:flex;flex-direction:column;align-items:center"><canvas id="dlCv" width="1080" height="1920" style="width:min(100%,330px);border-radius:18px;background:#192c3f"></canvas></div>
     </div>
   </div>
+  <div class="card" id="evCard" style="margin-top:18px">
+    <h3>🧩 Reel “Every bus has these 5”: personajes y palabras que suben de nivel</h3>
+    <p class="muted">Una escena con 5 personajes. Para cada uno: la pregunta con cuenta regresiva, la cámara se acerca y aparece la palabra subiendo de nivel (A1 → B2 → C1), el significado, la traducción y un ejemplo que se va pintando. Al final, cada personaje queda con su etiqueta.</p>
+    <div class="two">
+      <div>
+        <div class="fields">
+          <div class="field"><label for="evScene">Escena</label><select id="evScene"></select></div>
+        </div>
+        <div class="row"><button class="btn gold" id="evRnd">🎲 Otra escena</button></div>
+        <div class="field"><label for="evTopic">O un lugar nuevo, con Gemini</label><input type="text" id="evTopic" placeholder="Ej: la cola del banco, un casamiento, la peluquería"></div>
+        <div class="row"><button class="btn" id="evGem">✍️ Escena nueva con Gemini</button></div>
+        <div class="field"><label for="evScript">Guion (lo podés cambiar): primera línea el título; después una por personaje → palabras de menor a mayor nivel | significado | traducción | ejemplo con *palabra*</label><textarea id="evScript" style="min-height:210px;font-size:14px"></textarea></div>
+        <div class="label">La ilustración</div>
+        <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="evImg">🎨 Crear con Gemini</button><button class="btn" id="evCopy">📋 Copiar pedido para la app de Gemini</button><button class="btn" id="evUp">📷 Subir ilustración</button><button class="btn" id="evEmo">🙂 Sin ilustración: personajes 3D</button></div>
+        <input type="file" id="evFile" accept="image/*" hidden>
+        <div class="row" style="flex-wrap:wrap"><button class="btn" id="evFind">📍 Ubicar personajes con Gemini</button><button class="btn" id="evTap">👆 Ubicar a mano</button></div>
+        <div class="fields">
+          <div class="field"><label for="evVoice">Voz</label><select id="evVoice"><option value="none">Sin voz (música y texto)</option><option value="Kore">Mujer, inglés británico (Gemini)</option><option value="Aoede">Mujer más suave (Gemini)</option><option value="Puck">Hombre (Gemini)</option></select></div>
+          <div class="field"><label for="evMusic">Música</label><select id="evMusic"><option value="pop">Con ritmo</option><option value="calm">Suave</option><option value="none">Sin música</option></select></div>
+        </div>
+        <div class="row"><button class="btn" id="evPrev">▶ Vista previa</button></div>
+        <button class="btn primary big" id="evMake">🎬 Crear video</button>
+        <div class="status" id="evStatus"></div>
+        <div id="evOut"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center"><canvas id="evCv" width="1080" height="1920" style="width:min(100%,330px);border-radius:18px;background:#f8f6f1"></canvas></div>
+    </div>
+  </div>
 </section>
 
 <!-- ALUMNOS -->
@@ -4769,13 +4797,13 @@ $("shGem").onclick = async e => {
   finally{ busy(b, false); }
 };
 /* voz con Gemini (gratis con la clave) */
-async function geminiTTS(text, voice){
+async function geminiTTS(text, voice, pre){
   const key = gKey(); if(!key) throw new Error("Para la voz hace falta conectar Gemini (es gratis).");
   let models = ["gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini-2.5-pro-preview-tts"];
   try{ const j = await (await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {headers:{"x-goog-api-key":key}})).json(); const found = (j.models||[]).map(m => m.name.replace("models/", "")).filter(n => /tts/.test(n)); if(found.length) models = [...new Set(found.sort((a, b) => a.includes("pro") - b.includes("pro")).concat(models))]; }catch(e){}
   let last = "";
   for(const m of models){
-    const body = {contents:[{parts:[{text:"Read aloud in a warm, upbeat, clear tone, in Rioplatense Spanish (English words with natural English pronunciation): " + text}]}], generationConfig:{responseModalities:["AUDIO"], speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}};
+    const body = {contents:[{parts:[{text:(pre || "Read aloud in a warm, upbeat, clear tone, in Rioplatense Spanish (English words with natural English pronunciation): ") + text}]}], generationConfig:{responseModalities:["AUDIO"], speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}};
     let r; try{ r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:"POST", headers:{"Content-Type":"application/json", "x-goog-api-key":key}, body:JSON.stringify(body)}); }catch(e){ last = "Sin conexión con Gemini."; break; }
     if(!r.ok){ const j = await r.json().catch(() => ({})); last = r.status === 429 ? "Llegaste al límite gratis de voz de Gemini por ahora." : (j.error && j.error.message) || ("error " + r.status); continue; }
     const j = await r.json(); const part = (j.candidates?.[0]?.content?.parts || []).find(p => p.inlineData);
@@ -5586,7 +5614,284 @@ if(location.hash.indexOf("#vera=") === 0){ const vid = location.hash.slice(6).re
 { let t0 = location.hash.slice(1); if(!t0){ try{ t0 = localStorage.getItem("qt_tab") || ""; }catch(e){} } if(!t0) t0 = "carruseles"; showTab(t0); if(t0 === "carruseles" && !carrLoaded) openCarr(null); }
 let lastH = hourNow();
 setInterval(() => { tick(); const h = hourNow(); if(h !== lastH){ lastH = h; renderHoy(); } }, 20000);
+// ===== Reel “Every … has these 5” =====
+const EV_SCENES = [
+ { k: "bus", n: "🚌 En el colectivo", t: "EVERY BUS HAS THESE 5", e: "🚌", lugar: "inside a city bus in daylight, seen from the back seats looking towards the front, windows with a sunny city outside", chars: [
+  { d: "a young man clinging with both arms and legs to the metal pole, looking terrified", e: "😱", w: [["A1", "hold"], ["B2", "grip"], ["C1", "cling"]], m: "to hold on to something very tightly", es: "aferrarse", ex: "He *clung* to the pole every time the bus braked." },
+  { d: "a young man asleep in his seat with a neck pillow and a sleep mask pushed up on his forehead", e: "😴", w: [["A1", "tired"], ["A2", "sleepy"], ["C2", "groggy"]], m: "weak and unable to think clearly, often after sleeping", es: "atontado, medio dormido", ex: "He woke up *groggy* and missed his stop." },
+  { d: "a cheerful old man with a flat cap telling a long story to the bored stranger next to him", e: "🗣️", w: [["A1", "talk a lot"], ["B2", "chatty"], ["C2", "garrulous"]], m: "talking a lot, especially about unimportant things", es: "charlatán", ex: "A *garrulous* old man told me his whole life story." },
+  { d: "a man in a suit outside the back window, running after the bus and waving his arm", e: "🏃", w: [["A1", "run"], ["B1", "rush"], ["C1", "dash"]], m: "to go somewhere very quickly", es: "salir disparado", ex: "He *dashed* for the bus, waving his arms." },
+  { d: "a woman searching deep inside a big messy handbag", e: "👜", w: [["A1", "look for"], ["B2", "search"], ["C2", "rummage"]], m: "to look for something by moving things around carelessly", es: "revolver buscando algo", ex: "She *rummaged* through her bag for her SUBE card." } ] },
+ { k: "oficina", n: "💼 En la oficina", t: "EVERY OFFICE HAS THESE 5", e: "💼", lugar: "inside a bright open-plan office with desks, plants and big windows", chars: [
+  { d: "a man smiling too much and handing papers to his boss with a little bow", e: "🙇", w: [["A1", "nice"], ["B2", "eager to please"], ["C2", "sycophantic"]], m: "praising important people too much to get an advantage", es: "chupamedias", ex: "His *sycophantic* emails to the boss are embarrassing." },
+  { d: "a woman behind a huge pile of folders, holding her head", e: "😵", w: [["A1", "busy"], ["B1", "stressed"], ["C1", "swamped"]], m: "having so much work that you cannot deal with it", es: "tapado de trabajo", ex: "I'm *swamped* this week, can we talk on Monday?" },
+  { d: "a young man with his feet on the desk, scrolling on his phone", e: "📱", w: [["A2", "lazy"], ["B2", "put things off"], ["C1", "procrastinate"]], m: "to keep delaying something you should do", es: "postergar", ex: "She *procrastinates* until five minutes before the deadline." },
+  { d: "two colleagues whispering behind a filing cabinet, one covering her mouth with her hand", e: "🤫", w: [["A2", "talk about people"], ["B1", "gossip"], ["C1", "spread rumours"]], m: "to tell people things about others that may not be true", es: "andar con chismes", ex: "Someone keeps *spreading rumours* about the new manager." },
+  { d: "a man slumped in a meeting chair, staring blankly at a slide presentation", e: "😑", w: [["A1", "bored"], ["B2", "fed up"], ["C2", "jaded"]], m: "tired and less interested after too much of something", es: "harto, desencantado", ex: "After ten years of meetings, he looks completely *jaded*." } ] },
+ { k: "asado", n: "🔥 En el asado familiar", t: "EVERY FAMILY BARBECUE HAS THESE 5", e: "🔥", lugar: "in a sunny back garden in Argentina during a family barbecue, with a brick grill and a long table", chars: [
+  { d: "an uncle at the brick grill holding tongs and stopping others from helping", e: "🧔", w: [["A1", "cook"], ["B1", "in charge"], ["C1", "bossy"]], m: "always telling other people what to do", es: "mandón", ex: "My uncle gets *bossy* the moment he lights the grill." },
+  { d: "an aunt leaning towards a young woman and asking her questions with curious eyes", e: "🧐", w: [["A2", "curious"], ["B2", "nosy"], ["C2", "prying"]], m: "too interested in other people's private lives", es: "metida", ex: "My aunt's *prying* questions start before dessert." },
+  { d: "a teenage cousin at the table, completely absorbed in his phone", e: "🤳", w: [["A1", "look at"], ["B2", "distracted"], ["C2", "engrossed"]], m: "so interested in something that you notice nothing else", es: "absorto", ex: "My cousin was *engrossed* in his phone all afternoon." },
+  { d: "a grandfather asleep in a folding chair in the shade, mouth open", e: "👴", w: [["A1", "sleep"], ["B1", "have a nap"], ["C1", "doze off"]], m: "to fall asleep without meaning to", es: "quedarse dormido", ex: "Grandpa *dozed off* in his chair after lunch." },
+  { d: "a cousin arriving at the gate empty-handed while everyone has already eaten", e: "🙋", w: [["A1", "late"], ["B2", "unpunctual"], ["C2", "tardy"]], m: "arriving later than expected", es: "impuntual", ex: "My *tardy* cousin turned up when the meat was gone." } ] },
+ { k: "aeropuerto", n: "✈️ En el aeropuerto", t: "EVERY AIRPORT HAS THESE 5", e: "✈️", lugar: "inside a busy airport terminal with big windows, a plane outside and departure boards without readable text", chars: [
+  { d: "a woman sprinting with a small suitcase towards the gate", e: "🏃‍♀️", w: [["A1", "late"], ["B1", "in a hurry"], ["C1", "frantic"]], m: "rushed and worried because there is not enough time", es: "desesperado", ex: "A *frantic* passenger sprinted to gate 12." },
+  { d: "a backpacker sleeping on the floor using his backpack as a pillow", e: "🎒", w: [["A1", "wait"], ["B1", "stuck"], ["C1", "stranded"]], m: "unable to leave a place, for example because a flight is cancelled", es: "varado", ex: "Hundreds of passengers were *stranded* overnight." },
+  { d: "a nervous man gripping the armrests of his seat, biting his nails", e: "😬", w: [["A1", "scared"], ["B1", "nervous"], ["C2", "jittery"]], m: "nervous and unable to relax", es: "inquieto, nervioso", ex: "She's always *jittery* before take-off." },
+  { d: "a man sitting on an enormous overfilled suitcase to close it", e: "🧳", w: [["A1", "heavy"], ["B2", "overweight"], ["C1", "bulging"]], m: "so full that it sticks out", es: "a punto de explotar", ex: "His *bulging* suitcase was three kilos overweight." },
+  { d: "a young woman taking a selfie with her passport and boarding pass", e: "🤳", w: [["A1", "show"], ["B2", "show off"], ["C1", "flaunt"]], m: "to show something proudly so that people notice it", es: "hacer alarde", ex: "She *flaunted* her new passport in every story." } ] },
+ { k: "gym", n: "🏋️ En el gimnasio", t: "EVERY GYM HAS THESE 5", e: "🏋️", lugar: "inside a modern gym with machines, mirrors and big windows", chars: [
+  { d: "a man fixing his hair and posing in front of the mirror", e: "💁‍♂️", w: [["A1", "look at"], ["B2", "admire"], ["C2", "preen"]], m: "to spend a lot of time making yourself look nice", es: "acicalarse", ex: "He spends more time *preening* than training." },
+  { d: "a very muscular man lifting a heavy barbell", e: "💪", w: [["A1", "strong"], ["B2", "muscular"], ["C1", "brawny"]], m: "big and with strong muscles", es: "fornido", ex: "A *brawny* guy was lifting twice his weight." },
+  { d: "a woman lying exhausted on a mat next to the treadmill", e: "🥵", w: [["A1", "tired"], ["B1", "exhausted"], ["C2", "spent"]], m: "completely tired, with no energy left", es: "fundido", ex: "After the class I was completely *spent*." },
+  { d: "two friends chatting and leaning on a machine without using it", e: "🗣️", w: [["A1", "talk"], ["B2", "chat"], ["C1", "idle"]], m: "not working or not doing anything useful", es: "sin hacer nada", ex: "Two guys stood *idle* by the machines for twenty minutes." },
+  { d: "a beginner looking confused at a strange machine, holding the instructions upside down", e: "😕", w: [["A1", "new"], ["B1", "beginner"], ["C1", "novice"]], m: "someone who has just started doing something", es: "principiante", ex: "As a *novice*, she had no idea how the machine worked." } ] },
+ { k: "clase", n: "📚 En la clase de inglés", t: "EVERY ENGLISH CLASS HAS THESE 5", e: "📚", lugar: "inside a cosy classroom with a whiteboard without readable text, desks and a big window", chars: [
+  { d: "a student in the front row raising her hand very high and smiling", e: "🙋‍♀️", w: [["A2", "good student"], ["B2", "keen"], ["C2", "eager beaver"]], m: "someone who is very enthusiastic about working", es: "la aplicada", ex: "The *eager beaver* in the front row had already done the homework." },
+  { d: "a shy boy hiding behind his notebook at the back", e: "😶", w: [["A1", "quiet"], ["B1", "shy"], ["C1", "reticent"]], m: "not willing to say what you think or feel", es: "reservado", ex: "He's *reticent* in class but brilliant in writing." },
+  { d: "a student asleep with his head on the desk", e: "😪", w: [["A1", "sleepy"], ["B2", "drowsy"], ["C2", "somnolent"]], m: "almost asleep", es: "somnoliento", ex: "The afternoon heat left the whole class *somnolent*." },
+  { d: "a grinning boy hiding the teacher's board marker behind his back", e: "😜", w: [["A1", "funny"], ["B1", "naughty"], ["C1", "mischievous"]], m: "enjoying playing tricks that are slightly naughty", es: "travieso", ex: "A *mischievous* student hid the board marker." },
+  { d: "a student secretly looking at his neighbour's exam paper", e: "👀", w: [["A2", "copy"], ["B1", "cheat"], ["C1", "crib"]], m: "to copy someone else's work dishonestly", es: "copiarse", ex: "He tried to *crib* the answers from his neighbour." } ] },
+ { k: "super", n: "🛒 En el supermercado", t: "EVERY SUPERMARKET HAS THESE 5", e: "🛒", lugar: "inside a bright supermarket with shelves of colourful products and tills at the front", chars: [
+  { d: "a man with an overflowing trolley in the express till queue", e: "😤", w: [["A2", "rude"], ["B2", "selfish"], ["C1", "inconsiderate"]], m: "not thinking about other people's feelings or needs", es: "desconsiderado", ex: "Someone *inconsiderate* took 30 items to the express till." },
+  { d: "an old lady slowly counting coins at the till", e: "🪙", w: [["A1", "slow"], ["B2", "take ages"], ["C2", "dawdle"]], m: "to do something very slowly", es: "demorarse", ex: "He *dawdled* at the till, counting every coin." },
+  { d: "a little boy lying on the floor crying next to the sweets", e: "😭", w: [["A1", "cry"], ["B1", "scream"], ["C1", "throw a tantrum"]], m: "to suddenly behave angrily, like a small child", es: "hacer un berrinche", ex: "A little boy *threw a tantrum* by the sweets." },
+  { d: "a man secretly eating grapes in the fruit section", e: "🍇", w: [["A1", "eat"], ["B2", "help yourself"], ["C2", "pilfer"]], m: "to steal small things", es: "afanar de a poquito", ex: "A man was *pilfering* grapes in the fruit aisle." },
+  { d: "a woman holding two yoghurts, unable to choose", e: "🤔", w: [["A1", "can't choose"], ["B2", "indecisive"], ["C2", "dither"]], m: "to be unable to make a decision", es: "dudar mucho", ex: "She *dithered* over the yoghurts for ten minutes." } ] },
+ { k: "fiesta", n: "🎉 En una fiesta", t: "EVERY PARTY HAS THESE 5", e: "🎉", lugar: "at a lively evening party in a decorated room with fairy lights and a dance floor", chars: [
+  { d: "a man in a shiny jacket dancing in the centre of the dance floor", e: "🕺", w: [["A1", "dance"], ["B2", "show off"], ["C1", "flamboyant"]], m: "confident and attracting attention", es: "extravagante", ex: "A *flamboyant* guest took over the dance floor." },
+  { d: "a shy woman standing alone against the wall", e: "🧍‍♀️", w: [["A1", "shy"], ["B2", "awkward"], ["C1", "wallflower"]], m: "someone who stays at the side at a party", es: "la que no sale a bailar", ex: "I was a *wallflower* until the cumbia started." },
+  { d: "an uncle at the buffet with a plate piled very high with food", e: "🍽️", w: [["A1", "hungry"], ["B2", "greedy"], ["C2", "gluttonous"]], m: "eating far more than you need", es: "glotón", ex: "A *gluttonous* uncle visited the buffet five times." },
+  { d: "a man giving a very long speech with a microphone while guests look bored", e: "🎤", w: [["A1", "talk"], ["B2", "ramble"], ["C2", "long-winded"]], m: "using too many words and lasting too long", es: "que no termina más", ex: "The best man's speech was painfully *long-winded*." },
+  { d: "a grumpy neighbour in a dressing gown at the door, covering his ears", e: "😠", w: [["A1", "angry"], ["B2", "grumpy"], ["C2", "curmudgeon"]], m: "someone who is often bad-tempered", es: "cascarrabias", ex: "The neighbour, a real *curmudgeon*, complained about the music." } ] }
+];
+
+(function(){
+  const cv = $("evCv"); if(!cv) return; const x = cv.getContext("2d"), W = 1080, H = 1920;
+  const NAVY = "#192c3f", TEAL = "#41c1ba", TEAL_D = "#17807b", TEAL_L = "#dff4f2", GRIS = "#8f9daa", CREMA = "#f8f6f1";
+  const SANS = '"Plus Jakarta Sans", system-ui, sans-serif', SERIF = '"DM Serif Display", Georgia, serif';
+  // posiciones de los 5 personajes (lo mismo se le pide a la ilustración)
+  const SLOTS = [[0.26, 0.40], [0.74, 0.40], [0.5, 0.56], [0.26, 0.74], [0.74, 0.74]];
+  const POS_EN = ["on the left, in the upper middle of the picture", "on the right, in the upper middle of the picture", "in the centre of the picture", "on the left, in the lower part of the picture", "on the right, in the lower part of the picture"];
+  const EV = { s: null, img: null, base: null, blur: null, boxes: null, tap: -1 };
+  const ER = /\p{Extended_Pictographic}/u;
+  const fluent = e => "https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@1.1.0/assets/" + [...e].map(c => c.codePointAt(0).toString(16).padStart(4, "0")).filter(c => c !== "fe0f").join("-") + ".webp";
+  const EMO = new Map();
+  function emo(e){ if(!EMO.has(e)){ const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => { if(!EV.img) armarBase(); }; im.src = fluent(e); EMO.set(e, im); } return EMO.get(e); }
+  const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(1 - u, 3), cl = (u) => Math.max(0, Math.min(1, u));
+  function rr(X, y, w, h, r){ x.beginPath(); x.moveTo(X + r, y); x.arcTo(X + w, y, X + w, y + h, r); x.arcTo(X + w, y + h, X, y + h, r); x.arcTo(X, y + h, X, y, r); x.arcTo(X, y, X + w, y, r); x.closePath(); }
+  function wrap(t, maxW){ const out = []; let ln = ""; String(t).split(/\s+/).forEach(w => { const p = ln ? ln + " " + w : w; if(x.measureText(p.replace(/\*/g, "")).width > maxW && ln){ out.push(ln); ln = w; } else ln = p; }); if(ln) out.push(ln); return out; }
+  const st = (m) => { $("evStatus").innerHTML = m; };
+
+  // ===== guion editable =====
+  function aTexto(s){ return [s.t].concat(s.chars.map(c => `${c.w.map(z => z.join(" ")).join(" > ")} | ${c.m} | ${c.es} | ${c.ex}`)).join("\n"); }
+  function leer(){
+    const s = JSON.parse(JSON.stringify(EV.s)), ls = $("evScript").value.split("\n").map(l => l.trim()).filter(Boolean);
+    if(ls[0] && !ls[0].includes("|")) s.t = ls.shift().toUpperCase();
+    ls.slice(0, 5).forEach((l, k) => { const p = l.split("|").map(z => z.trim()); if(!s.chars[k] || !p[0]) return;
+      const w = p[0].split(">").map(z => { const m = z.trim().match(/^([ABC][12])\s+(.+)$/i); return m ? [m[1].toUpperCase(), m[2].trim()] : ["", z.trim()]; }).filter(z => z[1]);
+      if(w.length) s.chars[k].w = w; if(p[1]) s.chars[k].m = p[1]; if(p[2]) s.chars[k].es = p[2]; if(p[3]) s.chars[k].ex = p[3]; });
+    return s;
+  }
+  function usar(s){ EV.s = s; $("evScript").value = aTexto(s); EV.img = null; EV.boxes = null; armarBase(); }
+
+  // ===== la escena =====
+  function cajasDef(){ return SLOTS.map(([a, b]) => ({ x: a * W - 0.15 * W, y: b * H - 0.1 * H, w: 0.3 * W, h: 0.2 * H })); }
+  function armarBase(){
+    const b = document.createElement("canvas"); b.width = W; b.height = H; const g = b.getContext("2d");
+    if(EV.img){ const im = EV.img, k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); }
+    else {
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#fbfaf6"); gr.addColorStop(1, "#dff4f2"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.fillStyle = "rgba(65,193,186,.16)"; g.beginPath(); g.ellipse(W / 2, H * 0.92, W * 0.8, H * 0.2, 0, 0, 7); g.fill();
+      const pe = emo(EV.s.e); g.globalAlpha = 0.16; if(pe.complete && pe.naturalWidth) g.drawImage(pe, W / 2 - 420, H * 0.18, 840, 840); g.globalAlpha = 1;
+      (EV.boxes || cajasDef()).forEach((bx, k) => { const c = EV.s.chars[k], im = emo(c.e), cx = bx.x + bx.w / 2, cy = bx.y + bx.h / 2, z = 270;
+        g.fillStyle = "rgba(25,44,63,.12)"; g.beginPath(); g.ellipse(cx, cy + z * 0.52, z * 0.42, 26, 0, 0, 7); g.fill();
+        if(im.complete && im.naturalWidth) g.drawImage(im, cx - z / 2, cy - z / 2, z, z); else { g.font = `${z * 0.8}px serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(c.e, cx, cy); } });
+    }
+    EV.base = b; const bl = document.createElement("canvas"); bl.width = W / 4; bl.height = H / 4; const q = bl.getContext("2d"); try{ q.filter = "blur(5px)"; }catch(e){} q.drawImage(b, 0, 0, W / 4, H / 4); EV.blur = bl;
+    if(!EV.boxes) EV.boxes = cajasDef();
+    quieto();
+  }
+
+  // ===== tiempos =====
+  function plan(s, vd){
+    const I = 2.6, O = 3.8; let segs;
+    if(vd){ const tx = textosVoz(s), L = tx.map(t => Math.max(20, t.length)), sum = L.reduce((a, b) => a + b, 0), tot = Math.max(vd + 1.5, 40); segs = L.slice(1).map(l => Math.max(6.6, (tot - I - O) * l / (sum - L[0]))); }
+    else segs = s.chars.map(c => 6.6 + Math.min(2.4, c.ex.split(" ").length * 0.12));
+    let t = I; const P = segs.map(d => { const o = { a: t, q: 2.6, z: 0.7, b: 0.6, d }; t += d; return o; });
+    return { I, O, P, total: t + O };
+  }
+  function textosVoz(s){ return [s.t.charAt(0) + s.t.slice(1).toLowerCase().replace(/ 5$/, " five") + "."].concat(s.chars.map(c => { const w = c.w[c.w.length - 1][1]; return `Who is ${w}? ... ${w}. ${c.m}. ${c.ex.replace(/\*/g, "")}`; })); }
+
+  // ===== dibujo =====
+  function camara(bx){ const s = Math.min(2, 0.3 * H / bx.h, 0.7 * W / bx.w), ay = H * 0.33; let cx = bx.x + bx.w / 2, cy = bx.y + bx.h / 2; return { s, cx, cy, ax: W / 2, ay }; }
+  const FULL = { s: 1, cx: W / 2, cy: H / 2, ax: W / 2, ay: H / 2 };
+  const mez = (A, B, u) => ({ s: A.s + (B.s - A.s) * u, cx: A.cx + (B.cx - A.cx) * u, cy: A.cy + (B.cy - A.cy) * u, ax: A.ax + (B.ax - A.ax) * u, ay: A.ay + (B.ay - A.ay) * u });
+  const enCam = (C, fn) => { x.save(); x.translate(C.ax, C.ay); x.scale(C.s, C.s); x.translate(-C.cx, -C.cy); fn(); x.restore(); };
+  function pregunta(cx, cy, t, k){ const y = cy + Math.sin(t * 3 + k) * 8; x.save(); x.beginPath(); x.arc(cx, y, 40, 0, 7); x.fillStyle = TEAL; x.fill(); x.lineWidth = 5; x.strokeStyle = NAVY; x.stroke(); x.fillStyle = NAVY; x.font = `800 52px ${SANS}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("?", cx, y + 3); x.restore(); }
+  function etiqueta(cx, cy, txt, u){ if(u <= 0) return; x.save(); x.font = `800 40px ${SANS}`; const w = x.measureText(txt).width + 52, sc = 0.6 + 0.4 * ease(u) + Math.sin(Math.min(1, u) * Math.PI) * 0.12; x.translate(cx, cy); x.scale(sc, sc); x.globalAlpha = cl(u * 2);
+    rr(-w / 2 + 5, -34 + 6, w, 68, 34); x.fillStyle = TEAL; x.fill(); rr(-w / 2, -34, w, 68, 34); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 4; x.strokeStyle = NAVY; x.stroke(); x.fillStyle = NAVY; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, 0, 2); x.restore(); }
+  function badge(X, y, lv, lleno, sz){ x.save(); x.font = `800 ${sz}px ${SANS}`; const w = x.measureText(lv).width + sz * 0.9, h = sz * 1.45; rr(X, y - h / 2, w, h, h * 0.28); if(lleno){ x.fillStyle = NAVY; x.fill(); x.fillStyle = "#fff"; } else { x.lineWidth = 3; x.strokeStyle = GRIS; x.stroke(); x.fillStyle = GRIS; } x.textBaseline = "middle"; x.fillText(lv, X + sz * 0.45, y + 2); x.restore(); return w; }
+  function cabecera(s, k, t, P, comp){ // tarjeta de arriba
+    const n = s.chars.length, top = 150;
+    if(comp){ x.save(); x.font = `800 34px ${SANS}`; const tw = x.measureText(s.t).width; rr(70, top - 6, W - 140, 74, 37); x.fillStyle = "rgba(255,255,255,.86)"; x.fill(); x.fillStyle = NAVY; x.textBaseline = "middle"; try{ x.letterSpacing = "2px"; }catch(e){} x.fillText(s.t, 110, top + 31); try{ x.letterSpacing = "0px"; }catch(e){} if(k >= 0){ x.textAlign = "right"; x.fillText(`${k + 1} / ${n}`, W - 110, top + 31); } x.restore(); return; }
+    const c = s.chars[k], last = c.w[c.w.length - 1], u = ease((t - P.a) / 0.35), q = cl((t - P.a) / P.q);
+    x.save(); x.globalAlpha = u; x.translate(0, (1 - u) * -30);
+    x.font = `800 112px ${SANS}`; const ww = x.measureText(last[1] + "?").width, big = Math.min(112, 112 * (W - 300) / Math.max(1, ww));
+    const h = 330; rr(70 + 8, top + 8, W - 140, h, 40); x.fillStyle = TEAL; x.fill(); rr(70, top, W - 140, h, 40); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 5; x.strokeStyle = NAVY; x.stroke();
+    x.fillStyle = "#5b6b78"; x.font = `800 30px ${SANS}`; x.textBaseline = "middle"; try{ x.letterSpacing = "3px"; }catch(e){} x.fillText(s.t, 115, top + 52); try{ x.letterSpacing = "0px"; }catch(e){} x.textAlign = "right"; x.fillStyle = NAVY; x.fillText(`${k + 1} / ${n}`, W - 115, top + 52); x.textAlign = "left";
+    x.fillStyle = NAVY; x.font = `700 46px ${SANS}`; x.fillText("Who is", 115, top + 118);
+    x.font = `800 ${big}px ${SANS}`; x.fillText(last[1] + "?", 112, top + 205); const bw = x.measureText(last[1] + "?").width;
+    if(last[0]) badge(130 + bw, top + 205, last[0], true, 40);
+    rr(115, top + 278, W - 230, 16, 8); x.fillStyle = TEAL_L; x.fill(); rr(115, top + 278, (W - 230) * (1 - q), 16, 8); x.fillStyle = TEAL; x.fill();
+    x.restore();
+  }
+  function tarjeta(c, u0){ // la palabra que sube de nivel
+    const X = 70, w = W - 140, pad = 54; let y0 = 1070, y;
+    x.save(); x.font = `600 52px ${SANS}`;
+    const pasos = c.w.slice(0, -1), last = c.w[c.w.length - 1];
+    x.font = `500 42px ${SANS}`; const mL = wrap(c.m, w - 2 * pad - 210); x.font = `500 42px ${SANS}`; const eL = wrap(c.ex, w - 2 * pad);
+    const h = pad * 2 + pasos.length * 78 + 150 + mL.length * 54 + 70 + eL.length * 56 + 30; y0 = Math.min(1070, H - 250 - h); y = y0 + pad;
+    const ap = ease(u0 / 0.3); x.globalAlpha = ap; x.translate(0, (1 - ap) * 60);
+    rr(X + 9, y0 + 9, w, h, 44); x.fillStyle = TEAL; x.fill(); rr(X, y0, w, h, 44); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 5; x.strokeStyle = NAVY; x.stroke();
+    pasos.forEach((z, i) => { const v = ease((u0 - 0.25 - i * 0.35) / 0.3); x.globalAlpha = ap * v; const bw = z[0] ? badge(X + pad, y + 34, z[0], false, 34) + 22 : 0; x.fillStyle = GRIS; x.font = `600 50px ${SANS}`; x.textBaseline = "middle"; x.fillText(z[1], X + pad + bw + (1 - v) * 30, y + 36); y += 78; });
+    const vB = ease((u0 - 0.25 - pasos.length * 0.35) / 0.35); x.globalAlpha = ap * vB; y += 12;
+    const bw = last[0] ? badge(X + pad, y + 60, last[0], true, 44) + 26 : 0; x.font = `800 112px ${SANS}`; const lw = x.measureText(last[1]).width, sz = Math.min(112, 112 * (w - 2 * pad - bw) / Math.max(1, lw));
+    x.font = `800 ${sz}px ${SANS}`; const lw2 = x.measureText(last[1]).width; x.fillStyle = "rgba(65,193,186,.32)"; x.fillRect(X + pad + bw - 8, y + 66, (lw2 + 16) * vB, 40);
+    x.fillStyle = NAVY; x.textBaseline = "middle"; x.fillText(last[1], X + pad + bw, y + 62); y += 150;
+    const vM = ease((u0 - 0.6 - pasos.length * 0.35) / 0.35); x.globalAlpha = ap * vM;
+    x.font = `700 32px ${SANS}`; const mw = x.measureText("Meaning").width + 36; rr(X + pad, y - 4, mw, 52, 14); x.fillStyle = TEAL_L; x.fill(); x.fillStyle = NAVY; x.fillText("Meaning", X + pad + 18, y + 23);
+    x.font = `500 42px ${SANS}`; x.fillStyle = NAVY; mL.forEach((l, i) => x.fillText(l, X + pad + mw + 24, y + 22 + i * 54)); y += mL.length * 54 + 12;
+    x.font = `italic 400 44px ${SERIF}`; x.fillStyle = TEAL_D; x.fillText("= " + c.es, X + pad, y + 24); y += 70;
+    const vE = cl((u0 - 1.0 - pasos.length * 0.35) / 2.0); x.globalAlpha = ap * ease(vE * 4); const ws = c.ex.split(/\s+/), nOn = Math.floor(ws.length * vE + 0.001); let wi = 0;
+    eL.forEach((l, i) => { let xx = X + pad; l.split(" ").forEach(wd => { const clave = /\*/.test(wd), t = wd.replace(/\*/g, ""); x.font = `${clave ? 800 : 500} 42px ${SANS}`; x.fillStyle = wi < nOn ? (clave ? TEAL_D : NAVY) : "#b9c3cb"; x.fillText(t, xx, y + 24 + i * 56); const tw = x.measureText(t).width; if(clave && wi < nOn){ x.fillStyle = TEAL; x.fillRect(xx, y + 50 + i * 56, tw, 5); } xx += tw + x.measureText(" ").width; wi++; }); });
+    x.restore();
+  }
+  function marca(){ x.save(); x.beginPath(); x.arc(150, H - 170, 46, 0, 7); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 4; x.strokeStyle = NAVY; x.stroke(); x.clip(); try{ x.drawImage(LOGO_IMG, 104, H - 216, 92, 92); }catch(e){} x.restore();
+    x.save(); x.font = `800 38px ${SANS}`; const tw = x.measureText("@thequeenstea.ingles").width; rr(210, H - 205, tw + 40, 70, 35); x.fillStyle = "rgba(255,255,255,.9)"; x.fill(); x.fillStyle = NAVY; x.textBaseline = "middle"; x.fillText("@thequeenstea.ingles", 230, H - 169); x.restore(); }
+  function cuadro(t, s, PL){
+    x.save(); x.clearRect(0, 0, W, H);
+    let k = -1, fase = "intro", u = 0; for(let i = 0; i < PL.P.length; i++){ const P = PL.P[i]; if(t >= P.a && t < P.a + P.d){ k = i; } }
+    const fin = t >= PL.total - PL.O;
+    let C = FULL, blur = 0, P = k >= 0 ? PL.P[k] : null;
+    if(P){ const lt = t - P.a, Z = camara(EV.boxes[k]), zin = ease((lt - P.q) / P.z), zout = ease((lt - (P.d - P.b)) / P.b); const z = zin * (1 - zout); C = mez(FULL, Z, z); blur = z; fase = lt < P.q ? "q" : lt < P.d - P.b ? "card" : "out"; u = lt; }
+    if(t < PL.I) C = mez({ ...FULL, s: 1.08 }, FULL, ease(t / PL.I));
+    x.drawImage(EV.blur, 0, 0, W, H); x.fillStyle = "rgba(248,246,241,.25)"; x.fillRect(0, 0, W, H);
+    enCam(C, () => { x.drawImage(EV.base, 0, 0, W, H); });
+    if(blur > 0.01){ x.save(); x.globalAlpha = blur; enCam(C, () => x.drawImage(EV.blur, 0, 0, W, H)); x.restore();
+      const bx = EV.boxes[k]; x.save(); enCam(C, () => { x.beginPath(); x.ellipse(bx.x + bx.w / 2, bx.y + bx.h / 2, bx.w * 0.62, bx.h * 0.62, 0, 0, 7); }); x.clip(); enCam(C, () => x.drawImage(EV.base, 0, 0, W, H)); x.restore(); }
+    // signos y etiquetas
+    enCam(C, () => EV.boxes.forEach((bx, i) => { const c = s.chars[i], w = c.w[c.w.length - 1][1], cx = bx.x + bx.w / 2, cy = bx.y + 10;
+      const rev = PL.P[i].a + PL.P[i].d - PL.P[i].b; if(t >= rev || fin) etiqueta(cx, cy, w, (t - rev) / 0.5 + (fin ? 1 : 0)); else if(i !== k || fase === "q") pregunta(cx, cy, t, i); }));
+    if(t < PL.I){ const v = ease(t / 0.5), out = ease((t - PL.I + 0.5) / 0.5); x.save(); x.globalAlpha = v * (1 - out);
+      x.font = `800 84px ${SANS}`; const ls = wrap(s.t, W - 240), h = ls.length * 96 + 170, y0 = H * 0.36 - h / 2;
+      rr(80 + 10, y0 + 10, W - 160, h, 48); x.fillStyle = TEAL; x.fill(); rr(80, y0, W - 160, h, 48); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 6; x.strokeStyle = NAVY; x.stroke();
+      x.fillStyle = NAVY; x.textAlign = "center"; x.textBaseline = "middle"; ls.forEach((l, i) => x.fillText(l, W / 2, y0 + 80 + i * 96));
+      x.font = `italic 400 52px ${SERIF}`; x.fillStyle = TEAL_D; x.fillText("¿Cuántas palabras sabés?", W / 2, y0 + h - 62); x.restore(); }
+    else if(fin){ const v = ease((t - (PL.total - PL.O)) / 0.5); cabecera(s, -1, t, null, true); x.save(); x.globalAlpha = v; x.translate(0, (1 - v) * 60);
+      const y0 = 1400, h = 290; rr(80 + 10, y0 + 10, W - 160, h, 44); x.fillStyle = TEAL; x.fill(); rr(80, y0, W - 160, h, 44); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 5; x.strokeStyle = NAVY; x.stroke();
+      x.fillStyle = NAVY; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `400 92px ${SERIF}`; x.fillText("¿Cuántas sabías?", W / 2, y0 + 100); x.font = `700 44px ${SANS}`; x.fillText("Comentá tu número del 0 al 5", W / 2, y0 + 200); x.restore(); }
+    else if(P){ if(fase === "q") cabecera(s, k, t, P, false); else { cabecera(s, k, t, P, true); if(fase === "card") tarjeta(s.chars[k], u - P.q - P.z * 0.6); } }
+    marca(); x.restore();
+  }
+  function quieto(){ if(!EV.base) return; const s = leer(), PL = plan(s, 0); cuadro(PL.P[0].a + 1.2, s, PL); if(EV.tap >= 0) pines(); }
+  function pines(){ x.save(); EV.boxes.forEach((bx, i) => { const cx = bx.x + bx.w / 2, cy = bx.y + bx.h / 2; x.beginPath(); x.arc(cx, cy, 46, 0, 7); x.fillStyle = i === EV.tap ? TEAL : "#fff"; x.fill(); x.lineWidth = 5; x.strokeStyle = NAVY; x.stroke(); x.fillStyle = NAVY; x.font = `800 48px ${SANS}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(i + 1), cx, cy + 2); }); x.restore(); }
+
+  // ===== ilustración =====
+  function pedido(s){ return `Vertical 9:16 illustration for an educational Instagram reel, warm modern cartoon style with soft shading, clean and friendly, ${s.lugar}. Exactly five people, each one clearly separated from the others and fully visible:\n` +
+    s.chars.map((c, i) => `${i + 1}) ${POS_EN[i]}: ${c.d}.`).join("\n") +
+    `\nKeep the top fifth of the image calm and simple (ceiling or sky) so text can go there. Colours: soft creams with navy blue and teal accents. No text, no letters, no numbers, no speech bubbles, no logos.`; }
+  async function crearConGemini(){
+    const key = gKey(); if(!key){ $("keyBox").hidden = false; st('<span class="err">Primero conectá Gemini (recuadro amarillo).</span>'); return; }
+    st('<span class="spin"></span> Gemini está dibujando la escena… (tarda hasta un minuto)');
+    const prompt = pedido(leer()); let last = "";
+    for(const m of ["gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gemini-2.0-flash-preview-image-generation"]){
+      for(const cfg of [{ responseModalities: ["TEXT", "IMAGE"], imageConfig: { aspectRatio: "9:16" } }, { responseModalities: ["TEXT", "IMAGE"] }]){
+        let r; try{ r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: cfg }) }); }catch(e){ last = "Sin conexión."; break; }
+        if(r.ok){ const j = await r.json(), p = (j.candidates?.[0]?.content?.parts || []).find(z => z.inlineData); if(p){ await ponerImagen(`data:${p.inlineData.mimeType};base64,${p.inlineData.data}`); st("✅ Listo: Gemini dibujó la escena. Ahora tocá <b>📍 Ubicar personajes con Gemini</b>."); return; } last = "Gemini no devolvió imagen."; continue; }
+        const j = await r.json().catch(() => ({})); last = r.status === 429 || /limit|quota/i.test(j.error?.message || "") ? "cuota" : (j.error?.message || "error " + r.status); if(r.status !== 400) break;
+      }
+    }
+    st(last === "cuota" ? '⚠️ Tu clave gratis de Gemini no incluye crear imágenes. No pasa nada: tocá <b>📋 Copiar pedido para la app de Gemini</b>, pegalo en la app de Gemini (ahí tenés Gemini Pro), bajá la imagen y subila con <b>📷 Subir ilustración</b>.' : `⚠️ No pude crear la imagen (${esc(last)}). Usá <b>📋 Copiar pedido</b> y la app de Gemini, o seguí con los personajes 3D.`);
+  }
+  function ponerImagen(src){ return new Promise(res => { const im = new Image(); im.onload = () => { EV.img = im; EV.boxes = cajasDef(); armarBase(); res(); }; im.onerror = () => { st('<span class="err">No pude abrir esa imagen.</span>'); res(); }; im.src = src; }); }
+  async function ubicarGemini(){
+    if(!EV.img){ st("Con los personajes 3D ya están ubicados. Esto sirve cuando subís una ilustración."); return; }
+    const key = gKey(); if(!key){ $("keyBox").hidden = false; return; }
+    st('<span class="spin"></span> Gemini está buscando a cada personaje en la imagen…');
+    const sm = document.createElement("canvas"); sm.width = 540; sm.height = 960; sm.getContext("2d").drawImage(EV.base, 0, 0, 540, 960);
+    const data = sm.toDataURL("image/jpeg", 0.85).split(",")[1], s = leer();
+    const prompt = `Find these five people in the image and return ONLY a JSON array with five objects {"n": number, "box_2d": [ymin, xmin, ymax, xmax]} with coordinates normalised to 0-1000, in this order:\n` + s.chars.map((c, i) => `${i + 1}) ${c.d}`).join("\n");
+    let last = "";
+    for(const m of ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]){
+      let r; try{ r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: "image/jpeg", data } }, { text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } }) }); }catch(e){ last = "Sin conexión."; break; }
+      if(!r.ok){ last = "error " + r.status; continue; }
+      const j = await r.json(), txt = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join(""); let arr = null; try{ arr = JSON.parse(txt.replace(/^```(json)?|```$/g, "")); }catch(e){ const a = txt.indexOf("["), b = txt.lastIndexOf("]"); try{ arr = JSON.parse(txt.slice(a, b + 1)); }catch(e2){} }
+      if(Array.isArray(arr) && arr.length >= 5){ EV.boxes = arr.slice(0, 5).map(o => { const [y0, x0, y1, x1] = o.box_2d || o.box || [0, 0, 0, 0]; return { x: x0 / 1000 * W, y: y0 / 1000 * H, w: Math.max(120, (x1 - x0) / 1000 * W), h: Math.max(160, (y1 - y0) / 1000 * H) }; }); EV.tap = -1; quieto(); st("✅ Listo, encontré a los cinco. Si alguno quedó mal, tocá <b>👆 Ubicar a mano</b>."); return; }
+      last = "no entendí la respuesta";
+    }
+    st(`⚠️ No pude ubicarlos (${esc(last)}). Tocá <b>👆 Ubicar a mano</b>: son cinco toques.`);
+  }
+  function aMano(){ EV.tap = 0; quieto(); const c = leer().chars[0]; st(`👆 Tocá en la imagen a la persona <b>1</b>, la de <b>${esc(c.w[c.w.length - 1][1])}</b>.`); cv.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  cv.addEventListener("click", ev => { if(EV.tap < 0) return; const r = cv.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W, py = (ev.clientY - r.top) / r.height * H, b = EV.boxes[EV.tap];
+    EV.boxes[EV.tap] = { x: px - b.w / 2, y: py - b.h / 2, w: b.w, h: b.h }; EV.tap++;
+    if(EV.tap >= 5){ EV.tap = -1; st("✅ Listo, ya están los cinco ubicados. Tocá ▶ Vista previa."); } else { const c = leer().chars[EV.tap]; st(`👆 Ahora la persona <b>${EV.tap + 1}</b>, la de <b>${esc(c.w[c.w.length - 1][1])}</b>.`); }
+    if(!EV.img) armarBase(); else quieto(); });
+
+  // ===== reproducir y grabar =====
+  let busy = false;
+  async function correr(grabar){
+    if(busy) return; busy = true; $("evMake").disabled = $("evPrev").disabled = true; $("evOut").innerHTML = "";
+    try{
+      try{ await document.fonts.load(`800 80px ${SANS}`); await document.fonts.load(`400 80px ${SERIF}`); await document.fonts.load(`italic 400 80px ${SERIF}`); }catch(e){}
+      const s = leer(); EV.tap = -1; armarBase();
+      const ac = new (window.AudioContext || window.webkitAudioContext)(), dest = ac.createMediaStreamDestination(), mix = ac.createGain(); mix.connect(ac.destination); mix.connect(dest);
+      let voz = null; const vn = $("evVoice").value;
+      if(vn !== "none"){ st('<span class="spin"></span> Grabando la voz con Gemini…'); try{ voz = await geminiTTS(textosVoz(s).join(" ... "), vn, "Read aloud in clear, natural British English, upbeat and friendly, like an English teacher on Instagram. Pause briefly at each '...': "); }catch(e){ st(`⚠️ Sigo sin voz: ${esc(e.message)}`); } }
+      const vd = voz ? voz.samples.length / voz.rate : 0, PL = plan(s, vd), t0 = ac.currentTime + 0.3;
+      scheduleMusic(ac, mix, t0, PL.total, $("evMusic").value);
+      if(voz){ const buf = ac.createBuffer(1, voz.samples.length, voz.rate); buf.copyToChannel(voz.samples, 0); const src = ac.createBufferSource(); src.buffer = buf; src.connect(mix); src.start(t0 + 0.4); }
+      let rec = null, chunks = [], mime = "";
+      if(grabar){ const stream = cv.captureStream(30); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+        mime = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
+        rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8e6 } : undefined); rec.ondataavailable = e => e.data.size && chunks.push(e.data); rec.start(250); }
+      st(grabar ? '<span class="spin"></span> Grabando el video… no cambies de pestaña hasta que termine.' : "▶ Reproduciendo la vista previa…");
+      await new Promise(res => { (function fr(){ const t = ac.currentTime - t0; cuadro(Math.max(0, t), s, PL); if(t < PL.total) requestAnimationFrame(fr); else res(); })(); });
+      if(rec){ await new Promise(r => { rec.onstop = r; rec.stop(); });
+        const type = (mime || "video/webm").split(";")[0], ext = type.includes("mp4") ? "mp4" : "webm", blob = new Blob(chunks, { type }), url = URL.createObjectURL(blob);
+        const cap = `${s.t.charAt(0) + s.t.slice(1).toLowerCase()} 👀 ¿Cuántas sabías?\n\n${s.chars.map((c, i) => `${i + 1}. ${c.w[c.w.length - 1][1]} = ${c.es}`).join("\n")}\n\nComentá tu número del 0 al 5 👇\n\n#aprenderingles #vocabularioeningles #inglesbritanico #thequeenstea`;
+        $("evOut").innerHTML = `<video src="${url}" controls playsinline style="width:min(100%,300px);border-radius:14px;display:block;margin:8px 0"></video><a class="btn gold big" href="${url}" download="reel-${s.k || "escena"}-queens-tea.${ext}">⬇ Descargar video (${ext.toUpperCase()}, ${(blob.size / 1048576).toFixed(1)} MB)</a><div class="label" style="margin-top:10px">Texto para el reel</div><div class="copybox" id="evCap">${esc(cap)}</div><button class="btn" id="evCapCopy">Copiar texto</button>`;
+        $("evCapCopy").onclick = () => { navigator.clipboard.writeText(cap).then(() => st("📋 Texto copiado.")); };
+        st("✅ Video listo.");
+      } else st("✅ Fin de la vista previa.");
+      try{ ac.close(); }catch(e){}
+    }catch(e){ st(`<span class="err">No pude armar el video: ${esc(e.message || e)}</span>`); }
+    finally{ busy = false; $("evMake").disabled = $("evPrev").disabled = false; }
+  }
+
+  // ===== botones =====
+  $("evScene").innerHTML = EV_SCENES.map((s, i) => `<option value="${i}">${esc(s.n)}</option>`).join("");
+  $("evScene").onchange = () => usar(JSON.parse(JSON.stringify(EV_SCENES[+$("evScene").value])));
+  $("evRnd").onclick = () => { let i; do i = Math.floor(Math.random() * EV_SCENES.length); while(EV_SCENES.length > 1 && String(i) === $("evScene").value); $("evScene").value = String(i); $("evScene").onchange(); st("🎲 Escena nueva."); };
+  $("evScript").addEventListener("input", () => { clearTimeout(EV.ti); EV.ti = setTimeout(quieto, 300); });
+  $("evGem").onclick = async () => { const tema = $("evTopic").value.trim(); if(!tema){ st("Escribí un lugar, por ejemplo: <i>la cola del banco</i>."); return; }
+    st('<span class="spin"></span> Gemini está armando la escena…');
+    try{ const o = await gemini(`You write vocabulary reels for Argentine adults learning British English. Place: "${tema}". Invent 5 typical, funny types of people in that place. Return ONLY JSON: {"t":"EVERY <PLACE IN ENGLISH, UPPERCASE> HAS THESE 5","e":"one emoji for the place","lugar":"short English description of the place for an illustrator","chars":[{"d":"English description of the person for an illustrator, what they are doing","e":"one emoji of a face or person","w":[["A1","easy word"],["B1 or B2","middle word"],["C1 or C2","advanced word"]],"m":"short simple English meaning of the advanced word (max 12 words)","es":"Rioplatense Spanish translation, 1 to 4 words","ex":"short British English example sentence (max 12 words) with the advanced word between asterisks like *this*"}]}. The three words of each person must be a real ladder of the same idea, from easy to advanced. Use correct CEFR levels. British spelling. No alcohol, no insults, no politics.`);
+      if(!o || !Array.isArray(o.chars) || o.chars.length < 5) throw new Error("Gemini no devolvió las 5 personas.");
+      usar({ k: "gemini", n: tema, t: String(o.t || "EVERY PLACE HAS THESE 5").toUpperCase(), e: ER.test(o.e || "") ? o.e : "✨", lugar: o.lugar || tema, chars: o.chars.slice(0, 5).map(c => ({ d: c.d || "", e: ER.test(c.e || "") ? c.e : "🙂", w: (c.w || []).slice(0, 3), m: c.m || "", es: c.es || "", ex: c.ex || "" })) }); st("✅ Escena nueva lista. Revisala en el guion.");
+    }catch(e){ st(`<span class="err">${esc(e.message || e)}</span>`); } };
+  $("evImg").onclick = crearConGemini;
+  $("evCopy").onclick = () => { const p = pedido(leer()); navigator.clipboard.writeText(p).then(() => st("📋 Pedido copiado. Abrí la app de Gemini, pegalo, bajá la imagen y subila con <b>📷 Subir ilustración</b>.")).catch(() => { $("evOut").innerHTML = `<div class="copybox">${esc(p)}</div>`; st("Copiá este pedido:"); }); };
+  $("evUp").onclick = () => $("evFile").click();
+  $("evFile").onchange = () => { const f = $("evFile").files[0]; if(!f) return; const rd = new FileReader(); rd.onload = async () => { await ponerImagen(rd.result); st("✅ Ilustración cargada. Ahora tocá <b>📍 Ubicar personajes con Gemini</b> o <b>👆 Ubicar a mano</b>."); }; rd.readAsDataURL(f); $("evFile").value = ""; };
+  $("evEmo").onclick = () => { EV.img = null; EV.boxes = null; armarBase(); st("🙂 Escena con personajes 3D."); };
+  $("evFind").onclick = ubicarGemini; $("evTap").onclick = aMano;
+  $("evPrev").onclick = () => correr(false); $("evMake").onclick = () => correr(true);
+  usar(JSON.parse(JSON.stringify(EV_SCENES[0])));
+  window.__ev = { EV, cuadro, plan, leer, usar, ponerImagen, armarBase };
+})();
+
 })();
 </script>
-<div id="qtVer" style="position:fixed;left:8px;bottom:6px;font:600 11px system-ui,sans-serif;color:#8a9aa8;z-index:99999;pointer-events:none">Versión 23/12 18:10</div><script>(function(){var V="23/12 18:10";function chk(){fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v!==V){var k="qt_rl_"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace("./panel.html?v="+encodeURIComponent(j.v)+location.hash)}}).catch(function(){})}if(location.protocol==="https:"){document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",chk);chk()}})();</script></body>
+<div id="qtVer" style="position:fixed;left:8px;bottom:6px;font:600 11px system-ui,sans-serif;color:#8a9aa8;z-index:99999;pointer-events:none">Versión 23/12 19:20</div><script>(function(){var V="23/12 19:20";function chk(){fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v!==V){var k="qt_rl_"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace("./panel.html?v="+encodeURIComponent(j.v)+location.hash)}}).catch(function(){})}if(location.protocol==="https:"){document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",chk);chk()}})();</script></body>
 </html>
