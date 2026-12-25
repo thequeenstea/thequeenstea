@@ -2247,6 +2247,27 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
     </div>
 
 
+    <!-- Fonética de verano: se oculta sola el día de la primera clase -->
+    <div class="spk reveal" id="fonetica" hidden>
+      <div class="spk-hero">
+        <div>
+          <span class="spk-tag">☀️ Curso de verano</span>
+          <h3>Fonética inglesa desde cero 👂</h3>
+          <p>Seis clases online y en vivo, los jueves de 20 a 21 hs, para entender cómo suena el inglés. Con nuestro libro First Sounds y sus audios.</p>
+        </div>
+        <div class="spk-stats">
+          <div><b>14/1</b><small>Empezamos el jueves 14 de enero</small></div>
+          <div><b>6</b><small>clases, hasta el 18 de febrero</small></div>
+          <div><b>5</b><small>personas como máximo</small></div>
+        </div>
+      </div>
+      <div class="spk-final" style="margin-top:18px">
+        <a class="btn btn-accent spk-cta" href="https://campus.thequeenstea.com.ar/tienda/fonetica">Ver valores y anotarme</a>
+        <small>Tu lugar se reserva al abonar. No hace falta matrícula.</small>
+      </div>
+    </div>
+    <script>if (Date.now() < Date.parse('2027-01-14T00:00:00-03:00')) document.getElementById('fonetica').hidden = false;</script>
+
     <div class="spk reveal cerrado" id="speaking" hidden>
       <div class="spk-hero">
         <div>
@@ -3952,8 +3973,11 @@ const INFO_GENERAL = [
   '- Horarios 2027 (cursos anuales que comienzan en marzo, clases de 1 hora): IELTS martes 17 a 18; C1 Advanced martes 18 a 19 y martes 20 a 21; C2 Proficiency martes 19 a 20; B2+ miércoles 18 a 19; A1 Inicial miércoles 19 a 20; B1+ miércoles 20 a 21; A2 Pre-Intermediate jueves 18 a 19; B1 Intermediate jueves 19 a 20; B2 First jueves 20 a 21. Grupos de hasta 5 personas: los lugares se van descontando y algunos horarios ya están completos (en la sección Cursos se ve cuántos lugares quedan).',
   '- Si ningún horario le sirve, puede tocar «¿No te sirve este horario?» en la sección Cursos, elegir al menos 4 horarios que le sirvan y le avisamos por mail si se abre un curso ahí.',
   Date.now() < Date.parse('2027-01-01T00:00:00-03:00')
-    ? '- Speaking de verano: solo enero y febrero, una hora por semana, hasta 5 personas por grupo. Grupos: C1/C2 miércoles de 19 a 20 hs; A2/B1 jueves de 19 a 20 hs; B2/C1 jueves de 20 a 21 hs. Empiezan el miércoles 13 y el jueves 14 de enero de 2027. Lugares disponibles, valores e inscripción: https://campus.thequeenstea.com.ar/tienda/speaking. El lugar se reserva solo al abonar. No des valores de Speaking.'
+    ? '- Speaking de verano: solo enero y febrero, una hora por semana, hasta 5 personas por grupo. Grupos: C1/C2 miércoles de 19 a 20 hs; A2/B1 jueves de 19 a 20 hs; B2/C1 jueves de 20 a 21 hs (AGOTADO: no ofrecer ese grupo). Empiezan el miércoles 13 y el jueves 14 de enero de 2027. Lugares disponibles, valores e inscripción: https://campus.thequeenstea.com.ar/tienda/speaking. El lugar se reserva solo al abonar. No des valores de Speaking.'
     : '- Speaking de verano y C1 Summer (solo enero y febrero): los grupos sin anotados cerraron el 31 de diciembre. No des horarios, fechas ni valores, ni digas que hay lugar. Los grupos que siguen abiertos se ven en https://campus.thequeenstea.com.ar/tienda/speaking y https://campus.thequeenstea.com.ar/tienda/c1-verano.',
+  Date.now() < Date.parse('2027-01-14T00:00:00-03:00')
+    ? '- Fonética inglesa desde cero (curso de verano): 6 clases online y en vivo, los jueves de 20 a 21 hs, del 14 de enero al 18 de febrero de 2027, hasta 5 personas. No hace falta saber fonética ni pagar matrícula. Lugares disponibles, valores e inscripción: https://campus.thequeenstea.com.ar/tienda/fonetica. El lugar se reserva solo al abonar. No des valores de Fonética.'
+    : '- Fonética inglesa desde cero (curso de verano, 6 clases): ya comenzó. No digas que hay lugar: se ve en https://campus.thequeenstea.com.ar/tienda/fonetica.',
   '- Más de 10 años enseñando. Respondemos consultas en menos de 24 hs. WhatsApp: +54 9 221 222-9980.'
 ];
 const CONTEXTO = (() => {
@@ -4174,7 +4198,7 @@ fetch('https://campus.thequeenstea.com.ar/api/public/promo-2x1').then(function(r
         return '<button type="button" class="spk-g'+(on?' on':'')+(g.lleno?' lleno':'')+'" data-g="'+g.id+'"'+(g.lleno?' disabled':'')+'>'+
           (on?'<span class="spk-ok">✓</span>':'')+'<small class="k">Speaking</small><b class="niv">'+esc(niv)+'</b><span class="ds">'+(DESC[niv]||'')+'</span>'+
           '<span class="hr">🗓️ '+esc(real.dia)+' '+real.hora+' a '+fin(real.hora)+'</span>'+
-          '<span class="dots">'+dots+'</span><span class="q'+(g.quedan<=2?' poco':'')+'">'+(g.lleno?'Grupo lleno':g.quedan===1?'🔥 ¡Último lugar!':'Quedan '+g.quedan+' de '+CUPO+' lugares')+'</span>'+
+          '<span class="dots">'+dots+'</span><span class="q'+(g.quedan<=2?' poco':'')+'">'+(g.lleno?'Agotado':g.quedan===1?'🔥 ¡Último lugar!':'Quedan '+g.quedan+' de '+CUPO+' lugares')+'</span>'+
           (otros.length?'<span class="otros"><small>Otros horarios</small>'+otros.map(function(h){return '<em>'+esc(h.dia.slice(0,3))+' '+h.hora+' · No disponible</em>'}).join('')+'</span>':'')+
           '</button>'}).join('');
     }
