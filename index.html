@@ -2247,6 +2247,27 @@ else if(h.indexOf('campus.thequeenstea.com.ar')>-1)gtag('event','click_campus',{
     </div>
 
 
+    <!-- Webinar de fonética: se oculta solo cuando empieza -->
+    <div class="spk reveal" id="webinar" hidden>
+      <div class="spk-hero">
+        <div>
+          <span class="spk-tag">👂 Webinar en vivo</span>
+          <h3>Los sonidos del inglés que más nos cuestan</h3>
+          <p>Una hora para hispanohablantes: cheap y jeep, shop y chop, cats y catch, cards y cars. Qué hace la boca, cómo suenan y cómo practicarlos.</p>
+        </div>
+        <div class="spk-stats">
+          <div><b>7/1</b><small>Jueves 7 de enero</small></div>
+          <div><b>20 hs</b><small>de Argentina, por Google Meet</small></div>
+          <div><b>1 hora</b><small>con hoja de práctica</small></div>
+        </div>
+      </div>
+      <div class="spk-final" style="margin-top:18px">
+        <a class="btn btn-accent spk-cta" href="https://campus.thequeenstea.com.ar/tienda/webinar-sonidos-del-ingles">Reservar mi lugar</a>
+        <small>No hace falta saber nada de fonética.</small>
+      </div>
+    </div>
+    <script>if (Date.now() < Date.parse('2027-01-07T20:00:00-03:00')) document.getElementById('webinar').hidden = false;</script>
+
     <!-- Fonética de verano: se oculta sola el día de la primera clase -->
     <div class="spk reveal" id="fonetica" hidden>
       <div class="spk-hero">
@@ -3974,6 +3995,9 @@ const INFO_GENERAL = [
   '- Horarios 2027 (cursos anuales que comienzan en marzo, clases de 1 hora): IELTS martes 17 a 18; C1 Advanced martes 18 a 19 y martes 20 a 21; C2 Proficiency martes 19 a 20; B2+ miércoles 18 a 19; A1 Inicial miércoles 19 a 20; B1+ miércoles 20 a 21; A2 Pre-Intermediate jueves 18 a 19; B1 Intermediate jueves 19 a 20; B2 First jueves 20 a 21. Grupos de hasta 5 personas: los lugares se van descontando y algunos horarios ya están completos (en la sección Cursos se ve cuántos lugares quedan).',
   '- Si ningún horario le sirve, puede tocar «¿No te sirve este horario?» en la sección Cursos, elegir al menos 4 horarios que le sirvan y le avisamos por mail si se abre un curso ahí.',
   '- Speaking de verano: la inscripción está cerrada y no hay lugar en ningún grupo. No ofrezcas horarios, fechas ni valores. Si le interesa, puede pedir que le avisemos cuando haya nuevos horarios en https://campus.thequeenstea.com.ar/tienda/speaking. Si busca algo para el verano, podés ofrecer Fonética o C1 Summer (https://campus.thequeenstea.com.ar/tienda/c1-verano) mientras figuren con lugar.',
+  Date.now() < Date.parse('2027-01-07T20:00:00-03:00')
+    ? '- Webinar en vivo «Los sonidos del inglés que más nos cuestan a los hispanohablantes»: jueves 7 de enero de 2027, de 20 a 21 hs de Argentina, por Google Meet, $20.000. Sonidos: cheap/jeep, shop/chop, cats/catch, cards/cars. No hace falta saber fonética. Inscripción: https://campus.thequeenstea.com.ar/tienda/webinar-sonidos-del-ingles.'
+    : '- El webinar de sonidos del inglés del 7 de enero de 2027 ya pasó.',
   Date.now() < Date.parse('2027-01-14T00:00:00-03:00')
     ? '- Fonética inglesa desde cero (curso de verano): 6 clases online y en vivo, los jueves de 20 a 21 hs, del 14 de enero al 18 de febrero de 2027, hasta 5 personas. Si no le sirve, puede tocar «¿No te sirve este horario?» en esa página y elegir los que le sirven. No hace falta saber fonética ni pagar matrícula. Lugares disponibles, valores e inscripción: https://campus.thequeenstea.com.ar/tienda/fonetica. El lugar se reserva solo al abonar. No des valores de Fonética.'
     : '- Fonética inglesa desde cero (curso de verano, 6 clases): ya comenzó. No digas que hay lugar: se ve en https://campus.thequeenstea.com.ar/tienda/fonetica.',
